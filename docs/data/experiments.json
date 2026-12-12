@@ -1,7 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T14:00:53.106019Z",
+  "updated_at": "2026-12-12T14:01:02.310477Z",
   "experiments": [
+    {
+      "id": "c2g-design-wyrm-20261212-v1",
+      "title": "山城龙夜 · Wyrm over the Lantern Town：双人合作关卡成片",
+      "description": "蓝调时刻的山城庙会。巨龙越过山脊点燃神殿的灯笼。B 敲响神殿铜钟把龙引到殿顶，A 趁机跑下石阶；A 在中台点燃诱饵火箭引开巨龙，B 再跑下来；两人在龙吐息的间隙沿门洞一段段冲下街巷；到了广场，B 敲警钟把龙引到灯笼塔上空，A 摇开烟花炮台的挡板，两人在一秒内同时点燃左右引信，齐射击中巨龙，它坠落在灯笼塔上，全城烟花。失败测试：没人敲钟时下山（被烧）、只点一根引信（哑火，A 被烧）。\n\n渲染方式：UE 5.5 + CoopBridge 插件，关卡由规则 JSON 驱动；成片是机器人按主线脚本、以固定步长和模拟按键打出的一趟，事件驱动的镜头脚本取景；原片 1920×1080 60 fps，本页为浏览器预览版（960×540，30 fps，H.264），音轨为离线合成的音效与配乐。画面上方的 HUD 显示当前章节与 A、B 各自的任务。测试：主线必须按序触发全部关键事件并通关；失败路线必须以设计的方式失败；另有两人不动、只有 A、只有 B 三条防单人通关测试。总览（章节、依赖、测试矩阵、事件时间轴、路径示意）见 c2g-design-coop-levels-20261212-v1。\n\n已知问题：齐射之后约 10 秒内有两个镜头不理想（贴着屋檐、一帧闪白），下一版已改为双人取景镜头。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "co-op",
+        "level-design",
+        "film",
+        "wyrm"
+      ],
+      "metrics": {
+        "happy path (s)": 86.2,
+        "scenario tests": "6/6 PASS",
+        "frames (1080p60 original)": 5171,
+        "preview": "960x540 30 fps H.264 + AAC",
+        "flicker check: max frame jump": 13.2
+      },
+      "created_at": "2026-12-12T14:01:02.310477Z",
+      "assets": [
+        {
+          "path": "runs/c2g-design-wyrm-20261212-v1/01-df362d48b2800799.mp4",
+          "kind": "video",
+          "label": "成片（机器人按主线打出，带音效与配乐）",
+          "bytes": 15387798,
+          "sha256": "df362d48b2800799e7cdb11af24559a8e0a1c21b010bf2646295b710225adf46"
+        },
+        {
+          "path": "runs/c2g-design-wyrm-20261212-v1/02-c2fdcf1986f9394f.jpg",
+          "kind": "image",
+          "label": "关键事件截图表（每个事件后 0.3 s 与 1.5 s 各一帧）",
+          "bytes": 1389658,
+          "sha256": "c2fdcf1986f9394fe5a6abba92806e71c1f313d998133a9de7e1bb0852c5747b"
+        }
+      ]
+    },
     {
       "id": "c2g-design-stoneheart-20261212-v1",
       "title": "石魂林冠 · Stoneheart Canopy：双人合作关卡成片",
