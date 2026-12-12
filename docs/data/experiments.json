@@ -1,7 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T14:01:10.986026Z",
+  "updated_at": "2026-12-12T14:01:19.250235Z",
   "experiments": [
+    {
+      "id": "c2g-design-onibi-20261212-v1",
+      "title": "鬼灯城下 · Onibi over the Castle Town：双人合作关卡成片",
+      "description": "黄昏的城下町。A 持剑，B 持弓。闩死的城门上挂着两盏鬼火封印灯，只在战鼓声中闪亮：A 击鼓，B 在鼓响时射落封印，城门打开。门影里站起两个影武者，一个扑 A、一个扑 B：A 斩，B 射。窄巷里一道鬼火拦路：B 把绳箭射上屋檐的铁钩并拉紧，A 荡绳飞过火帘、推倒水桶灭火。广场上鬼王从篝火中升起，三盏鬼火灯绕它旋转护身：A 引它绕场追逐，B 射落三盏灯；鬼王失去护体退回火边，A 三斩击倒它，火焰转为金色，全城灯笼次第亮起。失败测试：没有鼓声就射封印（箭被弹开）、B 没拉紧绳 A 就荡绳（掉进鬼火）、鬼火灯未灭就砍鬼王（刀被弹开，A 被压倒）。\n\n渲染方式：UE 5.5 + CoopBridge 插件，关卡由规则 JSON 驱动；成片是机器人按主线脚本、以固定步长和模拟按键打出的一趟，事件驱动的镜头脚本取景；原片 1920×1080 60 fps，本页为浏览器预览版（960×540，30 fps，H.264），音轨为离线合成的音效与配乐。画面上方的 HUD 显示当前章节与 A、B 各自的任务。测试：主线必须按序触发全部关键事件并通关；失败路线必须以设计的方式失败；另有两人不动、只有 A、只有 B 三条防单人通关测试。总览（章节、依赖、测试矩阵、事件时间轴、路径示意）见 c2g-design-coop-levels-20261212-v1。\n\n已知问题：灭火那一刻有一个镜头偏暗；鬼王登场的火焰特效偏大。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "co-op",
+        "level-design",
+        "film",
+        "onibi"
+      ],
+      "metrics": {
+        "happy path (s)": 51.45,
+        "scenario tests": "7/7 PASS",
+        "frames (1080p60 original)": 3086,
+        "preview": "960x540 30 fps H.264 + AAC",
+        "flicker check: max frame jump": 4.6
+      },
+      "created_at": "2026-12-12T14:01:19.250235Z",
+      "assets": [
+        {
+          "path": "runs/c2g-design-onibi-20261212-v1/01-760958aa2394ba1a.mp4",
+          "kind": "video",
+          "label": "成片（机器人按主线打出，带音效与配乐）",
+          "bytes": 14251488,
+          "sha256": "760958aa2394ba1ad29b998e55cc479f6409580163b492b50bfb2f90607826fc"
+        },
+        {
+          "path": "runs/c2g-design-onibi-20261212-v1/02-5179b37ad5e855f8.jpg",
+          "kind": "image",
+          "label": "关键事件截图表（每个事件后 0.3 s 与 1.5 s 各一帧）",
+          "bytes": 1291720,
+          "sha256": "5179b37ad5e855f8a6734b6fd4087c27c626fc4ff9d8e7272aa05304afe1e7d9"
+        }
+      ]
+    },
     {
       "id": "c2g-design-lanternwake-20261212-v1",
       "title": "墓园守灯 · Lanternwake：双人合作关卡成片",
