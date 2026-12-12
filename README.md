@@ -2,11 +2,11 @@
 
 独立的实验展示仓库：图片、短视频、独立 HTML 可视化和标量指标。项目源码、模型、数据集和完整日志不进入此仓库。
 
-目标网站：https://oranger-l.github.io/code2game-experiments/
+当前仓库保持 private，GitHub Pages 提示升级套餐，网站尚未上线。推荐通过 Cloudflare Pages 部署 `docs/`；具体步骤见 [HOSTING.md](HOSTING.md)。实际网址以 `site.json` 的 `public_url` 为准。
 
 ## 一次性设置
 
-1. GitHub Settings → Pages → Deploy from a branch → `main` → `/docs` → Save。
+1. 首选按 HOSTING.md 将私有仓库连接到 Cloudflare Pages。若账号支持 GitHub Pages，也可在 Settings → Pages → Deploy from a branch → `main` → `/docs` → Save。
 2. 私有仓库需支持 Pages 的付费计划；普通 Pages 网站仍公开可访问。免费账号可使用公开的展示仓库。
 3. NRT 使用本仓库专属的 SSH deploy key，添加到 Settings → Deploy keys，勾选 Allow write access。不要复用共享账号中其他人的 GitHub 凭据。
 4. 克隆到 `/home/hcai/workspace/code/hc/code2game-experiments`，设置仓库级 `core.sshCommand` 使用专属 key、校验过的 known_hosts 和 `IdentitiesOnly=yes`、`ForwardAgent=no`、`StrictHostKeyChecking=yes`。私钥不复制出服务器。

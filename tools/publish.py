@@ -100,7 +100,10 @@ def main():
         git('commit','-m','Publish experiment '+run['id'])
         # Never force push. On a race/failure preserve the commit for an agent to inspect.
         git('push','origin','main')
-        print('https://oranger-l.github.io/code2game-experiments/#'+run['id'])
+        config=json.loads((ROOT/'site.json').read_text())
+        url=config.get('public_url')
+        if url:print(url.rstrip('/')+'/#'+run['id'])
+        else:print('Pushed to GitHub. Public hosting is not configured yet; see HOSTING.md.')
 
 if __name__=='__main__':
     try:main()
