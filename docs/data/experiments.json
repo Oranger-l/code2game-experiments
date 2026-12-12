@@ -1,7 +1,73 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T12:56:33.114174Z",
+  "updated_at": "2026-12-12T12:56:41.504812Z",
   "experiments": [
+    {
+      "id": "solar-s13-mechanisms-20261212-v1",
+      "title": "SolarRenderer × UE proxy · 机关渲染：普通 grey box vs 机关状态 grey box",
+      "description": "问题：生成式渲染器能否只凭 proxy 和 prompt 正确渲染游戏机关？关卡机关：墙上高窗口由钢百叶开合，按钮后开启 5 秒，窗框 5 盏黄色倒计时灯每秒熄灭一盏，随后百叶落下；门洞里有青色光幕；石块放入插座后插座发光、光幕熄灭、终局石柱升起、三圈青色光环在地面扩散、柱顶亮灯。\n设置：SolarRenderer（同 solar-s13-styles-20261212-v1：MiniMax-H3 + control/4-step LoRA，4 步，seed 0，158 帧），固定高机位，两个 6.6 秒窗口；首帧均为 UE 原画第 0 帧，prompt 用文字写明每个机关事件的先后时机。对照两种 structure：普通 scene_graybox（只有几何），以及机关状态 grey box：把引擎逐帧记录的机关状态中“亮着”的灯，按其 3D 包围盒与相机投影画到 grey box 上，并用 proxy 深度处理遮挡。后者是模型训练时没见过的输入类型，以 custom condition 句子描述，未做任何微调。\n结果：几何类机关（百叶落下、石柱升起）用普通 grey box 即可渲对。状态驱动的灯光在普通 grey box 下渲不对：倒计时灯一直亮到百叶关上，光环晚 36 帧出现且亮度约为 UE 的 1/5，柱顶灯始终不亮，即使 prompt 已写明时机。机关状态 grey box 下各灯的位置与亮灭时机与 UE 原画一致。\n测量：倒计时灯在每盏灯投影中心 ±6 px 内找黄色（(R+G)/2−B>60）判断是否点亮，与引擎状态比较逐帧误差；该检测对位置漂移的灯会漏数（普通 grey box + 时序 prompt 的灯实际一直亮着，数黄色光斑时为 4,4,2,3 且多处粘连）。光幕/光环/柱顶灯：统计各自投影区域内青色像素比例，取首尾 15 帧水平的中点作为切换帧（光环真值：第一圈第 87 帧、三圈全亮第 107 帧）。glow AUC：亮/灭两组帧的发光分数可分程度（1=完全可分，0.5=无信息）。\n限制：状态 grey box 的灯光外观基本照搬绘制的色块（平面圆盘），对周围表面的染色和湿地反光弱于 UE；插座灯太小，三者都测不准，未计入；只有一个关卡、一个 seed，只测了固定机位。",
+      "tags": [
+        "solarrenderer",
+        "ue-proxy",
+        "game-mechanics",
+        "mechanism-state",
+        "evaluation",
+        "s13"
+      ],
+      "metrics": {
+        "countdown_err_lamps_state_graybox": 0.16,
+        "countdown_err_lamps_UE_capture": 0.33,
+        "countdown_err_lamps_plain_generic_prompt": 1.03,
+        "countdown_err_lamps_plain_timed_prompt": 1.37,
+        "curtain_off_frame_truth": 63,
+        "curtain_off_frame_UE_capture": 63,
+        "curtain_off_frame_plain": 71,
+        "curtain_off_frame_state_graybox": 63,
+        "rings_on_frame_UE_capture": 107,
+        "rings_on_frame_plain": 143,
+        "rings_on_frame_state_graybox": 107,
+        "rings_cyan_share_end_UE_capture": 0.741,
+        "rings_cyan_share_end_plain": 0.149,
+        "rings_cyan_share_end_state_graybox": 0.96,
+        "column_top_on_frame_UE_capture": 107,
+        "column_top_on_frame_plain": "never",
+        "column_top_on_frame_state_graybox": 107,
+        "glow_auc_countdown_state_graybox": 0.999,
+        "glow_auc_countdown_plain_timed_prompt": 0.749,
+        "glow_auc_rings_plain": 0.572
+      },
+      "created_at": "2026-12-12T12:56:41.504812Z",
+      "assets": [
+        {
+          "path": "runs/solar-s13-mechanisms-20261212-v1/01-ea17c77778bda068.mp4",
+          "kind": "video",
+          "label": "倒计时灯与百叶：状态 grey box 输入 | UE 原画 | 普通 grey box 渲染 | 状态 grey box 渲染",
+          "bytes": 958842,
+          "sha256": "ea17c77778bda068bb39902d1429cb0a47a9a3b0abd5fb23091975750d3a116c"
+        },
+        {
+          "path": "runs/solar-s13-mechanisms-20261212-v1/02-fe66ef8f8d40d457.mp4",
+          "kind": "video",
+          "label": "插座、光幕、石柱、光环：状态 grey box 输入 | UE 原画 | 普通 | 状态",
+          "bytes": 908785,
+          "sha256": "fe66ef8f8d40d457cd5c1a049e78909c9333e0f6b77e41fd589b0876466a5234"
+        },
+        {
+          "path": "runs/solar-s13-mechanisms-20261212-v1/03-f09264f56f9383d8.jpg",
+          "kind": "image",
+          "label": "窗口区域在各灯熄灭时刻（行：UE、各渲染、输入）",
+          "bytes": 677697,
+          "sha256": "f09264f56f9383d8024a9e3ded893468b244a6fede7119de6ad7ecc47af881b6"
+        },
+        {
+          "path": "runs/solar-s13-mechanisms-20261212-v1/04-8cafddbca1ca44e5.jpg",
+          "kind": "image",
+          "label": "插座/石柱区域在各机关切换时刻（行：UE、普通、状态、输入）",
+          "bytes": 343751,
+          "sha256": "8cafddbca1ca44e5c8114e5c1bfb246dccacf151c710407bb61baefa6cfc7ab1"
+        }
+      ]
+    },
     {
       "id": "solar-s13-styles-20261212-v1",
       "title": "SolarRenderer × UE proxy · 6 种画风、2 个机位、首帧与 prompt 控制",
