@@ -1,7 +1,72 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T12:49:04.556322Z",
+  "updated_at": "2026-12-12T12:56:33.114174Z",
   "experiments": [
+    {
+      "id": "solar-s13-styles-20261212-v1",
+      "title": "SolarRenderer × UE proxy · 6 种画风、2 个机位、首帧与 prompt 控制",
+      "description": "方法：SolarRenderer（MiniMax-H3 Ref2VA 主干 + control LoRA + 4-step LoRA，双向版本，4 步采样，seed 0）。输入为 UE 导出的 proxy 视频（默认 scene_graybox）、首帧和官方六段式 prompt；首帧由 Qwen-Image-Edit-2511 以 grey box 第 0 帧为参考编辑生成，UE 原画首帧作为基线。片段：s13 关卡同一段 8 秒玩法（一名角色走上平台，从基座拿起石块，从墙上高窗口扔过去，再穿过门洞），两个机位：固定高机位、第三人称跟随机位（快速转向，中途镜头贴近柱子）。每段渲染前 158 帧（24 fps，1344×768）。每格标签即该格的输入或画风。\n观察：6 种画风（UE 原貌、霓虹雨夜、黄昏沙漠、雪后清晨、赛璐璐动画、水墨）都跟随 proxy 的布局、角色动作和镜头运动；首帧决定的画风保持到片尾；prompt 写的角色服装会在角色入画时出现（固定机位第 0 帧无人）。首帧与 prompt 对照：不给首帧、只用 prompt 时画风明显变弱并偏灰；沙漠首帧配雪景 prompt 时 prompt 胜出，从第 0 帧起就是雪景，只保留构图。同一首帧下 scene_graybox / semantic / near_depth / mask_skeleton 四种 proxy 的结果接近，grey box 保留的背景细节最多。\n失败与限制：以偏暗、烟雾多的 UE 原帧为参考编辑首帧会改变镜头与构图（未采用）；跟随机位第一版首帧多画出一个人，改写描述并在 3 个 seed 中挑选；导出流程自动生成的 prompt 未通过官方 check.py（缺固定开头句、字数不足、夜晚与暖阳描述矛盾），本实验按六段式重写，原 prompt 版本见固定机位网格最后一格；注意力使用 PyTorch SDPA 代替 flash-attn；只有一个关卡、一个 seed，未做人工评分。机关（灯光状态）测试见 solar-s13-mechanisms-20261212-v1。\n指标：edge_above_chance = grey box 边缘落在视频边缘 2 px 内的比例减去镜像视频的同一比例（机会水平），每 12 帧取样；motion_corr = 逐帧变化与 grey box 逐帧变化的相关系数。UE capture 是同一 proxy 对应的引擎原画。",
+      "tags": [
+        "solarrenderer",
+        "ue-proxy",
+        "style-transfer",
+        "first-frame",
+        "prompt-control",
+        "s13"
+      ],
+      "metrics": {
+        "frames_per_clip": 158,
+        "resolution": "1344x768",
+        "sampling_steps": 4,
+        "seed": 0,
+        "sample_seconds_per_clip_H200": "145-152",
+        "renders_in_this_entry": 20,
+        "edge_above_chance_fixed_UE_capture": 0.104,
+        "edge_above_chance_fixed_6looks_min": 0.099,
+        "edge_above_chance_fixed_6looks_max": 0.375,
+        "edge_above_chance_follow_UE_capture": 0.216,
+        "edge_above_chance_follow_6looks_min": 0.317,
+        "edge_above_chance_follow_6looks_max": 0.499,
+        "motion_corr_follow_UE_capture": 0.847,
+        "motion_corr_follow_6looks_min": 0.824,
+        "motion_corr_follow_6looks_max": 0.953,
+        "edge_above_chance_desert_from_graybox": 0.168,
+        "edge_above_chance_desert_from_semantic": 0.139,
+        "edge_above_chance_desert_from_near_depth": 0.154,
+        "edge_above_chance_desert_from_mask_skeleton": 0.121
+      },
+      "created_at": "2026-12-12T12:56:33.114174Z",
+      "assets": [
+        {
+          "path": "runs/solar-s13-styles-20261212-v1/01-36e3297ba4d627b5.mp4",
+          "kind": "video",
+          "label": "固定机位：proxy | UE 原画 | 6 种画风 + 原导出 prompt",
+          "bytes": 2071085,
+          "sha256": "36e3297ba4d627b5c297a90bba066476bb28e468a341abbdaeb58d2ce3dd46b7"
+        },
+        {
+          "path": "runs/solar-s13-styles-20261212-v1/02-b5af8eb43f2dba4a.mp4",
+          "kind": "video",
+          "label": "跟随机位：proxy | UE 原画 | 6 种画风 + 旧措辞重跑",
+          "bytes": 9360320,
+          "sha256": "b5af8eb43f2dba4aae94f0cb161b45a023e19ebbe127c8dda5f868e649e19930"
+        },
+        {
+          "path": "runs/solar-s13-styles-20261212-v1/03-fc770ddcd96a6dc7.mp4",
+          "kind": "video",
+          "label": "首帧 vs prompt：有/无首帧、沙漠首帧 + 雪景 prompt",
+          "bytes": 1105760,
+          "sha256": "fc770ddcd96a6dc7fe7038b75f2079b1f8bd637533487e2c29dd85d4ad6693e9"
+        },
+        {
+          "path": "runs/solar-s13-styles-20261212-v1/04-9964bdc20ef293ea.mp4",
+          "kind": "video",
+          "label": "同一首帧，四种 proxy 输入",
+          "bytes": 1296046,
+          "sha256": "9964bdc20ef293ea0c2f5f842ec1e3baa9c1055edea04d3f536bfd73b76bca19"
+        }
+      ]
+    },
     {
       "id": "v2p-proxy-levels-s13-20261212",
       "title": "Video2Proxy · fine / medium / coarse proxies from video (game clips)",
