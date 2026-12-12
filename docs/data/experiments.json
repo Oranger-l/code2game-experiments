@@ -1,7 +1,112 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T16:11:25.107195Z",
+  "updated_at": "2026-12-12T17:09:24.482524Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261212-b2",
+      "title": "机关交互短片库 · 第 2 批：记忆地板、声波水晶、红外线困兽、连锁机器、传送台",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· temple_memory_floor（逻辑·顺序/记忆地板）：Nine stone tiles are set in the floor of a dark temple hall. Three of them flash in turn; the woman steps on the same three in the same order, each glows gold under her foot, and the ember bowl before the statue bursts into flame.\n· temple_gong_wave（触发·声音传播）：A knight strikes a bronze gong with his sword; the sound rolls out across the temple hall and one by one, nearest first, the crystals around the floor light up as the wave reaches them, ending with the jewel on the statue plinth.\n· bot_laser_griffon（触发·红外线 + 敌人触发陷阱）：A griffon chases a small robot across the sand. The robot dashes through a gap in a red laser fence and the gap closes behind it; the griffon runs into the beams, the alarm beacons spin red and a cage drops over it, trapping it.\n· bot_chain_machine（机关嵌套·连锁机器）：A small robot presses one button and a chain of machines runs by itself: a wall fan spins up and blows, a windmill wheel in its draught starts turning, the turning wheel lights a row of lamps along a cable, and the last lamp raises a gate.\n· bot_teleport（空间·传送门）：A small robot steps onto a glowing pad; the ring charges up, the robot vanishes in a flash and reappears on a second pad across the sand, then walks off it.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个“条件”视频（RGB | grey box | semantic | mask+skeleton，总览机位），外加全批次缩略图。\n本批起，每个训练窗口都配有 SolarRenderer 官方六段式 prompt（conditions.assemble() 组装、check.py 全部通过）：按片段的场景、角色外观、机关构成和该窗口内按顺序发生的机关事件（用“开始时/中段/接近结尾”描述，不写时间戳）写成；solar_export 自动生成的 prompt 不能通过 check.py，已替换。第 1 批的 prompt 也已补齐。\n其它第 2 批片段（维度切换桥、重力反转、行为回放、凝视雕像、龙焰引线）因附加灯光/自发光过强（画面泛白或偏粉）与回放机器人材质问题正在重渲，与第 3 批（车辆道闸、黄昏感应路灯、镜像分身、因果绑定桥等）一起上传。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 5,
+        "total_seconds": 46.0,
+        "frames_per_view": 1100,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768,
+        "solar_windows_8s": 12,
+        "solar_samples": 48,
+        "prompts_pass_check_py": 1
+      },
+      "created_at": "2026-12-12T17:09:24.482524Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/01-22b41d414bb20a4a.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 596249,
+          "sha256": "22b41d414bb20a4a26a2ad9eefe395b608ef584809914476563a756cc35298bf"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/02-fe00a7155ee0eec6.mp4",
+          "kind": "video",
+          "label": "temple_memory_floor：逻辑·顺序/记忆地板｜总览 + 跟随视角",
+          "bytes": 2239914,
+          "sha256": "fe00a7155ee0eec6e5c8c0eb9d20059c83b9050989a2afdc0b2d698e5926ce3c"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/03-b18d6071189b3435.mp4",
+          "kind": "video",
+          "label": "temple_memory_floor：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 575248,
+          "sha256": "b18d6071189b343545da9e3c11d1d3d05edf7db0ed7792fa922d11ef51f3d4fc"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/04-75c70b3ba3e29752.mp4",
+          "kind": "video",
+          "label": "temple_gong_wave：触发·声音传播｜总览 + 跟随视角",
+          "bytes": 1424201,
+          "sha256": "75c70b3ba3e29752b449de4b7ecaf32322f4f277b382ebfce606f444fe0e26e7"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/05-6c56941e8da3d992.mp4",
+          "kind": "video",
+          "label": "temple_gong_wave：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 565321,
+          "sha256": "6c56941e8da3d992c24078d2db660533e80b193fb6c7a2310532a6a98b92dc80"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/06-142ab6b9ac4eb424.mp4",
+          "kind": "video",
+          "label": "bot_laser_griffon：触发·红外线 + 敌人触发陷阱｜总览 + 跟随视角",
+          "bytes": 2115036,
+          "sha256": "142ab6b9ac4eb424ba80f1002fdfdef6ca785863df9788deda62dce8b30efad5"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/07-19a480de1317fa56.mp4",
+          "kind": "video",
+          "label": "bot_laser_griffon：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 1161632,
+          "sha256": "19a480de1317fa56eb4d4e1563a2574f602334a3e99c1873d0f028c2332e708c"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/08-fb2d97c725e20def.mp4",
+          "kind": "video",
+          "label": "bot_chain_machine：机关嵌套·连锁机器｜总览 + 跟随视角",
+          "bytes": 1467922,
+          "sha256": "fb2d97c725e20def4f16e1be656493b4e3981e6e861d4bc449a244cb6939e884"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/09-135c7622304cf5c6.mp4",
+          "kind": "video",
+          "label": "bot_chain_machine：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 749860,
+          "sha256": "135c7622304cf5c650d0c759faa10b259d0c64d753965f263786130ad25764a3"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/10-4056095a18fe8dcd.mp4",
+          "kind": "video",
+          "label": "bot_teleport：空间·传送门｜总览 + 跟随视角",
+          "bytes": 1543077,
+          "sha256": "4056095a18fe8dcdd5fe21f6ef3b826d65af5c7387bea5aa05cd4c0ae6ab49b7"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b2/11-e41f6a8ed8f6107b.mp4",
+          "kind": "video",
+          "label": "bot_teleport：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 772302,
+          "sha256": "e41f6a8ed8f6107bb099853aa4b2eea1b9f88a5ee949bfd47ddfdb8183d9c07d"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261212-b1",
       "title": "机关交互短片库 · 第 1 批：按钮门、重量压板、风扇弹射、能量传导、射爆气球、声波水晶",
