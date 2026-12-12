@@ -1,12 +1,51 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Code2Game experiment gallery: visual results, comparisons and metrics.">
+<meta name="color-scheme" content="light dark">
 <title>Code2Game · Experiment Atlas</title>
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./">C<span>2</span>G <b>EXPERIMENT ATLAS</b></a><a href="https://github.com/Oranger-l/code2game-experiments">Repository ↗</a></header>
-<main><section class="hero"><p class="eyebrow">CODE2GAME / OPEN EXPERIMENT LOG</p><h1>From code.<br>To worlds.</h1><p class="intro">观察生成的世界，比较每一次实验。<br>视频、图像与指标，在一个地方持续更新。</p><div class="summary"><span><strong id="count">—</strong> EXPERIMENTS</span><span id="updated">正在读取实验索引</span></div></section>
-<section aria-label="实验结果"><div class="toolbar"><h2>实验档案 <span>/ Experiments</span></h2><div class="filters"><input id="search" type="search" placeholder="搜索名称、标签、说明" aria-label="搜索实验"><select id="tag" aria-label="筛选标签"><option value="">所有标签</option></select></div></div><p id="status" role="status">正在加载…</p><div id="gallery"></div></section></main>
-<footer><span>Code2Game · Research in progress</span><span>每条结果独立记录，不将演示效果视为评测结论。</span></footer>
+<script>try{var t=localStorage.getItem('c2g-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" aria-label="Code2Game Experiment Atlas：全部实验">
+      <span class="brand-mark" aria-hidden="true">C2G</span>
+      <span class="brand-name">Experiment Atlas</span>
+    </a>
+    <p class="summary" id="summary">正在读取实验索引…</p>
+    <div class="top-actions">
+      <label class="search">
+        <span class="visually-hidden">搜索实验</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <input id="search" type="search" placeholder="搜索标题、ID、标签、说明" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="theme" class="icon-btn" type="button"></button>
+      <a class="icon-btn" href="https://github.com/Oranger-l/code2game-experiments" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section id="gallery-view" aria-label="实验列表">
+    <div class="filters">
+      <div class="chips" id="projects" role="group" aria-label="按项目筛选"></div>
+      <label class="tag-filter"><span class="visually-hidden">按标签筛选</span><select id="tag"><option value="">全部标签</option></select></label>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+  <article id="detail-view" class="detail" hidden></article>
+</main>
+<footer class="footer">
+  <span>Code2Game · Experiment Atlas</span>
+  <span>每条结果独立记录；演示效果不等于评测结论。快捷键：← → 切换素材，Esc 返回列表。</span>
+</footer>
 <script src="app.js"></script>
+</body>
 </html>
