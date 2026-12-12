@@ -1,7 +1,62 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T12:46:40.273168Z",
+  "updated_at": "2026-12-12T12:49:04.556322Z",
   "experiments": [
+    {
+      "id": "v2p-proxy-levels-s13-20261212",
+      "title": "Video2Proxy · fine / medium / coarse proxies from video (game clips)",
+      "description": "Proxies of three levels of detail estimated from a monocular video alone (no engine ground truth used): camera from Depth Anything 3 scaled with MoGe-2 metric depth, people from ViTPose+ keypoints and NVIDIA GEM-X. FINE: the per-frame MoGe-2 surface drawn in clay. MEDIUM: the same per-frame geometry with detail removed (median and edge-preserving bilateral filtering of log depth; texture and small bumps go, occlusion edges stay); people and moving vehicles are cut out, the background behind them is filled, and people come back as articulated SOMA bodies from GEM-X (capsule figures when a person is small or tracked only briefly). COARSE: world-fixed primitives fused over the whole clip (walls and tops as slabs, objects as oriented boxes, a low-poly patch where nothing fits); every primitive is rendered back into the frames and removed when it sits in front of the observed depth; what the primitives do not cover is filled with a more strongly simplified per-frame surface; people as box-men. Inputs: two 158-frame 24 fps clips rendered in our own game level (follow camera and high overview). Phantom share = share of static scene pixels where the proxy lies clearly (more than 20 % + 0.25 m) in front of the observed depth. Known limitations: COARSE still mixes primitives with a filled surface and shows a few broken primitive shards in the overview clip; faint outlines remain around cut-out people in MEDIUM; the people comparison is drawn on an older fused scene, not on the MEDIUM scene.",
+      "tags": [
+        "video2proxy",
+        "proxy",
+        "fine",
+        "medium",
+        "coarse",
+        "SOMA",
+        "GEM-X",
+        "game-render"
+      ],
+      "metrics": {
+        "medium phantom share, follow camera": "0.32%",
+        "medium phantom share, overview camera": "0.10%",
+        "coarse primitives, follow camera": 83,
+        "coarse primitives, overview camera": 44,
+        "SOMA body frames, follow camera": 115,
+        "people tracked, follow camera": 3,
+        "frames per clip": 158
+      },
+      "created_at": "2026-12-12T12:49:04.556322Z",
+      "assets": [
+        {
+          "path": "runs/v2p-proxy-levels-s13-20261212/01-eea86cc7cddab935.mp4",
+          "kind": "video",
+          "label": "Three levels · follow camera (original | fine | medium | coarse)",
+          "bytes": 5608701,
+          "sha256": "eea86cc7cddab935e91b82b9cd8e81dff5381b6c9a49a62a438b56be1859b220"
+        },
+        {
+          "path": "runs/v2p-proxy-levels-s13-20261212/02-977a43b09814d6d1.mp4",
+          "kind": "video",
+          "label": "Three levels · overview camera (original | fine | medium | coarse)",
+          "bytes": 2774524,
+          "sha256": "977a43b09814d6d1d53d2aeace6ffc1012b588c2c4ce65845deaf123b71594be"
+        },
+        {
+          "path": "runs/v2p-proxy-levels-s13-20261212/03-f507c5409e2747fc.mp4",
+          "kind": "video",
+          "label": "People · box-man | capsule | SOMA body (GEM-X)",
+          "bytes": 3833548,
+          "sha256": "f507c5409e2747fc94dfdb381ac905a70fb9cbf29f8588ffb0c1794dfe6c4a48"
+        },
+        {
+          "path": "runs/v2p-proxy-levels-s13-20261212/04-828942873c796c38.png",
+          "kind": "image",
+          "label": "Still · follow camera",
+          "bytes": 716692,
+          "sha256": "828942873c796c38ac4ee32c49380bea3b9fc0ea0df4f8799f67ea5d5ad48f29"
+        }
+      ]
+    },
     {
       "id": "c2g-vesper-proxy-20261212-v1",
       "title": "Vesper of Embers · UE Proxy 导出 v1：B 盒子世界 / C 深度 / 分割 / 逻辑 / E 方块人",
