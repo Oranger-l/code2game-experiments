@@ -1,7 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T14:01:02.310477Z",
+  "updated_at": "2026-12-12T14:01:10.986026Z",
   "experiments": [
+    {
+      "id": "c2g-design-lanternwake-20261212-v1",
+      "title": "墓园守灯 · Lanternwake：双人合作关卡成片",
+      "description": "夜里的围墙墓园。B 取下门口的提灯，去点燃镇灵石周围的三座火盆；每点一座，附近坟墓里的亡者就爬出来扑向灯光，A 守在火盆与坟墓之间把它们斩倒（每个两斩）。第三座火盆点燃后，魔王破土而出追杀 A；A 站在镇灵石上做诱饵，B 在它踏进结界时敲响教堂钟，三道火矛射入结界，A 翻滚闪开，魔王焚灭，天亮。失败测试：无人护卫时点火盆（B 被亡者扑倒）、魔王未进结界就敲钟（A 被劈倒）。\n\n渲染方式：UE 5.5 + CoopBridge 插件，关卡由规则 JSON 驱动；成片是机器人按主线脚本、以固定步长和模拟按键打出的一趟，事件驱动的镜头脚本取景；原片 1920×1080 60 fps，本页为浏览器预览版（960×540，30 fps，H.264），音轨为离线合成的音效与配乐。画面上方的 HUD 显示当前章节与 A、B 各自的任务。测试：主线必须按序触发全部关键事件并通关；失败路线必须以设计的方式失败；另有两人不动、只有 A、只有 B 三条防单人通关测试。总览（章节、依赖、测试矩阵、事件时间轴、路径示意）见 c2g-design-coop-levels-20261212-v1。\n\n已知问题：魔王焚灭的爆炸仍偏大；个别近景机位在提灯人身后。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "co-op",
+        "level-design",
+        "film",
+        "lanternwake"
+      ],
+      "metrics": {
+        "happy path (s)": 45.75,
+        "scenario tests": "6/6 PASS",
+        "frames (1080p60 original)": 2744,
+        "preview": "960x540 30 fps H.264 + AAC",
+        "flicker check: max frame jump": 5.9
+      },
+      "created_at": "2026-12-12T14:01:10.986026Z",
+      "assets": [
+        {
+          "path": "runs/c2g-design-lanternwake-20261212-v1/01-64a3616071a5e4a5.mp4",
+          "kind": "video",
+          "label": "成片（机器人按主线打出，带音效与配乐）",
+          "bytes": 9231014,
+          "sha256": "64a3616071a5e4a5dac47334be20f0863aa7aacc73f32ad53bb2a4d4e9429f4e"
+        },
+        {
+          "path": "runs/c2g-design-lanternwake-20261212-v1/02-dc7664d4492106f5.jpg",
+          "kind": "image",
+          "label": "关键事件截图表（每个事件后 0.3 s 与 1.5 s 各一帧）",
+          "bytes": 1410145,
+          "sha256": "dc7664d4492106f528cf73806cd59526b732aa7d98f558a6d86b22fb4a32a963"
+        }
+      ]
+    },
     {
       "id": "c2g-design-wyrm-20261212-v1",
       "title": "山城龙夜 · Wyrm over the Lantern Town：双人合作关卡成片",
