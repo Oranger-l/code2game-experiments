@@ -1,7 +1,44 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T13:39:21.477256Z",
+  "updated_at": "2026-12-12T14:00:53.106019Z",
   "experiments": [
+    {
+      "id": "c2g-design-stoneheart-20261212-v1",
+      "title": "石魂林冠 · Stoneheart Canopy：双人合作关卡成片",
+      "description": "日落时的丛林遗迹。持剑者 A 与执镜者 B 走进日晷广场，石魔从地下升起。只有 B 扶住的铜镜光斑能定住石魔，也只有在定身时 A 的剑才能伤它（三斩，石魔碎裂，留下发光的石心）。B 拾起石心，惊醒了从岩壁中破出的巨像，它追着持石心的人；A 扶住第二面铜镜，B 把巨像引进祭坛的光斑，趁它定身把石心放上祭坛，一道日光长矛击碎巨像。失败测试：不打光就砍石魔（被拍倒）、巨像未定身就去祭坛（被抓）。\n\n渲染方式：UE 5.5 + CoopBridge 插件，关卡由规则 JSON 驱动；成片是机器人按主线脚本、以固定步长和模拟按键打出的一趟，事件驱动的镜头脚本取景；原片 1920×1080 60 fps，本页为浏览器预览版（960×540，30 fps，H.264），音轨为离线合成的音效与配乐。画面上方的 HUD 显示当前章节与 A、B 各自的任务。测试：主线必须按序触发全部关键事件并通关；失败路线必须以设计的方式失败；另有两人不动、只有 A、只有 B 三条防单人通关测试。总览（章节、依赖、测试矩阵、事件时间轴、路径示意）见 c2g-design-coop-levels-20261212-v1。\n\n已知问题：开场与部分战斗镜头有前景蕨叶；结尾环绕镜头偏低。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "co-op",
+        "level-design",
+        "film",
+        "stoneheart"
+      ],
+      "metrics": {
+        "happy path (s)": 47.45,
+        "scenario tests": "6/6 PASS",
+        "frames (1080p60 original)": 2846,
+        "preview": "960x540 30 fps H.264 + AAC",
+        "flicker check: max frame jump": 15.5
+      },
+      "created_at": "2026-12-12T14:00:53.106019Z",
+      "assets": [
+        {
+          "path": "runs/c2g-design-stoneheart-20261212-v1/01-59adf89398bd378f.mp4",
+          "kind": "video",
+          "label": "成片（机器人按主线打出，带音效与配乐）",
+          "bytes": 16707804,
+          "sha256": "59adf89398bd378f393688eb12e851d877e463cf2c45b2e331b648e7e353a3d2"
+        },
+        {
+          "path": "runs/c2g-design-stoneheart-20261212-v1/02-cdf646dd380d4576.jpg",
+          "kind": "image",
+          "label": "关键事件截图表（每个事件后 0.3 s 与 1.5 s 各一帧）",
+          "bytes": 2344040,
+          "sha256": "cdf646dd380d457684adc5c37f73bd29b14f113d1acb9920c4fc37bbd98082e1"
+        }
+      ]
+    },
     {
       "id": "c2g-design-coop-levels-20261212-v1",
       "title": "Code2Game · 双人合作关卡 5 章：章节、规则依赖、测试矩阵与路径示意",
