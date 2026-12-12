@@ -1,7 +1,95 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T18:49:24.490064Z",
+  "updated_at": "2026-12-12T19:05:53.337151Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261212-b3",
+      "title": "机关交互短片库 · 第 3 批（完整 Proxy：细/中/粗 + 机关状态 + 深度 + 分割）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· bot_slowfield（时间·局部减速场）：A huge fan spins fast in a wall frame across the robot's way. The robot presses a switch: a ring of cyan lights marks a slow-time field around the fan, inside it the blades slow almost to a stop, and the robot steps through between them.\n· bot_phase_bridge（空间·维度切换（虚实））：A bridge of stone slabs crosses a glowing acid pool, but its middle slabs exist only in the other dimension and show as faint violet ghosts. The robot presses a switch: the world shifts violet, the ghost slabs turn solid while two posts of this world fade out, and the robot walks across.\n· bot_gravity_lift（空间·重力反转）：A heap of crates blocks a gap between two walls. A robot presses a violet gravity switch: the crates float up into the air, turning slowly, the robot walks under them through the gap, and when it is through gravity returns and the crates crash down behind it.\n· bot_replay_clone（时间·行为录制与回放）：A robot walks from a recorder pad to a pressure plate that opens a door, but the door shuts again as soon as it steps off. Its recorded run then replays: a dark shadow copy of the robot appears on the recorder pad, walks the same path onto the plate and holds it, and the real robot goes through the open door.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个“条件”视频（RGB | grey box | semantic | mask+skeleton，总览机位），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 4,
+        "total_seconds": 43.7,
+        "frames_per_view": 1044,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-12T19:05:53.337151Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/01-56fa94934a96705e.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 494108,
+          "sha256": "56fa94934a96705ec0c0f93ae5b8dd8bad30bbc4062bd4bb5197c1effe4c6195"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/02-6fba39e28cde59df.mp4",
+          "kind": "video",
+          "label": "bot_slowfield：时间·局部减速场｜总览 + 跟随视角",
+          "bytes": 2546164,
+          "sha256": "6fba39e28cde59dfc136094d44b67eb3d16190f4e16035bb12cb1b31d5acf701"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/03-64c221448057cf3a.mp4",
+          "kind": "video",
+          "label": "bot_slowfield：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 542899,
+          "sha256": "64c221448057cf3ac928a4fef4223e4348d8fbdfbf94be3c0a89a9bb1bf5d3be"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/04-f4c6f457b7b76979.mp4",
+          "kind": "video",
+          "label": "bot_phase_bridge：空间·维度切换（虚实）｜总览 + 跟随视角",
+          "bytes": 1959584,
+          "sha256": "f4c6f457b7b76979849ec3cac935d027d630084e8971581e8d8b5e8fd575b1a3"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/05-bb873d83e213dfe9.mp4",
+          "kind": "video",
+          "label": "bot_phase_bridge：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 372599,
+          "sha256": "bb873d83e213dfe971c40f52b0265bb93f493e1d8674a2a552135785255df3c9"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/06-11b9d0ee975d3eb6.mp4",
+          "kind": "video",
+          "label": "bot_gravity_lift：空间·重力反转｜总览 + 跟随视角",
+          "bytes": 2742155,
+          "sha256": "11b9d0ee975d3eb6565b1e8afdeb8ff35020f9961ebc7329d9018104b1c0974f"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/07-a7008d9b6194baca.mp4",
+          "kind": "video",
+          "label": "bot_gravity_lift：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 645592,
+          "sha256": "a7008d9b6194bacae970f6ce3db754705c5aacd1770e4535f6e4a64bad91e254"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/08-5ecf98d85a75b310.mp4",
+          "kind": "video",
+          "label": "bot_replay_clone：时间·行为录制与回放｜总览 + 跟随视角",
+          "bytes": 1911040,
+          "sha256": "5ecf98d85a75b3100b4a49dd4ff16a6bb66dc395d1f250baf35d8956e5b10355"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b3/09-1331ea4edb40cfdf.mp4",
+          "kind": "video",
+          "label": "bot_replay_clone：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 414890,
+          "sha256": "1331ea4edb40cfdf219c2efb2829fd0288f13fc9afac55899cc3473c801bd460"
+        }
+      ]
+    },
     {
       "id": "solar-streaming-20261212-v1",
       "title": "SolarRenderer 流式（因果）版实测：速度、画质与 80 秒整关闯关",
