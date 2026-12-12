@@ -1,7 +1,110 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T19:05:53.337151Z",
+  "updated_at": "2026-12-12T19:08:21.894195Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261212-b4",
+      "title": "机关交互短片库 · 第 4 批（神殿 + 跨海大桥，完整 Proxy：细/中/粗 + 机关状态 + 深度 + 分割）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· temple_pendulum_pause（时间·暂停）：Three heavy bronze pendulums swing across a fire-lit temple corridor. A woman touches a crystal: time stops, the pendulums hang frozen at the ends of their swings in a cold blue light, she walks between them, and behind her they swing again.\n· temple_mirror_twin（空间·镜像世界分身）：A line of light divides the marble floor; beyond it moves a dark shadow double of the woman, copying every step mirror-wise. She walks to her side of the line; her double steps onto a plate on the far side that she could never reach, and the jewel on the statue plinth lights.\n· temple_dragon_fuse（属性·敌人的火焰点燃引线）：A small dragon guards the statue hall. A swordswoman steps onto a bronze plate to wake it; it breathes a gout of fire at her, she rolls aside, and the flames land on an oil channel behind her: fire runs along the channel to two braziers by the statue, which blaze up.\n· bridge_dusk_lamps（环境·黄昏+人体感应路灯）：Evening comes over a misty coastal bridge as a woman walks along the sidewalk. The lamp posts stay dark until the light has greyed, and then each one switches on only while she is near it and goes out after she passes: evening and her presence together light the way.\n· bridge_barrier_gate（车辆·感应线圈→红绿灯→道闸）：A car drives along a coastal bridge road and stops over an induction loop set in the asphalt; the loop lights up, the traffic light turns from red to green, the striped barrier arm swings up, the car drives through, and once it has passed the arm comes down again.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个 Proxy 拼图视频（总览机位，上排 RGB | 细+机关状态 | 中+机关状态，下排 粗(盒子世界)+机关状态 | 深度 | 分割；没有 Proxy 拼图的旧片段换成“条件”视频），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "proxy-styled",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 5,
+        "total_seconds": 49.6,
+        "frames_per_view": 1185,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-12T19:08:21.894195Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/01-4c61e27c5d3d3f52.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 548989,
+          "sha256": "4c61e27c5d3d3f5260397b1e8649e57eb5c294af51d3e639daf1182e1c10a6c7"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/02-be196cf6bc7cc566.mp4",
+          "kind": "video",
+          "label": "temple_pendulum_pause：时间·暂停｜总览 + 跟随视角",
+          "bytes": 1937455,
+          "sha256": "be196cf6bc7cc56633091049fed06671560793829fe8376e6438d250ca8260cb"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/03-c7dce5400bf65022.mp4",
+          "kind": "video",
+          "label": "temple_pendulum_pause：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 1006595,
+          "sha256": "c7dce5400bf6502213a7d6205b11d3d8bad87f0756da64953baa861bccf7b90d"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/04-63f5c388c2e75db2.mp4",
+          "kind": "video",
+          "label": "temple_mirror_twin：空间·镜像世界分身｜总览 + 跟随视角",
+          "bytes": 935995,
+          "sha256": "63f5c388c2e75db23f5d4f1436f58ae264710a190b98edf35805068dc403f97e"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/05-74e8a651e272f23f.mp4",
+          "kind": "video",
+          "label": "temple_mirror_twin：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 269912,
+          "sha256": "74e8a651e272f23f8370a4f9f614f908351f66e12d12302f33d9df00c112e253"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/06-cf36a636aacbcaf4.mp4",
+          "kind": "video",
+          "label": "temple_dragon_fuse：属性·敌人的火焰点燃引线｜总览 + 跟随视角",
+          "bytes": 1827831,
+          "sha256": "cf36a636aacbcaf457e5e7536cd414e375cf0b1348f3cfe8771ff5ea0c9fa8cf"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/07-c0825d1a93416665.mp4",
+          "kind": "video",
+          "label": "temple_dragon_fuse：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 600408,
+          "sha256": "c0825d1a934166657c20e90f2f0e799050b8fdee63e49fec234f2c0ef096d856"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/08-9a94d8ffdeea6adc.mp4",
+          "kind": "video",
+          "label": "bridge_dusk_lamps：环境·黄昏+人体感应路灯｜总览 + 跟随视角",
+          "bytes": 1115797,
+          "sha256": "9a94d8ffdeea6adc4d2d92ad81073dede14ee52b1435e26349a5bfdd6611ffa6"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/09-50cfd7507c61b77f.mp4",
+          "kind": "video",
+          "label": "bridge_dusk_lamps：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 356875,
+          "sha256": "50cfd7507c61b77f3ee9609b9dd07625cf135caeb73893702474928c0cf7a763"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/10-b79090f2becbbd43.mp4",
+          "kind": "video",
+          "label": "bridge_barrier_gate：车辆·感应线圈→红绿灯→道闸｜总览 + 跟随视角",
+          "bytes": 653142,
+          "sha256": "b79090f2becbbd434a836ad913429c1a426ec58b735ba1f7747e099b60a50ca5"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b4/11-2c9960fef1afc092.mp4",
+          "kind": "video",
+          "label": "bridge_barrier_gate：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 187219,
+          "sha256": "2c9960fef1afc09258f63d5d34e18c5033aab9ced529f81bcb6bab8ae2d6b17d"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261212-b3",
       "title": "机关交互短片库 · 第 3 批（完整 Proxy：细/中/粗 + 机关状态 + 深度 + 分割）",
