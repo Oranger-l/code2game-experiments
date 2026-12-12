@@ -1,7 +1,80 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T14:10:14.744026Z",
+  "updated_at": "2026-12-12T15:01:14.691665Z",
   "experiments": [
+    {
+      "id": "solar-vesper-coarse-medium-20261212-v1",
+      "title": "SolarRenderer × 自研 UE 关卡 Vesper of Embers · 粗/中粒度 Proxy v3 + 机关状态",
+      "description": "问题：上一版（solar-s13-*）给 SolarRenderer 的是逐面精确的灰盒白膜和一个简单关卡，任何模型都容易对齐。这一版改用我们在 UE 里设计的双人合作关卡「晚祷余烬 · Vesper of Embers」（哥特大教堂：巡游侧廊的魔犬、门厅的钟、两台侧廊绞盘、圣坛闸门、圣杯、吊灯绳），输入换成中/粗粒度的 Proxy v3，并带上我们设计的机关状态渲染。Proxy 与真实渲染逐帧锁定（根节点、骨骼、相机最大偏差 0.0 cm / 0.0°）。\n输入：粗 = B 盒子世界（1 m 网格、46 个部件、20112→4156 个三角形；长椅、立柱、台阶、机关与魔犬都是盒子，玩家是一个彩色椭球，墙、窗、装饰不在 proxy 里，只写进文字 prompt）；中 = E 方块人（玩家按骨骼拆成方块并保留真实姿态，机关保留大致形状，魔犬保留轮廓）；“+状态”= 正在动作的机关、绳与魔犬画成琥珀色。片段：4 段 × 158 帧（6.6 s）：钟声引来魔犬（B 跟随）、摇绞盘直到棘爪锁住（A 跟随）、吊灯砸中冲锋的魔犬（A 跟随 / 固定机位）。\n本页视频：首帧由 Qwen-Image-Edit-2511 只从 proxy 第 0 帧生成（不含任何真实画面像素），SolarRenderer（MiniMax-H3 + control/4-step LoRA，4 步，seed 0）分别用粗、中 proxy 渲染；每段左上为粗输入、右上为中输入、下排为对应渲染。以真实画面第 0 帧为首帧的对照组（粗+状态 / 粗 / 中+状态 / 粗分割 / 细粒度白膜参考，共 16 段）也已渲染并与真实视频逐帧比较；由于真实画面所用素材包的授权尚未核实，这些画面不公开，只给下列指标。\n结果：① 布局、镜头运动、角色动作和机关时机都跟随了粗/中 proxy，画面达到成片质感。② 中粒度在 4 个片段上都最好：以真实首帧时 PSNR 23.1 vs 22.0 dB，SSIM 0.776 vs 0.749，后段（第 120–157 帧）SSIM 0.659 vs 0.618。③ 决定性差别在生物和机关结局：钟声片段里中途入画的魔犬，以真实首帧时只有中粒度轮廓能渲出来（粗粒度盒子只给出一只远处的小黑狗）；生成的首帧里远处已经画出魔犬时，粗、中都能把它推近。A 跟随机位的吊灯片段里，“魔犬被压在吊灯下”的结局中粒度 2/2、细粒度 1/1 正确，粗粒度（含状态、无状态、粗分割）0/4（魔犬消失或仍站着）；固定远景机位下，所有输入都让吊灯落在魔犬身上。④ 琥珀色状态着色没有可测的作用（PSNR 只差 0.05 dB，画面无差别）：它标的是“正在动作”，不对应真实画面里看得见的外观变化，而上一版里直接画出“亮着的灯”的状态灰盒能把灯的亮灭时机渲对。⑤ 细粒度白膜参考：后段结构最准（A 跟随吊灯片段后段 SSIM 0.488，中 0.431，粗 0.396），但白膜的灰色带偏了颜色（PSNR 低 3–7 dB）。\n失败与限制：从粗 proxy 生成首帧时，图像模型会照搬椭球和盒子（钟声片段 7 个 seed 里 6 个残留椭球）、看不出朝向（A 跟随吊灯片段 11 个 seed 全是背影，所以该片段开头角色背对镜头，与 proxy 中朝镜头走来不一致），也会漏掉远处的魔犬（需在提示词里点名）；镜头转到首帧没拍到的区域时，几何由模型补出，与真实关卡不同；火星爆散弱于真实画面；只有一个关卡、一个 seed，用的是 v1 proxy（低角度硬阴影，v2 柔光尚未完成）。",
+      "tags": [
+        "solarrenderer",
+        "ue-proxy",
+        "proxy-v3",
+        "coarse",
+        "medium",
+        "game-mechanics",
+        "vesper"
+      ],
+      "metrics": {
+        "psnr_real_first_coarse_state_db": 22.0,
+        "psnr_real_first_coarse_nostate_db": 21.95,
+        "psnr_real_first_medium_state_db": 23.09,
+        "ssim_real_first_coarse_state": 0.749,
+        "ssim_real_first_medium_state": 0.776,
+        "late_ssim_real_first_coarse_state": 0.618,
+        "late_ssim_real_first_medium_state": 0.659,
+        "late_ssim_chandelier_follow_coarse": 0.396,
+        "late_ssim_chandelier_follow_medium": 0.431,
+        "late_ssim_chandelier_follow_fine_ref": 0.488,
+        "psnr_chandelier_follow_fine_ref_db": 17.36,
+        "bell_beast_rendered_real_first": "medium yes, coarse no",
+        "gen_first_frame_facing_correct_chandelier_follow": "0/11 seeds",
+        "windows_x_frames": "4 x 158",
+        "renders": 24,
+        "proxy_lock_max_offset_cm": 0.0,
+        "beast_crushed_follow_cam_medium": "2/2",
+        "beast_crushed_follow_cam_coarse_family": "0/4",
+        "beast_crushed_follow_cam_fine_ref": "1/1"
+      },
+      "created_at": "2026-12-12T15:01:14.691665Z",
+      "assets": [
+        {
+          "path": "runs/solar-vesper-coarse-medium-20261212-v1/01-b2e97aea655c7c14.mp4",
+          "kind": "video",
+          "label": "吊灯砸魔犬 · A 跟随：粗输入 | 中输入 / 粗渲染 | 中渲染",
+          "bytes": 1736075,
+          "sha256": "b2e97aea655c7c14841647fcc0e9d74d4304693f20c177bb47917033438e1528"
+        },
+        {
+          "path": "runs/solar-vesper-coarse-medium-20261212-v1/02-ea16c00ae744738d.mp4",
+          "kind": "video",
+          "label": "吊灯砸魔犬 · 固定机位：粗输入 | 中输入 / 粗渲染 | 中渲染",
+          "bytes": 975213,
+          "sha256": "ea16c00ae744738deec0b5ee34a62c310d27135ab6eede15b3cb5272a38062f7"
+        },
+        {
+          "path": "runs/solar-vesper-coarse-medium-20261212-v1/03-0b1898709d56faf1.mp4",
+          "kind": "video",
+          "label": "钟声引魔犬 · B 跟随：粗输入 | 中输入 / 粗渲染 | 中渲染",
+          "bytes": 542304,
+          "sha256": "0b1898709d56faf151f2241cb3c0018b9689e68eb59da46f19942ae8858ffdf3"
+        },
+        {
+          "path": "runs/solar-vesper-coarse-medium-20261212-v1/04-1a4dcea8733e6346.mp4",
+          "kind": "video",
+          "label": "摇绞盘 · A 跟随：粗输入 | 中输入 / 粗渲染 | 中渲染",
+          "bytes": 1451004,
+          "sha256": "1a4dcea8733e6346b5e47f6248759f8c7fb9ea6e986d689a8b1ab9435253c301"
+        },
+        {
+          "path": "runs/solar-vesper-coarse-medium-20261212-v1/05-57d055f3c258c1e3.jpg",
+          "kind": "image",
+          "label": "吊灯片段关键帧：每个机位依次为粗输入、粗渲染、中输入、中渲染",
+          "bytes": 726679,
+          "sha256": "57d055f3c258c1e3e9826d530be33d38897b91ec116d4c80ae8e9f619825f8b6"
+        }
+      ]
+    },
     {
       "id": "c2g-design-coop-levels-20261212-v2",
       "title": "Code2Game · 双人合作关卡 5 章：总览 v2（时间轴标签不再重叠，加第五关静帧）",
