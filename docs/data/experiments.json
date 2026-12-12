@@ -1,7 +1,125 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T15:01:14.691665Z",
+  "updated_at": "2026-12-12T16:11:25.107195Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261212-b1",
+      "title": "机关交互短片库 · 第 1 批：按钮门、重量压板、风扇弹射、能量传导、射爆气球、声波水晶",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· bot_button_door（触发·按钮→开门）：A small orange robot walks to a floor button, presses it with its hand; the button sinks, the lamp over the doorway turns from red to green, the door panel slides into the wall and the robot walks through.\n· bot_plate_steps（触发·重量压板 + 运动·升降地板（双人协作））：Two partners: a woman steps onto a pressure plate and stays on it; the plate sinks and its light turns green, three stone steps rise one after another out of the ground, and a small robot climbs them onto a high block.\n· bot_fan_launch（运动·弹射（风扇））：A small robot steps onto a floor fan; the blades spin up, wind streams rise, and the gust throws the robot up in an arc onto a tall block, where it lands and waves.\n· bot_orb_conduit（传导·能量传递链）：A small robot picks a glowing energy orb off its stand, carries it to an empty socket and sets it in; energy runs along the cable node by node to a satellite dish, which swings up and lights its beacon.\n· temple_balloons（属性·气球被射爆 + 连锁）：An archer stands in a marble temple hall. Three balloons float on strings above the floor; she draws and looses an arrow at each in turn, each balloon bursts, and with the last one gone the braziers by the statue blaze up.\n· temple_gong_wave（触发·声音传播）：A knight strikes a bronze gong with his sword; the sound rolls out across the temple hall and one by one, nearest first, the crystals around the floor light up as the wave reaches them, ending with the jewel on the statue plinth.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个“条件”视频（RGB | grey box | semantic | mask+skeleton，总览机位），外加全批次缩略图。\n已知问题（下一批修正）：temple_balloons、temple_gong_wave 结尾新增火光/水晶光源偏强，石台过曝；bot_orb_conduit 的总览机位偏松，取球时角色在画面左缘；bot_fan_launch 风扇的风效较弱。temple_mirror（总览机位没拍到角色）、temple_memory_floor（未点亮的地砖也偏亮）、temple_pendulum_pause 与 bot_teleport（逻辑未通过：角色被墙/传送台边缘卡住）已修改，随第 2 批重渲。全部片段为固定步长下的脚本机器人输入，规则检查（24 fps）通过后才采集。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 6,
+        "total_seconds": 60.4,
+        "frames_per_view": 1444,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768,
+        "solar_windows_8s": 15,
+        "solar_samples": 60
+      },
+      "created_at": "2026-12-12T16:11:25.107195Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/01-2bd5b35f399a8325.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 767981,
+          "sha256": "2bd5b35f399a8325eb31acd77110aea7abd71713bd59822e91822acb27b2327a"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/02-360f76f4503b175c.mp4",
+          "kind": "video",
+          "label": "bot_button_door：触发·按钮→开门｜总览 + 跟随视角",
+          "bytes": 1839442,
+          "sha256": "360f76f4503b175ce64648e70db1ced8351bd7db21654baf990be37a617fcdf5"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/03-a28b9bf20fe1b944.mp4",
+          "kind": "video",
+          "label": "bot_button_door：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 677877,
+          "sha256": "a28b9bf20fe1b94408ada91e26abddbf4886661c2dc25cbb8ae7fb8d556c913d"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/04-b6a684fc5687c5b7.mp4",
+          "kind": "video",
+          "label": "bot_plate_steps：触发·重量压板 + 运动·升降地板（双人协作）｜总览 + 跟随视角",
+          "bytes": 2897924,
+          "sha256": "b6a684fc5687c5b74047751c734ad70883b0b3675d29e012275ca3f802bf16ad"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/05-15933ff7e69d9d4f.mp4",
+          "kind": "video",
+          "label": "bot_plate_steps：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 710815,
+          "sha256": "15933ff7e69d9d4f2b1f811aa480ce176d85b5a74003bf08e19d0dde7fc4246f"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/06-c32ba414384e9789.mp4",
+          "kind": "video",
+          "label": "bot_fan_launch：运动·弹射（风扇）｜总览 + 跟随视角",
+          "bytes": 2106983,
+          "sha256": "c32ba414384e9789d4343b78c5ae1d192ce6c8f5e07263f4df156b2d4aaee8e4"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/07-67b721cd1d69a0ed.mp4",
+          "kind": "video",
+          "label": "bot_fan_launch：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 838868,
+          "sha256": "67b721cd1d69a0edb1c4586769c31fd34ab8eb5b7930e9b28a4b33a933bcdae8"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/08-bcda908f5337dde4.mp4",
+          "kind": "video",
+          "label": "bot_orb_conduit：传导·能量传递链｜总览 + 跟随视角",
+          "bytes": 2646128,
+          "sha256": "bcda908f5337dde43f1215b99aa576544bdfe167f8057565e7673984db57dbc0"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/09-1a7d95da1505ba9e.mp4",
+          "kind": "video",
+          "label": "bot_orb_conduit：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 405658,
+          "sha256": "1a7d95da1505ba9ea605ffcdc584dd18c47f43993255a198332c4ec4640c1430"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/10-21eb262562b8b49e.mp4",
+          "kind": "video",
+          "label": "temple_balloons：属性·气球被射爆 + 连锁｜总览 + 跟随视角",
+          "bytes": 1393079,
+          "sha256": "21eb262562b8b49e55f941458b75b919e34595c84aae7b640e4f5281b6cc9393"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/11-98ff699985edec63.mp4",
+          "kind": "video",
+          "label": "temple_balloons：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 922032,
+          "sha256": "98ff699985edec63ddf0ea831d8788dbe2d3180f8c241d60d8693aa6b25bb913"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/12-103e19565a9895d2.mp4",
+          "kind": "video",
+          "label": "temple_gong_wave：触发·声音传播｜总览 + 跟随视角",
+          "bytes": 1492378,
+          "sha256": "103e19565a9895d226c50f084eae1d0c3cdc266e49026873a911d87bd9b404fe"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b1/13-acaeb592838a5add.mp4",
+          "kind": "video",
+          "label": "temple_gong_wave：RGB | grey box | semantic | mask+skeleton",
+          "bytes": 858458,
+          "sha256": "acaeb592838a5addbe56c9a6b422cea2ed97bb3f45cd9d75c81fb31368277bd5"
+        }
+      ]
+    },
     {
       "id": "solar-vesper-coarse-medium-20261212-v1",
       "title": "SolarRenderer × 自研 UE 关卡 Vesper of Embers · 粗/中粒度 Proxy v3 + 机关状态",
