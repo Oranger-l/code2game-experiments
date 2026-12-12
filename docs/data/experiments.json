@@ -1,7 +1,49 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T14:01:19.250235Z",
+  "updated_at": "2026-12-12T14:10:14.744026Z",
   "experiments": [
+    {
+      "id": "c2g-design-coop-levels-20261212-v2",
+      "title": "Code2Game · 双人合作关卡 5 章：总览 v2（时间轴标签不再重叠，加第五关静帧）",
+      "description": "五个原创双人合作关卡（UE 5.5 + CoopBridge 插件，关卡由规则 JSON 驱动），每关在一张不同的场景地图上搭建机关、敌人与事件镜头：石魂林冠（铜镜光束定身石魔、双光束封印巨像）、山城龙夜（敲钟引龙、诱饵火箭、在龙息间隙下山、双引信烟花击落巨龙）、墓园守灯（提灯点火盆唤醒亡者、护灯斩敌、结界敲钟焚魔）、鬼灯城下（击鼓时射封印、影武者、射绳荡过鬼火、射落三盏旋转鬼火灯后斩鬼王）、竹影迷径（回声竹报序敲竹铃、提灯照出影子、护住神龛之灯）。\n\n页面内容只来自我们自己的设计数据：每关的章节与 A/B 分工、“谁需要谁”的依赖（每条都有一条专门的失败测试）、测试矩阵、主线事件时间轴、以及由关卡区域坐标和机器人路径画的俯视示意。测试在引擎里以固定步长、机器人模拟按键运行：主线必须按序触发全部关键事件并通关；失败路线必须以设计好的方式失败；另有两人不动、只有 A、只有 B 三条防单人通关的测试。\n\n已知局限：成片均为机器人按主线脚本打出，真人 -CoopPlay 双人游玩尚未由人实测；竹影迷径（第五关）的成片未能完成：该竹林地图在 4 个不同节点上都让渲染器在第 3 帧卡死（Vulkan 命令缓冲超时），关闭 Lumen、虚拟阴影、体积雾、景深后仍然如此；本页附它的一组静帧（20 张，均匀取自主线全程，画面偏暗）。前四关的成片见 c2g-design-{stoneheart,wyrm,lanternwake,onibi}-20261212-v1。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "co-op",
+        "level-design",
+        "rules",
+        "scenario-tests"
+      ],
+      "metrics": {
+        "levels": 5,
+        "scenario tests": 32,
+        "scenario tests passed": 32,
+        "stoneheart happy path (s)": 47.45,
+        "wyrm happy path (s)": 86.2,
+        "lanternwake happy path (s)": 45.75,
+        "onibi happy path (s)": 51.45,
+        "bamboo happy path (s)": 52.02,
+        "failure routes (designed to fail)": 12,
+        "anti-solo tests": 15
+      },
+      "created_at": "2026-12-12T14:10:14.744026Z",
+      "assets": [
+        {
+          "path": "runs/c2g-design-coop-levels-20261212-v2/01-6a38d6e13520e149.html",
+          "kind": "html",
+          "label": "五关总览：章节、依赖、测试、事件时间轴、路径示意",
+          "bytes": 63269,
+          "sha256": "6a38d6e13520e149872969778edadfb6b2bae8c1fbe9bb440b9797705fe307c4"
+        },
+        {
+          "path": "runs/c2g-design-coop-levels-20261212-v2/02-8be65249eb36f846.jpg",
+          "kind": "image",
+          "label": "第五关 · 竹影迷径 主线静帧（20 张，成片未能渲染）",
+          "bytes": 644425,
+          "sha256": "8be65249eb36f8462cfdcf7aa6b243e51ef39be20aba1761e7f48d343d5df330"
+        }
+      ]
+    },
     {
       "id": "c2g-design-onibi-20261212-v1",
       "title": "鬼灯城下 · Onibi over the Castle Town：双人合作关卡成片",
