@@ -1,7 +1,56 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T17:31:31.574261Z",
+  "updated_at": "2026-12-12T18:49:24.490064Z",
   "experiments": [
+    {
+      "id": "solar-streaming-20261212-v1",
+      "title": "SolarRenderer 流式（因果）版实测：速度、画质与 80 秒整关闯关",
+      "description": "问题：SolarRenderer 的流式（因果）版本在我们的集群上能跑多快、画质如何、能否一口气渲染整关闯关？\n设置：因果 LoRA 对（官方 causal control + 4-step，sha256 已校验），块因果、每块 5 个 latent（≈15.8 帧），看 6 块结构窗口和 5 块历史；集群环境没有 flash-attn，用等价的 SDPA 垫片；1 张 H200，未用 Reactor。\n速度：首块 12.52 s 出画，之后每块中位 28.8 s，采样 0.6 fps，158 帧要 264.6 s（双向版 149 s），峰值显存 119.7 GiB（双向 89）。比实时慢约 40 倍；论文的实时 24–28 fps 需要 Reactor 在 4×B200 上。\n画质：同一真实首帧下，跟拍片段镜头大甩后流式掉得更多（后段 SSIM 0.31 vs 双向 0.43），固定机位钟声片段接近（0.84 vs 0.87）。\n整关：固定机位下把整段通关（敲钟引魔犬→两台绞盘升闸门→取圣杯→魔犬冲锋→割绳吊灯砸中→会合、烛火重燃）79.5 s / 1909 帧一次流式渲染，输入为中粒度积木人+机关状态 proxy，首帧由 proxy 生成（无真实像素）。\n整关结果：113 块，首块 19 s，之后每块中位 38 s（比短片慢），0.44 fps，采样 72 分钟，峰值显存 138 GiB（H200 上限 141）。画质前约 6 s 干净，约 20 s 起出现块状拉丝，48 s 后满屏碎片状亮斑；同一设置下用真实首帧的版本与真实渲染的 SSIM 从前 10 s 的 0.83 降到后 10 s 的 0.34。布局和魔犬冲锋这类大动作仍跟 proxy，但超过训练长度（6.6 s）约 15 s 后在我们的设置下不可用：整关闯关视频应改用双向 6.6 s 窗口接力（上一段末帧作下一段首帧）或每约 10 s 用干净帧重启流。",
+      "tags": [
+        "solarrenderer",
+        "streaming",
+        "causal",
+        "long-video",
+        "vesper",
+        "speed"
+      ],
+      "metrics": {
+        "chunk_frames": 15.8,
+        "first_chunk_s": 12.52,
+        "median_chunk_s": 28.8,
+        "sampling_fps_1xH200": 0.6,
+        "peak_gib_causal": 119.7,
+        "sample_s_causal_158f": 264.6,
+        "sample_s_bidirectional_158f": 149.2,
+        "late_ssim_follow_cam_causal": 0.31,
+        "late_ssim_follow_cam_bidirectional": 0.431,
+        "late_ssim_bell_causal": 0.842,
+        "late_ssim_bell_bidirectional": 0.872,
+        "w2fullg_ue_frames": 1909,
+        "w2fullg_ue_ssim_first_10s": 0.831,
+        "w2fullg_ue_ssim_last_10s": 0.342,
+        "full_level_sample_minutes": 71.6,
+        "full_level_peak_gib": 138.2,
+        "full_level_median_chunk_s": 38.47
+      },
+      "created_at": "2026-12-12T18:49:24.490064Z",
+      "assets": [
+        {
+          "path": "runs/solar-streaming-20261212-v1/01-246a4d872b8f1f1a.mp4",
+          "kind": "video",
+          "label": "整关 79.5 s 流式渲染：左 proxy（中粒度+状态）| 右 SolarRenderer 流式",
+          "bytes": 3651461,
+          "sha256": "246a4d872b8f1f1a47fa58b8bf01919f0cfcbf021c67b9a105cf298eb5c76606"
+        },
+        {
+          "path": "runs/solar-streaming-20261212-v1/02-fb0f55bc6ee8160f.jpg",
+          "kind": "image",
+          "label": "整关关键事件帧：proxy 与流式渲染",
+          "bytes": 252673,
+          "sha256": "fb0f55bc6ee8160f4379c8527a0cd4d820dd61db3c9d6e47ac4c38e3845b3820"
+        }
+      ]
+    },
     {
       "id": "c2g-vesper-proxy-20261212-v2",
       "title": "Vesper of Embers · UE Proxy v2：粗 / 中 / 细三种粒度 + 机关状态（中性光照）",
