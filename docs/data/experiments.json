@@ -1,7 +1,138 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T16:06:57.162523Z",
+  "updated_at": "2026-12-13T17:35:40.502919Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261213-b9",
+      "title": "机关交互短片库 · 第 9 批（新机关：图案逻辑 / 双人协作 / 滚石追逐 / 伤害释放 / 齿轮传动 / 物体交换 / 三环金库，完整 Proxy，守卫 + 质检 + 人工审片）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· palace_lantern_code（图案逻辑·对照石碑点灯（开关可撤销））：In a sunlit palace courtyard a carved stone tablet on a grey wall shows three small lights: lit, dark, lit. Three stone lanterns stand in a row in front of it. A young woman lights the middle lantern, sees it is wrong and puts it out again, then lights the two outer lanterns; now they match the tablet, its frame glows gold and the stone gate in the wall sinks into the ground.\n· palace_coop_hold_gate（双人协作·一人压板一人锁门）：In a sunlit palace courtyard a heavy stone gate closes the way through a grey wall. A big armoured knight stands on a bronze plate and the gate rises; a young woman runs through, pulls a bronze lock ring on the far side, and the gate stays up when the knight steps off the plate and walks through after her.\n· temple_rolling_boulder（追逐·踩中机关→巨石滚来→躲进掩体）：In a dim marble temple hall a fighter steps on a loose floor tile; behind her a huge sandstone ball rolls off its stone cradle and thunders down the hall after her. She sprints ahead of it, ducks behind a stone block at the side just in time, and the ball crashes into the stone barrier at the end of the hall in a burst of dust.\n· palace_damage_release（创意·伤害储存与释放（炸墙））：In a sunlit palace courtyard a low stone wall blocks the way to the hall. A swordswoman strikes a tall blue crystal pillar three times; each blow fills one more ring of light around it, and after the third the stored force bursts out in a flash that blasts the wall apart, stones tumbling across the sand, and she walks through the gap.\n· factory_gear_train（传动·齿轮组反向啮合→卷起卷帘门）：In the sunny yard of an abandoned factory four big steel gears of different sizes sit meshed together on a rusty steel wall beside a closed shutter. A small robot pulls the motor lever; the gears start to turn, each one against its neighbour and the big ones slower, and the last gear winds the shutter up, revealing a crate of glowing batteries.\n· temple_swap_places（空间·物体交换位置（压板））：In a marble temple hall a heavy stone statue stands on a glowing rune circle on one side, and a light metal lantern stands on a second circle on a floor plate across the hall. A woman touches the swap rune between them: both flash with light and trade places, the heavy statue sinks the plate, and the jewel on the statue plinth lights up.\n· factory_vault_rings（对齐·三环密码锁→激光开金库）：In the sunny yard of an abandoned factory three glowing blue rings stand in a row in front of a heavy steel vault door; each ring has one piece missing. A small robot presses the button under each ring in turn and the ring turns until its gap is at the top; when all three gaps line up, a red laser shoots through them into the lock and the two halves of the vault door slide apart on a golden glow.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个 Proxy 拼图视频（总览机位，上排 RGB | 细+机关状态 | 中+机关状态，下排 粗(盒子世界)+机关状态 | 深度 | 分割；没有 Proxy 拼图的旧片段换成“条件”视频），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "proxy-styled",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 7,
+        "total_seconds": 90.0,
+        "frames_per_view": 2154,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-13T17:35:40.502919Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/01-dea9d767ade9947f.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 841225,
+          "sha256": "dea9d767ade9947fa7fe697c7202609b4c2db01c6c2fda57ce2d5dbb40b048dc"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/02-7a7781941a5d0dac.mp4",
+          "kind": "video",
+          "label": "palace_lantern_code：图案逻辑·对照石碑点灯（开关可撤销）｜总览 + 跟随视角",
+          "bytes": 3274648,
+          "sha256": "7a7781941a5d0dace462a0a298f26760bf99f5f387a49566c4616ec8b2c2202f"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/03-8f5459159bd26bc7.mp4",
+          "kind": "video",
+          "label": "palace_lantern_code：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 646500,
+          "sha256": "8f5459159bd26bc7505bdc39cfac9fabd8fb1c15336205a662131447ce065a4a"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/04-28378a226e262d3d.mp4",
+          "kind": "video",
+          "label": "palace_coop_hold_gate：双人协作·一人压板一人锁门｜总览 + 跟随视角",
+          "bytes": 3564392,
+          "sha256": "28378a226e262d3d594fb2573120623a54968b9c193823af5e85c7ac8e335e00"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/05-530665ecf4f855db.mp4",
+          "kind": "video",
+          "label": "palace_coop_hold_gate：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 546112,
+          "sha256": "530665ecf4f855db319e0b9895c8055e21262956147875173065607b273b6f83"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/06-769cdddbfb7d5782.mp4",
+          "kind": "video",
+          "label": "temple_rolling_boulder：追逐·踩中机关→巨石滚来→躲进掩体｜总览 + 跟随视角",
+          "bytes": 1442219,
+          "sha256": "769cdddbfb7d5782a41e3671c3f69910b01a7b76d9cb0251b5bfd0c60f6e412d"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/07-7d1f6fe0d8db7df2.mp4",
+          "kind": "video",
+          "label": "temple_rolling_boulder：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 490744,
+          "sha256": "7d1f6fe0d8db7df2822ded840c6afa76aa37d2f446c17b22f4ed8a05e207cf3d"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/08-8a3ab64925968c2c.mp4",
+          "kind": "video",
+          "label": "palace_damage_release：创意·伤害储存与释放（炸墙）｜总览 + 跟随视角",
+          "bytes": 2675503,
+          "sha256": "8a3ab64925968c2c608d0080c9209b6bb2c6f82701dfe73a0492c4734ab05ce3"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/09-5207b1327dcef1cf.mp4",
+          "kind": "video",
+          "label": "palace_damage_release：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 762214,
+          "sha256": "5207b1327dcef1cfba4593bbe5cddce96e2891a0c3f9a301d2233255c284411e"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/10-84e26ffee2b63efd.mp4",
+          "kind": "video",
+          "label": "factory_gear_train：传动·齿轮组反向啮合→卷起卷帘门｜总览 + 跟随视角",
+          "bytes": 1997446,
+          "sha256": "84e26ffee2b63efd1f6b118f8d9c490ef6b64f9abc44f176874b77591922cbf7"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/11-c5560d1505d83f64.mp4",
+          "kind": "video",
+          "label": "factory_gear_train：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 749135,
+          "sha256": "c5560d1505d83f6464776d42adbac9fd0f8efcd4208118d15c1f5b428a792b02"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/12-d6412e8c602765b6.mp4",
+          "kind": "video",
+          "label": "temple_swap_places：空间·物体交换位置（压板）｜总览 + 跟随视角",
+          "bytes": 1402006,
+          "sha256": "d6412e8c602765b64f2e0612490491a2d51fe9ef14d83a766f6ede27b9b0cf69"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/13-8195361fbcf3d65c.mp4",
+          "kind": "video",
+          "label": "temple_swap_places：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 280729,
+          "sha256": "8195361fbcf3d65c841de0e11b87bf3313b214749973de778917db8c04245687"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/14-0e9ce5eda6877fd2.mp4",
+          "kind": "video",
+          "label": "factory_vault_rings：对齐·三环密码锁→激光开金库｜总览 + 跟随视角",
+          "bytes": 3792322,
+          "sha256": "0e9ce5eda6877fd2bc8becfb0a9a2feba4d4f10dc5fb8bbacd4aca4001ca2c40"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b9/15-90524335c454015c.mp4",
+          "kind": "video",
+          "label": "factory_vault_rings：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 552787,
+          "sha256": "90524335c454015ccd45716bbfbef829f3a00ce772e7a762072621913958cdf9"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261213-b8",
       "title": "机关交互短片库 · 第 8 批（新机关 + 修复版：棱镜分光 / 龙火融冰 / 重力传染 v2，完整 Proxy，几何守卫 + 画面质检）",
