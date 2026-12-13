@@ -1,7 +1,138 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T10:26:52.274995Z",
+  "updated_at": "2026-12-13T10:35:01.288207Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261213-b6",
+      "title": "机关交互短片库 · 第 6 批（修复版：墓园/战鼓 + 神殿与连锁机器重导出，完整 Proxy）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· cemetery_wisps（环境/生态·施法点火唤醒鬼火）：On a misty evening in an old graveyard an archer in leather armour raises her hand and casts a spell at an iron brazier, which bursts into flame; one by one, three pale blue wisp lights float up out of the lawn behind it.\n· castle_drum_gate（声音触发·战鼓开城门）：In a Japanese castle town on a sunny day a fighter strikes the head of a big war drum on its wooden stand; the drum booms and shakes, and up the street the two heavy leaves of the castle gate swing open; she runs up and through the gateway.\n· temple_mirror（传导·光线反射）：In a round marble temple hall a woman turns a bronze mirror on its stand with her hand; the sunbeam falling on it swings round onto the jewel at the foot of the statue, the jewel blazes, and two braziers beside the plinth catch fire one after the other.\n· temple_memory_floor（逻辑·顺序/记忆地板）：Nine stone tiles are set in the floor of a dark temple hall. Three of them flash in turn; the woman steps on the same three in the same order, each glows gold under her foot, and the ember bowl before the statue bursts into flame.\n· temple_balloons（属性·气球被射爆 + 连锁）：An archer stands in a marble temple hall. Three balloons float on strings above the floor; she draws and looses an arrow at each in turn, each balloon bursts, and with the last one gone the braziers by the statue blaze up.\n· temple_gaze_guardian（认知·凝视冻结）：A woman walks down a fire-lit temple corridor towards us. Behind her a stone statue glides after her whenever her back is turned; each time she turns to look at it, it stops dead. She hurries on and slips out past us as it closes in.\n· bot_chain_machine（机关嵌套·连锁机器）：A small robot presses one button and a chain of machines runs by itself: a wall fan spins up and blows, a windmill wheel in its draught starts turning, the turning wheel lights a row of lamps along a cable, and the last lamp raises a gate.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个 Proxy 拼图视频（总览机位，上排 RGB | 细+机关状态 | 中+机关状态，下排 粗(盒子世界)+机关状态 | 深度 | 分割；没有 Proxy 拼图的旧片段换成“条件”视频），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "proxy-styled",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 7,
+        "total_seconds": 77.5,
+        "frames_per_view": 1852,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-13T10:35:01.288207Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/01-992c2c2335b80242.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 930841,
+          "sha256": "992c2c2335b8024220f3b5848bedfd1517771a4aeaff708972959a706c1073e5"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/02-156aad59aa969059.mp4",
+          "kind": "video",
+          "label": "cemetery_wisps：环境/生态·施法点火唤醒鬼火｜总览 + 跟随视角",
+          "bytes": 4118909,
+          "sha256": "156aad59aa969059f69f8bf157c269c3acd400438a7cd55c1d7d7805ea1c316f"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/03-400b1aa452aeadfa.mp4",
+          "kind": "video",
+          "label": "cemetery_wisps：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 797193,
+          "sha256": "400b1aa452aeadfad0062dc474eac9d77eb43016b73580f72538a5c7829e4b2a"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/04-01a5754156b7b5ed.mp4",
+          "kind": "video",
+          "label": "castle_drum_gate：声音触发·战鼓开城门｜总览 + 跟随视角",
+          "bytes": 4538590,
+          "sha256": "01a5754156b7b5ed93bf37f5a244ebdff34bf26ecdb3f456f33392bb1b790ba5"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/05-75f00bcbdd12002f.mp4",
+          "kind": "video",
+          "label": "castle_drum_gate：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 683240,
+          "sha256": "75f00bcbdd12002fdfe4146f947b56615afad0f0b4dc5701366e4cdce34dcd57"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/06-b6a1c3881bcb7fd4.mp4",
+          "kind": "video",
+          "label": "temple_mirror：传导·光线反射｜总览 + 跟随视角",
+          "bytes": 2253920,
+          "sha256": "b6a1c3881bcb7fd4f61f471d828de8290653443abdfd3a7dec2394dcb9767c72"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/07-4904dab9c5860b74.mp4",
+          "kind": "video",
+          "label": "temple_mirror：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 549709,
+          "sha256": "4904dab9c5860b7413f2ac9435445ae8bd35f059752413c382f12bd9b8970f63"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/08-95cea923b67b7fae.mp4",
+          "kind": "video",
+          "label": "temple_memory_floor：逻辑·顺序/记忆地板｜总览 + 跟随视角",
+          "bytes": 2297685,
+          "sha256": "95cea923b67b7fae26f1375aa00a499bdce5cd6f84c6c461776ae0231dba879c"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/09-06560e5dee31686c.mp4",
+          "kind": "video",
+          "label": "temple_memory_floor：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 709406,
+          "sha256": "06560e5dee31686c4f097881a61b800b2612075b95aa20143f49cb9bd73e16c3"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/10-a973deb2e84f1c5f.mp4",
+          "kind": "video",
+          "label": "temple_balloons：属性·气球被射爆 + 连锁｜总览 + 跟随视角",
+          "bytes": 1213976,
+          "sha256": "a973deb2e84f1c5f76a248b21a5a8a4883aa7071e55aa1dcb61a3e3043acdf18"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/11-f7edf0f3bb880a30.mp4",
+          "kind": "video",
+          "label": "temple_balloons：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 388651,
+          "sha256": "f7edf0f3bb880a30538f651dff0a04d8d32cc8279c85dad4a035fa0a37088483"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/12-1dd1a5046628dbd5.mp4",
+          "kind": "video",
+          "label": "temple_gaze_guardian：认知·凝视冻结｜总览 + 跟随视角",
+          "bytes": 2097046,
+          "sha256": "1dd1a5046628dbd529effd22e75e773d7297ac4d6021027aff7ba4e797f91534"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/13-1abf1dc65d2a3025.mp4",
+          "kind": "video",
+          "label": "temple_gaze_guardian：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 532502,
+          "sha256": "1abf1dc65d2a3025e14306a3ca4a02a0647eb0dacd1ad06563a9b678003415d9"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/14-2747f533e4099017.mp4",
+          "kind": "video",
+          "label": "bot_chain_machine：机关嵌套·连锁机器｜总览 + 跟随视角",
+          "bytes": 1464215,
+          "sha256": "2747f533e40990179f89164b9240503689f70f6ff356bd9a90f0b5f5101bc640"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b6/15-78880824a22a579f.mp4",
+          "kind": "video",
+          "label": "bot_chain_machine：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 587490,
+          "sha256": "78880824a22a579f3599c3ecd271abaa53913c6c8c51aa4e1516831159609812"
+        }
+      ]
+    },
     {
       "id": "c2g-vesper-proxy-20261213-v4",
       "title": "Vesper of Embers · UE Proxy v4：粗 / 中 / 细三种粒度 + 机关状态（修正身份色，之后的导出都按此方案）",
