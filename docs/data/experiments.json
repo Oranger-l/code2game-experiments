@@ -1,7 +1,124 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T10:35:01.288207Z",
+  "updated_at": "2026-12-13T14:22:28.029344Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261213-b7",
+      "title": "机关交互短片库 · 第 7 批（新机关模块：宫殿 / 神殿 / 工厂，完整 Proxy + 几何守卫逐帧审核）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· palace_revolving_wall（运动·旋转墙开路）：In a sunlit palace courtyard a grey stone screen wall stands across the path to the hall. A young woman pulls a bronze ring on a post beside it, and the middle panel of the wall slowly turns a quarter circle on its pivot, opening two passages, and she walks through.\n· palace_bridge_rewind（时间·桥塌后倒流复原）：In a sunlit palace courtyard a short stone footbridge joins two raised stone platforms. It suddenly collapses, its slabs crashing onto the sand below; the young woman on the near platform touches a glowing blue time crystal, and the slabs lift off the sand and fly back up into place in reverse, the bridge whole again, and she walks across.\n· temple_sound_steps（创意·声音凝固成悬空台阶）：In a marble temple hall a knight strikes a bronze gong; rings of pale blue light burst out of it, fly across the hall, grow and freeze in mid-air one above the other, a floating staircase of glowing discs; he climbs it to a floating platform and touches the jewel there, which blazes up.\n· factory_crusher_line（运动·传送带+液压机压扁纸箱（周期障碍））：In the yard of an overgrown factory a small robot presses the start button of a conveyor line: an amber beacon starts to flash, cardboard boxes ride the belt one after another into a yellow hydraulic press, the ram slams down and flattens each box, and the flat sheets slide on to the end of the belt.\n· factory_gravity_contagion（创意·重力传染（箱子接连浮起））：In the sunny yard of an abandoned factory a row of five wooden crates stands on the concrete. A small robot taps the first one, which glows violet and floats up; the violet glow jumps to the next crate, which lifts off too, and so on down the row until all five crates hang turning slowly in the air.\n· factory_shooting_range（逻辑·顺序射击三块靶→计分板全亮→复位）：In the sunny yard of an old factory a big gunman in dark blue armour faces three round steel targets on posts. He shoots each one in turn with his shotgun: sparks fly, the plate flips back and a lamp on the score board lights; when all three are down the board flashes green and the targets spring back up.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个 Proxy 拼图视频（总览机位，上排 RGB | 细+机关状态 | 中+机关状态，下排 粗(盒子世界)+机关状态 | 深度 | 分割；没有 Proxy 拼图的旧片段换成“条件”视频），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "proxy-styled",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 6,
+        "total_seconds": 67.3,
+        "frames_per_view": 1608,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-13T14:22:28.029344Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/01-adacbf66fde1ae36.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 740574,
+          "sha256": "adacbf66fde1ae3602dc8a2ed60de162574a7c482f651ffc8e4d643258c22143"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/02-21762e433d7535be.mp4",
+          "kind": "video",
+          "label": "palace_revolving_wall：运动·旋转墙开路｜总览 + 跟随视角",
+          "bytes": 1520326,
+          "sha256": "21762e433d7535beb6e0a89d0f4641aae7beb5ea598cf4d749790784c7fa7392"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/03-c5e9da42bf30e89e.mp4",
+          "kind": "video",
+          "label": "palace_revolving_wall：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 273906,
+          "sha256": "c5e9da42bf30e89eef9d43c67ffd4e507174fbc779105e4117d91e427915196c"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/04-51d14aac6deb1534.mp4",
+          "kind": "video",
+          "label": "palace_bridge_rewind：时间·桥塌后倒流复原｜总览 + 跟随视角",
+          "bytes": 1880229,
+          "sha256": "51d14aac6deb1534522312bf84acb5160aeffa16ce28abf28f6371a09ba0c077"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/05-dd657ca2abad859b.mp4",
+          "kind": "video",
+          "label": "palace_bridge_rewind：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 477113,
+          "sha256": "dd657ca2abad859b27138d1d20a50affd99c1573df52bda140c4dcc87551e6bb"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/06-696dc42e7aad3337.mp4",
+          "kind": "video",
+          "label": "temple_sound_steps：创意·声音凝固成悬空台阶｜总览 + 跟随视角",
+          "bytes": 2717517,
+          "sha256": "696dc42e7aad3337b618e3f6633fda5477414e7ab37f5cbd172c6c186aae42a2"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/07-52887f8783c5cea8.mp4",
+          "kind": "video",
+          "label": "temple_sound_steps：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 776537,
+          "sha256": "52887f8783c5cea82f1b467490783058e32d9d9f84694e41fa27aeed2c48103a"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/08-29b7151daabdac8d.mp4",
+          "kind": "video",
+          "label": "factory_crusher_line：运动·传送带+液压机压扁纸箱（周期障碍）｜总览 + 跟随视角",
+          "bytes": 2015826,
+          "sha256": "29b7151daabdac8d3aed22fe0eb55b5124c09edc3a81d3283275f7a44e3a5bcc"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/09-1fd25211e1f91034.mp4",
+          "kind": "video",
+          "label": "factory_crusher_line：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 534242,
+          "sha256": "1fd25211e1f9103463d35bc4fa778287a855787b044085020e0825f473cb205e"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/10-04f058b0adfce45e.mp4",
+          "kind": "video",
+          "label": "factory_gravity_contagion：创意·重力传染（箱子接连浮起）｜总览 + 跟随视角",
+          "bytes": 1463473,
+          "sha256": "04f058b0adfce45ed1f51dfd05b45a828e80007626b1f33a391394b3ea79293b"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/11-45673e28b1333389.mp4",
+          "kind": "video",
+          "label": "factory_gravity_contagion：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 386914,
+          "sha256": "45673e28b13333896e2fe55d9469b7abfff8d928bb6632043aa93120e72b3f33"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/12-8b3abeee06e43e99.mp4",
+          "kind": "video",
+          "label": "factory_shooting_range：逻辑·顺序射击三块靶→计分板全亮→复位｜总览 + 跟随视角",
+          "bytes": 1466201,
+          "sha256": "8b3abeee06e43e999e42f0f0cafa118dfea085bc024a1634380fe6c8e9d8a0d9"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b7/13-d380e7cca6f4c8d2.mp4",
+          "kind": "video",
+          "label": "factory_shooting_range：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 292749,
+          "sha256": "d380e7cca6f4c8d25ec58528e5460caaac809a0dd3e0f2c827d174fac0ede073"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261213-b6",
       "title": "机关交互短片库 · 第 6 批（修复版：墓园/战鼓 + 神殿与连锁机器重导出，完整 Proxy）",
