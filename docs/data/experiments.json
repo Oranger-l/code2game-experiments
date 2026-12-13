@@ -1,7 +1,96 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T08:49:31.208254Z",
+  "updated_at": "2026-12-13T08:50:16.269653Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261212-b5",
+      "title": "机关交互短片库 · 第 5 批（新场景：墓园 / 日式城下町 / 海边停车场 / 山城街道，完整 Proxy）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· cemetery_wisps（环境/生态·施法点火唤醒鬼火）：On a misty evening in an old graveyard a woman in a dark combat suit raises her hand and casts a spell at an iron brazier, which bursts into flame; one by one, small pale blue wisp lights float up out of the graves behind it.\n· castle_drum_gate（声音触发·战鼓开城门）：In a Japanese castle town on a sunny day a fighter strikes a big war drum on its stand; the drum booms and shakes, and up the street the two heavy leaves of the castle gate swing open; she runs up and through the gateway.\n· beach_parking_sensor（距离触发·倒车雷达+充电臂）：A car pulls into a bay of a seaside car park toward a low wall. A sensor on a post beeps faster as it closes in: slow amber blinks, quick amber, then solid red, and the car stops; a charging arm swings out to its side and its light turns green.\n· town_sky_lanterns（机关连锁·放飞孔明灯）：In a street of a mountain town on a bright hazy day a young woman in a qipao reaches out to a release post; one by one the paper lanterns tethered around the square light up warm gold and then float up into the sky, while the string lights over the square glow.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个 Proxy 拼图视频（总览机位，上排 RGB | 细+机关状态 | 中+机关状态，下排 粗(盒子世界)+机关状态 | 深度 | 分割；没有 Proxy 拼图的旧片段换成“条件”视频），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "proxy-styled",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 4,
+        "total_seconds": 41.1,
+        "frames_per_view": 982,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-13T08:50:16.269653Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/01-6d1f508de09e0baf.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 600912,
+          "sha256": "6d1f508de09e0baf87fa5f70c8f422e84a3dda946f99340c2d52a99c70e9a8fb"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/02-4857851b130ef7b3.mp4",
+          "kind": "video",
+          "label": "cemetery_wisps：环境/生态·施法点火唤醒鬼火｜总览 + 跟随视角",
+          "bytes": 4134485,
+          "sha256": "4857851b130ef7b31d97062fc104e7b6a197842ee8ddb9eda0f3ddc54fec3f13"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/03-a458a8b3a07d0b67.mp4",
+          "kind": "video",
+          "label": "cemetery_wisps：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 733295,
+          "sha256": "a458a8b3a07d0b677e8f76874742e395c49921a2228999025c60d8bf8d755f89"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/04-e9f6c8290cd4cd1a.mp4",
+          "kind": "video",
+          "label": "castle_drum_gate：声音触发·战鼓开城门｜总览 + 跟随视角",
+          "bytes": 4707084,
+          "sha256": "e9f6c8290cd4cd1a7d82e81646946a656604d68505cfec67e12a210b58e0ef30"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/05-b33c1ddaf53c8852.mp4",
+          "kind": "video",
+          "label": "castle_drum_gate：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 656230,
+          "sha256": "b33c1ddaf53c88529bc482aeb1786a59fc3586dc06d999d803215ad9f2637f4d"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/06-b6573b3d8ba6007a.mp4",
+          "kind": "video",
+          "label": "beach_parking_sensor：距离触发·倒车雷达+充电臂｜总览 + 跟随视角",
+          "bytes": 695402,
+          "sha256": "b6573b3d8ba6007a77d802556855ccde182411f71b0f94befa723f63600bc272"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/07-45b9402d882bb2c4.mp4",
+          "kind": "video",
+          "label": "beach_parking_sensor：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 145651,
+          "sha256": "45b9402d882bb2c4be868a3a9e053532101e932c367f03570dd1b13408f79bdb"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/08-e06b1848e8df8cc0.mp4",
+          "kind": "video",
+          "label": "town_sky_lanterns：机关连锁·放飞孔明灯｜总览 + 跟随视角",
+          "bytes": 2361761,
+          "sha256": "e06b1848e8df8cc0e336dbfd2a46089563b74080d36a3dcacf3ffe68deab5735"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261212-b5/09-a3a0dbd80b91db07.mp4",
+          "kind": "video",
+          "label": "town_sky_lanterns：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 453439,
+          "sha256": "a3a0dbd80b91db07f4fbe71d0018502b5e80171696212ad6768242bfbdc428a1"
+        }
+      ]
+    },
     {
       "id": "solar-mech-clips-20261212-v1",
       "title": "SolarRenderer × 机关短片：机关响应与我们的状态通道",
