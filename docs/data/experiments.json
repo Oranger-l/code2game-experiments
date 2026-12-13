@@ -1,7 +1,152 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T14:22:28.029344Z",
+  "updated_at": "2026-12-13T16:06:57.162523Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261213-b8",
+      "title": "机关交互短片库 · 第 8 批（新机关 + 修复版：棱镜分光 / 龙火融冰 / 重力传染 v2，完整 Proxy，几何守卫 + 画面质检）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· bot_tile_bridge（空间·地砖重组成桥）：Square floor tiles lie scattered on the red moss around a glowing green acid pool. A small robot presses a button: one after another the tiles lift off the ground, flip over in the air and fly into a straight line across the pool, a bridge, and the robot walks across it.\n· bot_weight_plate（触发·重量压板与离开触发（放重物））：A small robot steps onto a pressure plate and the door ahead slides open, but when it steps off the door slides shut again. The robot picks up a heavy metal block, sets it down on the plate, the door opens and stays open, and the robot walks through.\n· palace_spring_pine（环境/生态·井水引流→松树生长→灯笼）：In the sunlit courtyard of a Korean palace a young woman lays her hand on the rim of an old stone well. Its water glows and runs along a stone channel across the sand to a bare patch of earth, where a pine sapling sprouts and grows in a few seconds into a full tree; then the three paper lanterns around it light one after another.\n· palace_size_swap（属性交换·巨石与石子互换大小）：A huge boulder blocks the stairs of a palace hall, and a pebble lies on the sand nearby. A swordswoman strikes a carved swap stone with her sword: rings of light flash around both rocks, the boulder shrinks to the size of a pebble while the pebble swells into a boulder, and she walks past the tiny stone up to the hall.\n· castle_barrel_run（周期障碍·滚桶阵（掐时机冲过））：On a sunny day in a Japanese castle town, pairs of big wooden barrels come rolling down the steep stone street one after another. A fighter waits at the side of the street until a pair has thundered past her, then sprints up the street through the gap and reaches the top before the next pair is let go.\n· temple_prism_split（传导·棱镜分光→三色晶体→与门）：In a dim marble temple hall a woman turns a bronze sun mirror on its post; a white beam of light shoots from it into a crystal prism, which splits it into a red, a green and a blue beam; each beam lights a crystal of its own colour, and when all three glow the jewel on the statue plinth shines out.\n· castle_dragon_ice（属性·龙火融冰（生物作为工具））：In a Japanese castle town on a sunny day a block of pale blue ice stands in the street with a red paper lantern frozen inside it. A fighter steps onto a bronze plate to wake a small dragon crouched beside the street; it breathes a stream of fire at the ice, which steams and melts away into a spreading puddle, and the freed lantern lights up.\n· factory_gravity_contagion（创意·重力传染（箱子接连浮起））：In the sunny yard of an abandoned factory a row of five wooden crates stands on the concrete. A small robot taps the first one, which glows violet and floats up; the violet glow jumps to the next crate, which lifts off too, and so on down the row until all five crates hang turning slowly in the air.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个 Proxy 拼图视频（总览机位，上排 RGB | 细+机关状态 | 中+机关状态，下排 粗(盒子世界)+机关状态 | 深度 | 分割；没有 Proxy 拼图的旧片段换成“条件”视频），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "proxy-styled",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 8,
+        "total_seconds": 89.9,
+        "frames_per_view": 2149,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-13T16:06:57.162523Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/01-f44490a16109645b.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 1124020,
+          "sha256": "f44490a16109645b89924a90fd6af880a254407f291e92d6aae493e05a16ce7e"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/02-e196a069857212ee.mp4",
+          "kind": "video",
+          "label": "bot_tile_bridge：空间·地砖重组成桥｜总览 + 跟随视角",
+          "bytes": 2132715,
+          "sha256": "e196a069857212ee10c6577c2051b800df91cd8b3bb8d88eb6e6d7fdbc4ecdf6"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/03-a6ea878313a54401.mp4",
+          "kind": "video",
+          "label": "bot_tile_bridge：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 449719,
+          "sha256": "a6ea878313a54401045e61f25abc6307baf5260a34f37af9977fa7e47e45d229"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/04-821e09b23aea35d0.mp4",
+          "kind": "video",
+          "label": "bot_weight_plate：触发·重量压板与离开触发（放重物）｜总览 + 跟随视角",
+          "bytes": 4678445,
+          "sha256": "821e09b23aea35d0cc91e36fd542b2235996fe78bf5206a139dc924494fb0f2e"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/05-413af2b05449f096.mp4",
+          "kind": "video",
+          "label": "bot_weight_plate：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 482786,
+          "sha256": "413af2b05449f096f3b575e316e77ef403d621c89b39f561f8f39c4694f02b67"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/06-68047f59ff986214.mp4",
+          "kind": "video",
+          "label": "palace_spring_pine：环境/生态·井水引流→松树生长→灯笼｜总览 + 跟随视角",
+          "bytes": 1656885,
+          "sha256": "68047f59ff986214dede11f02ef4af831f3a8eaec9126cdd8a1a9c35e139368c"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/07-a397d234badb5fa4.mp4",
+          "kind": "video",
+          "label": "palace_spring_pine：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 467423,
+          "sha256": "a397d234badb5fa4b1d68a801ba1bc5ee5e1722b129db2ffc4f6078d50e8ac14"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/08-4a86b23c3e83537c.mp4",
+          "kind": "video",
+          "label": "palace_size_swap：属性交换·巨石与石子互换大小｜总览 + 跟随视角",
+          "bytes": 1410538,
+          "sha256": "4a86b23c3e83537c227348a40eb8d132f641b6537328758b6021d5af1f820d8d"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/09-7c30aae2bb46e4a6.mp4",
+          "kind": "video",
+          "label": "palace_size_swap：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 338438,
+          "sha256": "7c30aae2bb46e4a6700f201c5df1f095c43d7d08ce50b8fb1ae1481c77052f66"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/10-6a6f12a15b367966.mp4",
+          "kind": "video",
+          "label": "castle_barrel_run：周期障碍·滚桶阵（掐时机冲过）｜总览 + 跟随视角",
+          "bytes": 4561516,
+          "sha256": "6a6f12a15b3679662bc773611a014171f18779d3a1556b6bcaaa6fb6155d399c"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/11-3a5bb324cb0bc311.mp4",
+          "kind": "video",
+          "label": "castle_barrel_run：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 398258,
+          "sha256": "3a5bb324cb0bc311151b3ab32210dd4ca12a6fbd0809e0a7c31aab49efc4ef15"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/12-8ff91ad7478868e9.mp4",
+          "kind": "video",
+          "label": "temple_prism_split：传导·棱镜分光→三色晶体→与门｜总览 + 跟随视角",
+          "bytes": 1032665,
+          "sha256": "8ff91ad7478868e9428ba75d7f39f751036566ec34b8477ce2628b86e139d54c"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/13-a791e57af6373d40.mp4",
+          "kind": "video",
+          "label": "temple_prism_split：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 195650,
+          "sha256": "a791e57af6373d40e2f8bae7ed5092fe38d31c87fc6420acfb9e9efc41b2affe"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/14-7d82c5d6fd8c6c57.mp4",
+          "kind": "video",
+          "label": "castle_dragon_ice：属性·龙火融冰（生物作为工具）｜总览 + 跟随视角",
+          "bytes": 3524617,
+          "sha256": "7d82c5d6fd8c6c57af9514f90a270c0dcb2a77e0ed6bef89b53e4950f8a56dda"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/15-1692f9c5504e834e.mp4",
+          "kind": "video",
+          "label": "castle_dragon_ice：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 785960,
+          "sha256": "1692f9c5504e834e7ee1a6f26f1ba94a13df2a6e403114b776bbc9b062ed81c2"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/16-008fbe12d0b6c703.mp4",
+          "kind": "video",
+          "label": "factory_gravity_contagion：创意·重力传染（箱子接连浮起）｜总览 + 跟随视角",
+          "bytes": 1429290,
+          "sha256": "008fbe12d0b6c703cd9975c9d575f47cb26d9d7ef9e7d00507b8ac6a189417b3"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b8/17-95edfbfdd8bf78c3.mp4",
+          "kind": "video",
+          "label": "factory_gravity_contagion：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 361233,
+          "sha256": "95edfbfdd8bf78c302651927c87dca60c1708619801cb19440ca62d731e936f4"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261213-b7",
       "title": "机关交互短片库 · 第 7 批（新机关模块：宫殿 / 神殿 / 工厂，完整 Proxy + 几何守卫逐帧审核）",
