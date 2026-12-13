@@ -1,7 +1,129 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T09:35:14.841221Z",
+  "updated_at": "2026-12-13T10:26:52.274995Z",
   "experiments": [
+    {
+      "id": "c2g-vesper-proxy-20261213-v4",
+      "title": "Vesper of Embers · UE Proxy v4：粗 / 中 / 细三种粒度 + 机关状态（修正身份色，之后的导出都按此方案）",
+      "description": "双人合作关卡「晚祷余烬 · Vesper of Embers」（哥特大教堂，UE 5.5）的 happy path 在引擎里跑四趟，按键、碰撞与物理相同，逐帧锁定：真实画面一趟（本页不公开），以及粗、中、细三种粒度的 Proxy 各一趟。都是 24 fps 固定步长、三个视角（全局机位、A 跟随、B 跟随）、每个视角 1344×768、1916 帧。三趟 Proxy 与真实画面那一趟的根节点、骨骼和相机最大偏差都是 0.0 cm / 0.0°，按键和事件逐帧相同；严格的逐帧数组校验四趟都通过；自动检查 41/41 通过。\n\nv4 修正了 v1、v2 的一个错误（由另一个 agent 的 Proxy 审计发现）：导出时把玩家身份色画在实例号 1–3 的所有像素上，而 3 号是玩家槽位，这一关里属于野兽，所以 v1、v2 的普通盒子世界和方块人里野兽被画成了玩家 C 的绿色。v4 只在类别为 player 的像素上画身份色，自动检查确认野兽像素里没有身份绿（全局机位第 960 帧 25697 个野兽像素，0 个绿色）。同时带上审计的另外两处修正：装饰性的骨骼挂件（头发、挂包）不再单独套盒子或方块；桥场景的细灯具保留原形。请以 v4 为准。\n\n三种粒度：\n粗 = B 盒子世界：每个物件一个盒子，玩家和野兽各一个跟随骨骼的椭球（本关唯一的形状；A 为真实体型的 1.0 倍，B 为 0.8 倍），场景按 1 m 简化；同一趟导出 C 深度、粗分割和逻辑连线。\n中 = E：玩家和野兽每段骨骼一个方块（野兽 35 块），场景按 1 m 简化，关卡物件按 0.3 m 简化。\n细：玩家和野兽保留自己会动的网格（玩家用身份色，野兽用 hazard 红），场景按 0.25 m 简化，物件保持原形。\n\nProxy v3 规则：只保留玩家、关卡放置的物件，以及规则或玩家依赖的宿主几何（中殿长椅、拱廊柱、圣坛台阶与栏杆，共 46 个），另加 7 块地面板；其余宿主图元只隐藏、不改碰撞。\n\n光照（三趟 Proxy；真实画面不变）：关卡的灯光、火光和粒子特效不生成，关卡的日光、天光、雾和调色不应用，地图里的灯全部关闭，换成六盏不投影的平行光（弱顶光、四面侧光、底光，固定比例）；关闭全局光照、反射、环境光遮蔽、阴影和自动曝光；场景替身的反照率与地面相当（0.15）。面的明暗只由朝向决定，每帧一致；最亮的是玩家和激活的机关。\n\n机关状态（“+state”，三种粒度相同）：未激活为暗淡的类别色，激活为饱和琥珀色并带光晕，移动中按进度自下而上点亮，玩家握住时用该玩家的身份色描边，状态改变时闪一下；逻辑流画出触发者到被驱动物的连线（绳桩 → 吊灯，棘爪 → 指示灯）。\n\n在 9 个关键时刻取帧：非背景像素中位亮度最高 100，近白像素最多 0.27%，最亮 0.5% 像素中暖色占比的中位数 0.69。\n\n本页视频是浏览器预览版（672 宽，H.264 4:2:0，CRF 28）；原始流为 1344×768，深度、分割和逻辑是无损 RGB，粗、中、细为 CRF 12、4:4:4。\n\n已知限制：玩家 A 的身份橙色和激活态琥珀色接近。真实画面、精确灰模和含真实画面的并排对比未公开：教堂和部分动作素材的许可尚未核实。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "proxy-v4",
+        "granularity",
+        "box-world",
+        "block-man",
+        "depth",
+        "segmentation",
+        "mechanism-state",
+        "co-op"
+      ],
+      "metrics": {
+        "frames (24 fps)": 1916,
+        "views": 3,
+        "view size": "1344x768",
+        "passes (frame-locked)": "rgb + coarse + medium + fine",
+        "pair max root / bone / camera offset, all passes (cm)": 0.0,
+        "pair max camera rotation (deg)": 0.0,
+        "strict per-frame stage validation": "passed, all 4 passes",
+        "v3 hidden host primitives": 2434,
+        "v3 kept host actors": 46,
+        "floor slabs": 7,
+        "coarse body shape": "ellipsoid (A 1.0x, B 0.8x)",
+        "look: max median luma, non-background (0-255)": 100.0,
+        "look: max near-white pixel share": 0.0027,
+        "look: median warm share of brightest 0.5%": 0.69,
+        "automatic checks passed": "41/41",
+        "beast pixels in player identity colour (frame 960, global)": 0
+      },
+      "created_at": "2026-12-13T10:26:52.274995Z",
+      "assets": [
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/01-d9ba39f6cc5de580.mp4",
+          "kind": "video",
+          "label": "粗 · B 盒子世界 + 机关状态 · A 跟随",
+          "bytes": 1124502,
+          "sha256": "d9ba39f6cc5de58001db5a1eff40d4eb6888926b9a1f3b677b271a4e633418c8"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/02-8060b51aab5d074b.mp4",
+          "kind": "video",
+          "label": "粗 · B 盒子世界 + 机关状态 · 全局机位",
+          "bytes": 488933,
+          "sha256": "8060b51aab5d074bfbc7790a9223fd6f39422ed632a9e8cb35a9c4cd895be714"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/03-264546ed4cfbd2b7.mp4",
+          "kind": "video",
+          "label": "中 · E 方块人 + 机关状态 · A 跟随",
+          "bytes": 1505300,
+          "sha256": "264546ed4cfbd2b746d4e6f07c8bc84af05d5985f8d050dfd1286472c5679121"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/04-1e23ab15fe66fe82.mp4",
+          "kind": "video",
+          "label": "中 · E 方块人 + 机关状态 · B 跟随",
+          "bytes": 1387895,
+          "sha256": "1e23ab15fe66fe827c9b3baf576f8d792a7297411c74326ad7aa57a7e6e41154"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/05-150a2f3942b1e788.mp4",
+          "kind": "video",
+          "label": "细 · 原形 + 机关状态 · A 跟随",
+          "bytes": 1707881,
+          "sha256": "150a2f3942b1e788723071ba0d1cc1ad261d12fbd64deff57b04fef506e50757"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/06-41bf61b4f992fc9c.mp4",
+          "kind": "video",
+          "label": "细 · 原形 + 机关状态 · B 跟随",
+          "bytes": 1712626,
+          "sha256": "41bf61b4f992fc9c15887db8342e39d41b6bb2d6a8c8424358b3afeee879192b"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/07-f6c08f5d38e70ac8.mp4",
+          "kind": "video",
+          "label": "细 · 原形 + 机关状态 · 全局机位",
+          "bytes": 648382,
+          "sha256": "f6c08f5d38e70ac84b76ad137c57a16cff47d1eb49f967fd32720f9974c23726"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/08-51a09eb8ff2d84ce.mp4",
+          "kind": "video",
+          "label": "C 深度 · A 跟随",
+          "bytes": 953055,
+          "sha256": "51a09eb8ff2d84ce761a2e3047cbded6d84e7d4b5a8ec400511545a607816ecb"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/09-0a20377cc98a622a.mp4",
+          "kind": "video",
+          "label": "粗分割 · A 跟随",
+          "bytes": 1138106,
+          "sha256": "0a20377cc98a622ad3aafd03c177acdf82594ca53ec0e9608f47a41990bfc4f1"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/10-eeb602f1e9562671.mp4",
+          "kind": "video",
+          "label": "逻辑连线 · 全局机位",
+          "bytes": 725174,
+          "sha256": "eeb602f1e95626714d4bebf2f36213a64da0ef2c969d0c17a6486618f44d96ae"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/11-b87715f4bb49ab7b.jpg",
+          "kind": "image",
+          "label": "关键时刻 · A 跟随（粗 | 中 | 细 | C 深度 | 分割）",
+          "bytes": 572215,
+          "sha256": "b87715f4bb49ab7b8113741ad3aadfe51a3ef5f788eb00bfe22a7a01462d9d51"
+        },
+        {
+          "path": "runs/c2g-vesper-proxy-20261213-v4/12-723f1409a4db9a92.jpg",
+          "kind": "image",
+          "label": "关键时刻 · 全局机位（粗 | 中 | 细 | C 深度 | 分割）",
+          "bytes": 853453,
+          "sha256": "723f1409a4db9a928892a57a816b3238ad4590cdbc120d9fb61314dd0e706160"
+        }
+      ]
+    },
     {
       "id": "solar-vesper-mechanism-probes-20261212-v1",
       "title": "SolarRenderer 懂不懂机关？吊灯砸魔犬的 prompt / proxy / 首帧对照实验",
