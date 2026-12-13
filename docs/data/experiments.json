@@ -1,7 +1,82 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T19:28:35.965142Z",
+  "updated_at": "2026-12-13T21:17:58.624783Z",
   "experiments": [
+    {
+      "id": "c2g-explore-proxy-20261213-v1",
+      "title": "Code2Game 单人漫游 · UE Proxy v4：红杉林溪边漫步 / 日本小镇：长出翅膀飞过屋顶 / 日本小镇：上车开车",
+      "description": "一批单人漫游片段，给 renderer 训练用。角色是 Echo：Game Animation Sample 的 motion matching 驱动隐藏的 UEFN 人体，在运行时用 IK retargeter 重定向到 Echo 身上（走、慢跑、急停、转身都来自动作匹配，不再是循环动画拼接）。上马、上车、长翅膀、骑狮鹫是新加的插件功能：骑乘时 Echo 的身体改由隐藏的“姿态源”驱动（马术包的骑手动画与马的步态逐帧同相位；驾驶时用坐姿动画），切换时姿态交叉淡化、身体从原位置滑到座位；飞行是穿过若干点的平滑样条，带前倾、爬升俯仰和转弯侧倾；翅膀是只显示翅膀材质分段的生物网格，从无到有地长出并在飞行中扇动；车门绕铰链开合，车轮按行驶距离滚动、前轮随转弯转向。\n\n本条目包含：\n- 红杉林溪边漫步：红杉林（Redwood Forest，白天）：沿溪流西岸穿过红杉与岩石，先走后慢跑再放慢，最后停下四处张望。\n- 日本小镇：长出翅膀飞过屋顶：沿小镇主街散步，停下后背上长出翅膀，起跳飞过屋顶绕小镇一圈（约 180 m），落回街上收起翅膀。\n- 日本小镇：上车开车：从小巷走到停在主街的老式轿车旁，打开车门坐进驾驶位，关门后沿主街开走约 60 m。\n\n同一批还有骑马（红杉林）、雪山长翅膀与骑狮鹫、海边长廊与海岸公路、湖上小镇、雪地峡湾公路共 7 段，渲染完成后另发新条目。\n\n每段按 Proxy v4 导出：真实画面一趟（本页不公开）、粗（盒子世界）、中（1 m 网格简化 + 方块人）、细（0.25 m 网格 + 自身网格）三种粒度各一趟，外加深度、分割、法线和光流；全部 24 fps 固定步长、每个视角 1344×768；视角是 Echo 跟随、跟随整体的航拍机位，有坐骑或车辆时另有它的跟随视角（骑乘时 Echo 的跟随视角改为跟随坐骑）。各粒度那一趟与真实画面那一趟逐帧比对根节点、骨骼与相机（见指标）。本页视频是浏览器预览（2×2 拼接，每格 672×384，H.264 CRF 26）。\n\n已知问题：严格的逐帧校验要求每帧至少有两个不同的物体编号；个别片段里跟随或航拍机位短暂穿进一个替身（盒子世界里实心的树冠、树丛或房屋），这些帧只有一个编号，校验因此标记为“flagged”（数据照常导出，可按帧过滤）。\n\n真实画面未公开：场景素材包的许可尚未核实。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "proxy-v4",
+        "exploration",
+        "motion-matching",
+        "retargeting",
+        "car",
+        "flight",
+        "wings"
+      ],
+      "metrics": {
+        "redwood_walk: frames (24 fps)": 827,
+        "redwood_walk: rgb stage validation": "passed",
+        "redwood_walk: styled stage validation": "flagged in coarse/medium/fine (frames where a camera sits inside one stand-in)",
+        "redwood_walk: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "japan_wings: frames (24 fps)": 1153,
+        "japan_wings: rgb stage validation": "flagged",
+        "japan_wings: styled stage validation": "flagged in coarse/medium/fine (frames where a camera sits inside one stand-in)",
+        "japan_wings: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "japan_drive: frames (24 fps)": 774,
+        "japan_drive: rgb stage validation": "flagged",
+        "japan_drive: styled stage validation": "flagged in coarse/medium/fine (frames where a camera sits inside one stand-in)",
+        "japan_drive: styled passes aligned with rgb": "all passed, max offset 0.0 cm"
+      },
+      "created_at": "2026-12-13T21:17:58.624783Z",
+      "assets": [
+        {
+          "path": "runs/c2g-explore-proxy-20261213-v1/01-09a4c4ab24855402.mp4",
+          "kind": "video",
+          "label": "红杉林溪边漫步 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 4886934,
+          "sha256": "09a4c4ab248554020e22ec18b1f3894ce8ae00e9a6eeb3800f65c701152b864b"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261213-v1/02-7efb6899bb65e5d5.jpg",
+          "kind": "image",
+          "label": "红杉林溪边漫步 · 中间帧",
+          "bytes": 85475,
+          "sha256": "7efb6899bb65e5d5eb0b85b989a7c282e31a7ccb695050859d6e4599ce7d4d15"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261213-v1/03-77d73f5d45d20d24.mp4",
+          "kind": "video",
+          "label": "日本小镇：长出翅膀飞过屋顶 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 11417175,
+          "sha256": "77d73f5d45d20d24cd3999fda27948dc4d009ae42b5ba0a77919cfe27e363e48"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261213-v1/04-2af725619d7046df.jpg",
+          "kind": "image",
+          "label": "日本小镇：长出翅膀飞过屋顶 · 中间帧",
+          "bytes": 152917,
+          "sha256": "2af725619d7046df32aebaea3ecd19146577e212cde90cbc86a835214711b302"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261213-v1/05-1df44a6752875204.mp4",
+          "kind": "video",
+          "label": "日本小镇：上车开车 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 5482292,
+          "sha256": "1df44a6752875204d7d300467bd5efcaf1e0566487718d37f9aed71f405dc44a"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261213-v1/06-570bebfa0a919aba.jpg",
+          "kind": "image",
+          "label": "日本小镇：上车开车 · 中间帧",
+          "bytes": 96471,
+          "sha256": "570bebfa0a919aba96e2bcdca94a1feaff128765b45f61075b861384940d4826"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261213-b10",
       "title": "机关交互短片库 · 第 10 批（投石机 / 计时落闸 / 特斯拉电弧 / 火池崩塌石桥，完整 Proxy，守卫 + 质检 + 人工审片）",
