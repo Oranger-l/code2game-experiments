@@ -1,7 +1,105 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T19:08:21.894195Z",
+  "updated_at": "2026-12-13T08:49:31.208254Z",
   "experiments": [
+    {
+      "id": "solar-mech-clips-20261212-v1",
+      "title": "SolarRenderer × 机关短片：机关响应与我们的状态通道",
+      "description": "问题：换成另一条对话搭建的短机关片段（设计批次：Stack-O-Bot 机器人世界与海边神庙，固定俯视机位，因果在同一画面内），SolarRenderer 能否渲染出机关的「响应」——按钮→门灯由红变绿、门滑开、绿光涌出；压板→三级台阶升起；风扇→弹射；能量球入座→电缆节点逐个点亮→卫星天线转起、信标亮；记忆地砖依次闪烁→踩对→火盆点燃；敲锣→水晶由近及远亮起；触碰水晶→时间停止、冷光笼罩？\n输入：片段导出器的精确灰盒、语义分割（平涂类别色），以及我们的机关状态通道（mech_state.py：按运行记录逐帧把每个指示灯画成当前颜色、亮着时带光晕，形状灯如地砖/水晶画投影轮廓，条件成立的点光源画成辉光；投影误差 0.03–0.05 px）。两种 prompt：叙述机关响应 / 只写角色动作（blind）。首帧为真实渲染该窗口首帧，8 s（192 帧），双向 4 步，种子 0。\n度量（mech2_eval.py）：每个灯的色度向「亮色−灭色」方向的投影区分运行记录中亮/灭帧的 AUC（1 = 恰在记录时刻变色，0.5 = 不变），只统计真实渲染自身得分 ≥ 0.9 的灯（13 个；地砖、太小的电缆节点等测不准的不计）。\n结果：几何响应（门滑开、台阶升起、风扇弹射、天线转起、钟摆停住）在所有输入和两种 prompt 下都跟着 proxy。灯/光这类非几何状态：叙述 prompt 下灰盒 0.63、语义 0.685、语义+我们的状态通道 0.737（≥0.9 的 7/13）、灰盒+状态 1.0（两个窗口）；blind prompt 下语义 0.595、语义+状态 0.625。最清楚的例子：能量球入座后电缆 5 个节点依次点亮，语义+状态+叙述 5/5 个节点恰在记录时刻亮起（无状态 0.07–0.81，blind+状态 0.05–0.81）；按钮灯 0.98–1.0 vs 无状态 0.56–0.65；门口绿光 1.0 vs 0.88。失败：记忆地砖的闪烁在所有设置下都没出现（状态通道里地砖的亮色是大面积淡金色，渲染器当成了地面纹理）；时间暂停的大范围冷白光、信标的大范围橙色泛光都没复现（渲染的灯光整体偏弱）。\n结论：机关的几何后果直接跟 proxy；灯光这类状态后果需要文字放行，我们的状态通道让它们准时出现，但画法要醒目（小而亮的灯点有效，大面积淡色无效）。与同批的吊灯对照实验一致：首帧与 proxy 对齐时几何事件跟 proxy 走（吊灯在 prompt 不提坠落时也照样砸下、起火），灯光这类状态事件则要文字放行。",
+      "tags": [
+        "solarrenderer",
+        "game-mechanics",
+        "mechanism-state",
+        "design-batch",
+        "stack-o-bot",
+        "temple"
+      ],
+      "metrics": {
+        "lamps_measurable": 13,
+        "lamp_auc_real_render": 0.986,
+        "lamp_auc_graybox_narrated": 0.63,
+        "lamps_ge_0.9_graybox_narrated": "5/13",
+        "lamp_auc_semantic_narrated": 0.685,
+        "lamps_ge_0.9_semantic_narrated": "5/13",
+        "lamp_auc_semantic_blind": 0.595,
+        "lamps_ge_0.9_semantic_blind": "3/13",
+        "lamp_auc_semantic_state_narrated": 0.737,
+        "lamps_ge_0.9_semantic_state_narrated": "7/13",
+        "lamp_auc_semantic_state_blind": 0.625,
+        "lamps_ge_0.9_semantic_state_blind": "4/13",
+        "lamp_auc_graybox_state_narrated": 1.0,
+        "lamps_ge_0.9_graybox_state_narrated": "4/4",
+        "cable_nodes_auc1_state_narrated": "5/5",
+        "windows": 9,
+        "renders": 49
+      },
+      "created_at": "2026-12-13T08:49:31.208254Z",
+      "assets": [
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/01-707adb26c07f841a.mp4",
+          "kind": "video",
+          "label": "bot_button_door__global_w0：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 819639,
+          "sha256": "707adb26c07f841a73cbdc694e51f0f255ec002ef10496796cb421a39a421290"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/02-85d80584d31e00d2.mp4",
+          "kind": "video",
+          "label": "bot_fan_launch__global_w0：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 883268,
+          "sha256": "85d80584d31e00d22c278ff2c4df7c02243f1ad0d07d3756536edb7e12012219"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/03-5bb515e13710d5af.mp4",
+          "kind": "video",
+          "label": "bot_orb_conduit__global_w0：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 604424,
+          "sha256": "5bb515e13710d5af1b2e0acb8005668e6f9f5bd95019fb83ebd16f76740a54c4"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/04-0194480f68f41c7b.mp4",
+          "kind": "video",
+          "label": "bot_orb_conduit__global_w1：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 734952,
+          "sha256": "0194480f68f41c7b3ca6423e489a28badf95989eeed5ca264295d8a82e6f364c"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/05-6230bebbc6083b83.mp4",
+          "kind": "video",
+          "label": "bot_plate_steps__global_w0：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 880093,
+          "sha256": "6230bebbc6083b837d756c891a04ed271a851b22890f8126882cfd3f5dea9ccb"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/06-5f9a180c3f93f9d8.mp4",
+          "kind": "video",
+          "label": "temple_gong_wave__global_w0：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 636694,
+          "sha256": "5f9a180c3f93f9d8217641cd11a31d25f89babdb5da4ba88066e902c282cfad6"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/07-7591db0178bc613b.mp4",
+          "kind": "video",
+          "label": "temple_memory_floor__global_w0：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 665857,
+          "sha256": "7591db0178bc613b105522faaa17a58ac1c42109036ac59edf26e1937eac241e"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/08-7a216b4818bde5cc.mp4",
+          "kind": "video",
+          "label": "temple_memory_floor__global_w1：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 795947,
+          "sha256": "7a216b4818bde5ccb4712bfac8a8461563473e2cde475059d9d0601cd7c2440f"
+        },
+        {
+          "path": "runs/solar-mech-clips-20261212-v1/09-baa58f5c82430cb1.mp4",
+          "kind": "video",
+          "label": "temple_pendulum_pause__global_w0：真实 | 语义 | 语义+状态 | 灰盒 / 各自渲染（blind = prompt 不提机关响应）",
+          "bytes": 881852,
+          "sha256": "baa58f5c82430cb13913831a3242e1fbfba7c4c1d733bed2e7488b201f633b5c"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261212-b4",
       "title": "机关交互短片库 · 第 4 批（神殿 + 跨海大桥，完整 Proxy：细/中/粗 + 机关状态 + 深度 + 分割）",
