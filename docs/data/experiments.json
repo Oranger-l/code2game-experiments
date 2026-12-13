@@ -1,7 +1,96 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T17:35:40.502919Z",
+  "updated_at": "2026-12-13T19:28:35.965142Z",
   "experiments": [
+    {
+      "id": "c2g-mech-clips-20261213-b10",
+      "title": "机关交互短片库 · 第 10 批（投石机 / 计时落闸 / 特斯拉电弧 / 火池崩塌石桥，完整 Proxy，守卫 + 质检 + 人工审片）",
+      "description": "机关交互短片库：每段 8–13 秒，只拍一个机关（或一条机关链）与角色/动物的交互，可直接作为 renderer 训练数据。规格：UE 5.5.4，24 fps 固定步长，总览固定机位 + 每个角色一个跟随机位，每个视角 1344×768，关闭运动模糊/景深等后期；每帧同时导出 Proxy v1（深度、法线、实例/语义 id、骨骼关键点、机关状态与事件），并切成 SolarRenderer 8 秒样本（target + grey box / semantic / mask+skeleton / near depth 四种 structure、首帧、prompt、相机）。自本批起每段另跑三趟中性光照的 Proxy：粗（盒子世界：box / depth / box_state / seg / logic）、中（1 m 方块人：mid / mid_state）、细（0.25 m + 角色原网格：mid / mid_state），_state 版本画出机关状态（未激活暗、激活点亮+琥珀光晕、状态切换时描边闪烁、操作者身份色描边），与 RGB 趟逐帧配对校验。交互动作按实测动画时长对齐（如机器人按钮动画 1.6 s、手在 0.45 s 触到按钮，按钮在那一刻下沉）。每段机关都有规则与状态灯（状态驱动的灯光是生成式渲染器的弱项，这些数据正好覆盖）。\n· factory_catapult_crates（抛射·废铁投石机砸箱堆）：In the sunny yard of an abandoned factory stands a catapult built from rusty steel beams, an old tyre in its bucket, and across the yard a stack of six wooden crates. A small robot pulls the release lever; the heavy counterweight drops, the arm whips over and the tyre flies in a high arc across the yard and smashes the stack apart in a burst of splinters and dust.\n· palace_timed_gate（计时·踩板开门→灯笼倒数→冲过落闸）：In a sunlit palace courtyard a heavy stone gate closes the way through a grey wall, with six lanterns along the top of the wall. A young woman steps on a bronze plate far from the gate; the gate rumbles up and the lanterns start going dark one by one; she sprints across the courtyard and through the gate just in time, and it slams down behind her in a cloud of dust.\n· factory_tesla_arcs（能量·特斯拉线圈电弧→电池逐格充满→探照灯）：In the sunny yard of an abandoned factory two tall coil towers with copper balls on top stand on either side of a battery rack. A small robot plugs a thick cable into a junction box; the coils start to hum and crackling arcs of lightning leap between the copper balls, sparks shower down, the battery fills cell by cell and a floodlight on a mast blazes on.\n· temple_lava_crumble（崩塌路径·踩过即沉的火池石桥）：In a dim marble temple hall a pool of glowing molten fire blocks the way, crossed by a bridge of five sandstone slabs. A fighter runs across them; each slab cracks with glowing seams the moment she steps on it and sinks into the fire with a burst of sparks right behind her, and the last one goes down just after she leaps onto the far side.\n资产：每段一个“视角拼接”视频（左：总览；右：跟随视角）和一个 Proxy 拼图视频（总览机位，上排 RGB | 细+机关状态 | 中+机关状态，下排 粗(盒子世界)+机关状态 | 深度 | 分割；没有 Proxy 拼图的旧片段换成“条件”视频），外加全批次缩略图。",
+      "tags": [
+        "code2game",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-v1",
+        "proxy-styled",
+        "solarrenderer",
+        "short-clips"
+      ],
+      "metrics": {
+        "clips": 4,
+        "total_seconds": 38.0,
+        "frames_per_view": 908,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-13T19:28:35.965142Z",
+      "assets": [
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/01-530e3f3df79e8867.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段，四个时刻（总览机位）",
+          "bytes": 515933,
+          "sha256": "530e3f3df79e88675440ad2c3b85fff64c58314a78ac5787e1923ac7aa6439f4"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/02-e38a8e7ea98a79fd.mp4",
+          "kind": "video",
+          "label": "factory_catapult_crates：抛射·废铁投石机砸箱堆｜总览 + 跟随视角",
+          "bytes": 1637087,
+          "sha256": "e38a8e7ea98a79fd618c2e5e66c0d7eaf98bbf8f03a35d2e411819e5cdeda1e6"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/03-f0abb9c96f437cb7.mp4",
+          "kind": "video",
+          "label": "factory_catapult_crates：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 335053,
+          "sha256": "f0abb9c96f437cb7ff866c3633c7936484a99f366de2d197d2212c72af8f289b"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/04-cfb4f0235b4d4b39.mp4",
+          "kind": "video",
+          "label": "palace_timed_gate：计时·踩板开门→灯笼倒数→冲过落闸｜总览 + 跟随视角",
+          "bytes": 1463775,
+          "sha256": "cfb4f0235b4d4b391b1347d23ad7c9b2a1e0ed0cf0b6bc7e89e5b77361921a82"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/05-8449c8ef21cbeb2f.mp4",
+          "kind": "video",
+          "label": "palace_timed_gate：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 221996,
+          "sha256": "8449c8ef21cbeb2fd660deddf4283caa42ea919693c2c6cf02669ec2443899ec"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/06-893163c4be24433b.mp4",
+          "kind": "video",
+          "label": "factory_tesla_arcs：能量·特斯拉线圈电弧→电池逐格充满→探照灯｜总览 + 跟随视角",
+          "bytes": 1575631,
+          "sha256": "893163c4be24433b907435f8360ee06a25a2eda64192ce64642263860cb025a7"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/07-bfe6161eb495992c.mp4",
+          "kind": "video",
+          "label": "factory_tesla_arcs：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 345919,
+          "sha256": "bfe6161eb495992cce4250e7fee652ed4573ffd6069ceaac6d7f1655931a27dc"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/08-2cebe6ceb734ca0b.mp4",
+          "kind": "video",
+          "label": "temple_lava_crumble：崩塌路径·踩过即沉的火池石桥｜总览 + 跟随视角",
+          "bytes": 1340199,
+          "sha256": "2cebe6ceb734ca0b212297c5b80d7f3455c1f848e3a2832fc3eb7f9872da4621"
+        },
+        {
+          "path": "runs/c2g-mech-clips-20261213-b10/09-6daaf2c6577790e1.mp4",
+          "kind": "video",
+          "label": "temple_lava_crumble：Proxy（总览）RGB | 细+机关状态 | 中+机关状态 | 粗(盒子世界)+机关状态 | 深度 | 分割",
+          "bytes": 299723,
+          "sha256": "6daaf2c6577790e17c0358112a61633127d4553f814706b785dd352fbc1b2cb8"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261213-b9",
       "title": "机关交互短片库 · 第 9 批（新机关：图案逻辑 / 双人协作 / 滚石追逐 / 伤害释放 / 齿轮传动 / 物体交换 / 三环金库，完整 Proxy，守卫 + 质检 + 人工审片）",
