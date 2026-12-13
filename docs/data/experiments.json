@@ -1,7 +1,120 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T08:50:16.269653Z",
+  "updated_at": "2026-12-13T09:35:14.841221Z",
   "experiments": [
+    {
+      "id": "solar-vesper-mechanism-probes-20261212-v1",
+      "title": "SolarRenderer 懂不懂机关？吊灯砸魔犬的 prompt / proxy / 首帧对照实验",
+      "description": "问题：SolarRenderer 到底懂不懂机关交互？在我们 UE 关卡「晚祷余烬 · Vesper of Embers」的固定机位吊灯片段（绳被割断→吊灯坠落→砸中冲锋的魔犬）上做对照实验。1 张 H200，4 步。\n对照：① prompt 叙述坠落；② prompt 完全不提（blind）；③ 反事实 prompt「吊灯一直挂着」（proxy 仍显示坠落）；④ 反事实 proxy：吊灯冻结不落（cf_freeze.py：保留最后一帧悬挂的吊灯和锁链，魔犬停在吊灯碰到它之前，去掉坠落引起的镜头震动），prompt 照常叙述坠落；⑤ 我们导出的全部 proxy 族：粗粒度盒子世界（±机关状态）、粗分割（带状态）、分割+关卡连线（logic）、对数深度、中粒度积木人（±状态）、精确灰盒；⑥ 两种首帧：真实渲染首帧（与 proxy 逐帧锁定；因素材授权未核实只报数字，不公开画面）与 Qwen-Image-Edit 由 proxy 生成的首帧（可公开）。\n度量（mi_eval.py，按 proxy 自己的像素定 ROI）：dropped = 坠落后（震动结束后）吊灯悬挂区域相对割绳前的变化，减去一根静止柱子的变化（越大说明吊灯离开原位）；impact = 撞击时刻落点区域的亮度上升（闪光/火焰）。真实渲染为 14.88 / 49.74。\n结果一（首帧与 proxy 对齐时，proxy 驱动机关事件）：真实首帧 + 叙述 12.57 / 27.7，真实首帧 + 完全不提坠落 12.49 / 27.35——不靠文字，吊灯照样按 proxy 的时刻砸下，渲染器还自己补上了撞击闪光和残骸。真实首帧 +「一直挂着」的 prompt：dropped 12.13，照样砸下（proxy 压过相反的文字）；真实首帧 + 冻结 proxy + 叙述坠落：dropped 3.91 / impact 4.5，吊灯一直挂着（proxy 压过叙述）。\n结果二（生成首帧把吊灯画大、画高，和 proxy 对不上时，文字接管）：叙述坠落时 8 种 proxy 全部在 proxy 指示的时刻掉落（dropped 36.44–38.09；种子 0/1/2 中 3/3 掉落），不提时 0/3 掉落（均值 3.03），「一直挂着」时不掉（2.76），冻结 proxy + 叙述坠落时吊灯照样消失并起火，但比真实时刻晚约 1.5 秒、是「淡出」而非下落。撞击闪光只在粗粒度盒子/深度/分割输入下出现。跟拍机位（A 视角）叙述与不提两种 prompt 下吊灯都只降到半空、没有砸中；绞盘片段转轮随 proxy 转动。\n结论（对我们的贡献）：proxy 携带机关事件的「何时、何处、发生与否」，前提是首帧里的机关物件与 proxy 对齐；首帧生成若改变了机关的位置/尺度（本例吊灯大了一倍、高了一截），物件就和 proxy 脱钩，只能靠与事件日志对齐的文字描述补救。因此首帧生成需要约束机关物件的位置和尺度，或由关卡事件日志自动生成带事件的分段描述。",
+      "tags": [
+        "solarrenderer",
+        "ue-proxy",
+        "game-mechanics",
+        "counterfactual",
+        "vesper",
+        "proxy-v3"
+      ],
+      "metrics": {
+        "dropped_real_render": 14.88,
+        "impact_real_render": 49.74,
+        "dropped_realframe_narrated": 12.57,
+        "impact_realframe_narrated": 27.7,
+        "dropped_realframe_blind": 12.49,
+        "impact_realframe_blind": 27.35,
+        "dropped_realframe_stays_hanging_prompt": 12.13,
+        "dropped_realframe_frozen_proxy": 3.91,
+        "impact_realframe_frozen_proxy": 4.5,
+        "genframe_narrated_fell_seeds": "3/3",
+        "genframe_blind_fell_seeds": "0/3",
+        "dropped_genframe_narrated_min_8_proxies": 36.44,
+        "dropped_genframe_narrated_max_8_proxies": 38.09,
+        "dropped_genframe_blind_mean": 3.03,
+        "dropped_genframe_stays_hanging": 2.76,
+        "dropped_genframe_frozen_narrated": 36.47,
+        "impact_genframe_coarse_box": 21.51,
+        "impact_genframe_medium_state": -15.31
+      },
+      "created_at": "2026-12-13T09:35:14.841221Z",
+      "assets": [
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/01-a54f43dd375abe43.jpg",
+          "kind": "image",
+          "label": "为什么生成首帧会脱钩：proxy 第 0 帧的吊灯 | 生成首帧 | proxy 吊灯轮廓叠在生成首帧上",
+          "bytes": 168422,
+          "sha256": "a54f43dd375abe437843cdd4347e122d3d2da1e610874cd4cdea079a9cb63f5d"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/02-b7e3b67122099d0b.mp4",
+          "kind": "video",
+          "label": "对照（裁到中殿，生成首帧）：proxy 显示坠落 + 叙述 / 不提；冻结 proxy + 叙述；真实 proxy + 「一直挂着」",
+          "bytes": 2071736,
+          "sha256": "b7e3b67122099d0bd57ccd9201827a6a35089b64bb409208a230d7cbbf075b37"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/03-195ff06fc01ae247.jpg",
+          "kind": "image",
+          "label": "吊灯片段关键帧（第 67 帧割绳、第 78 帧撞击）：输入与各对照、各种子的渲染",
+          "bytes": 2210254,
+          "sha256": "195ff06fc01ae247f7c6cc262523765693ce98adf3ecc51185cd8ae3f1b769b8"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/04-855fe1ca22247b0f.mp4",
+          "kind": "video",
+          "label": "同一首帧、同一叙述 prompt，9 种 proxy 输入的渲染",
+          "bytes": 2801857,
+          "sha256": "855fe1ca22247b0f183ab0508ef4fc42e0d48d67c022a7b041d24b162cf32749"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/05-3b244308cc9362fb.mp4",
+          "kind": "video",
+          "label": "9 种 proxy 输入本身（粗盒子 / 分割 / logic 连线 / 深度 / 中粒度 / 冻结 / 灰盒）",
+          "bytes": 1147542,
+          "sha256": "3b244308cc9362fbbe72bb3933e8d2c7c40a67f3d59aa3d25f39034b047646a5"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/06-87e880cabf1b8025.mp4",
+          "kind": "video",
+          "label": "吊灯 · A 跟随：输入（中+状态）| 叙述 | 不提 | 粗盒子+状态",
+          "bytes": 1806637,
+          "sha256": "87e880cabf1b80250d830a3e8fea1796743816e22ac0e877f2a0a8ba3e216c09"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/07-aa872e1806813187.mp4",
+          "kind": "video",
+          "label": "绞盘 · A 跟随：输入（中+状态）| 叙述 | 不提 | logic",
+          "bytes": 1581828,
+          "sha256": "aa872e1806813187a38f1e3bd3999688b1f9f1964e53ad6c7d94fbdaa9a05590"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/08-4b16ba9849318692.jpg",
+          "kind": "image",
+          "label": "敲钟引魔犬 · B 跟随：输入与生成首帧渲染关键帧",
+          "bytes": 162583,
+          "sha256": "4b16ba9849318692c390d2837523c9d7a389c12aef3211c771deba256c99ca70"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/09-25f72620176b5057.jpg",
+          "kind": "image",
+          "label": "取圣杯 · A 跟随：输入与生成首帧渲染关键帧",
+          "bytes": 238906,
+          "sha256": "25f72620176b5057bdaff7f8c05369e9e93bdcee115f364f65f4d6efbc34e212"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/10-49aafc356c1dc140.jpg",
+          "kind": "image",
+          "label": "割绳 · B 跟随：输入与生成首帧渲染关键帧",
+          "bytes": 137236,
+          "sha256": "49aafc356c1dc1408b5908989f61e32344833b4a9a0655920bc37e13846e8be6"
+        },
+        {
+          "path": "runs/solar-vesper-mechanism-probes-20261212-v1/11-6d227d50eeff7ef4.jpg",
+          "kind": "image",
+          "label": "通关烛火重燃 · 固定机位：输入与生成首帧渲染关键帧",
+          "bytes": 334748,
+          "sha256": "6d227d50eeff7ef4e748bcb843ecce00cf9ac7e6a5fd24de26a96c701bf9e99b"
+        }
+      ]
+    },
     {
       "id": "c2g-mech-clips-20261212-b5",
       "title": "机关交互短片库 · 第 5 批（新场景：墓园 / 日式城下町 / 海边停车场 / 山城街道，完整 Proxy）",
