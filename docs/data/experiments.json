@@ -1,7 +1,76 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T13:19:31.276128Z",
+  "updated_at": "2026-12-14T15:30:44.435283Z",
   "experiments": [
+    {
+      "id": "c2g-medium-levels-20261214-b2",
+      "title": "中关卡 b2：约束生成的宫殿房间接力（双人，成功 + 失败）",
+      "description": "中关卡（多机关组合，约束生成）：生成器在房间网格上随机采样门与机关的连接，抽象模型穷举状态空间后只保留合格实例（可解、无软锁、每个机关都必要、多人关卡任一单人无解），再由同一份描述生成 UE 关卡与脚本，规则模拟器逐场景回放（含身体互相阻挡），引擎内逐场景运行测试（成功路线、失败路线），最后按机关库同样的规格渲染：UE 5.5.4，24 fps，总览固定机位 + 每个角色一个跟随机位，1344×768，Proxy（粗/中/细三档 + 机关状态、深度、分割）与 SolarRenderer 样本。每关同时给出成功与失败视频，以及一张关卡图（布局、预期路线、逻辑图、验证结果）。\n【生成关卡 gen_palace_court_2p_4_0（2 人·韩式宫殿庭院）】约束生成的房间接力关卡：6 个带墙房间，每扇门由另一个房间里的机关控制（拉杆（锁存）、压板（按住才开）、定时按钮（4.5 秒）），门和它的机关用同色灯对应。生成器只接受：不死也能通关、无软锁、每个机关都必要、计划 8-16 步、至少 3 种机关、两人缺一不可，并在规则模拟器中逐场景回放（含身体互相阻挡）。验证：可解，83 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A 经d0门从r00到r01 → B 经d1门从r00到r10 → B 站上压板p2 → A 经d2门从r01到r11 → B 离开压板p2 → B 拉下拉杆l4 → A 经d4门从r11到r21 → A 按下定时按钮l3 → B 经d3门从r10到r20 → B 经d5门从r20到r21。失败视频：B 在 A 还在门下时离开压板，分体门合上砸中同伴",
+      "tags": [
+        "code2game",
+        "medium-levels",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-styled",
+        "solarrenderer",
+        "success-and-failure"
+      ],
+      "metrics": {
+        "levels": 1,
+        "clips": 2,
+        "total_seconds": 38.4,
+        "frames_per_view": 919,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-14T15:30:44.435283Z",
+      "assets": [
+        {
+          "path": "runs/c2g-medium-levels-20261214-b2/01-900db5f889ebf0ed.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段（成功 / 失败），四个时刻（总览机位）",
+          "bytes": 320431,
+          "sha256": "900db5f889ebf0ed393cec2dc969722061d13957543ea52cc2b60c68dccd9828"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b2/02-4fb60418b2a6d713.png",
+          "kind": "image",
+          "label": "gen_palace_court_2p_4_0：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 61677,
+          "sha256": "4fb60418b2a6d7139cdca7fb4b8956d9fb2ce9542752533a782bf57209e73623"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b2/03-2f8eb412bcfc100e.mp4",
+          "kind": "video",
+          "label": "gen_palace_court_2p_4_0：成功通关｜总览 + 跟随视角",
+          "bytes": 9687664,
+          "sha256": "2f8eb412bcfc100eb2897f967c2873f1e2ec4ab9c47380b88ae4bb73d83ffc95"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b2/04-454f261f95c657f9.mp4",
+          "kind": "video",
+          "label": "gen_palace_court_2p_4_0：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 676647,
+          "sha256": "454f261f95c657f9b501c060ef4f886d8ea2c16891977405ef36737ed7695f8a"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b2/05-573274f70c572b3a.mp4",
+          "kind": "video",
+          "label": "gen_palace_court_2p_4_0__fail_crushed：失败：机关时机错误（同伴被门砸中）｜总览 + 跟随视角",
+          "bytes": 5155115,
+          "sha256": "573274f70c572b3a718feb34d0749d1470ddfba41c5db998693eba773a02e8ed"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b2/06-a926e5030b3c98ff.mp4",
+          "kind": "video",
+          "label": "gen_palace_court_2p_4_0__fail_crushed：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 395658,
+          "sha256": "a926e5030b3c98ffc4a1d0e0ac9cc4da20e825a02266dd02505bfa52d77c9364"
+        }
+      ]
+    },
     {
       "id": "c2g-medium-levels-20261214-b1",
       "title": "中关卡第 1 批：日光宝库（成功 + 失败）",
