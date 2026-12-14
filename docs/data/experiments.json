@@ -1,7 +1,101 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T21:17:58.624783Z",
+  "updated_at": "2026-12-14T08:14:37.845631Z",
   "experiments": [
+    {
+      "id": "c2g-explore-proxy-20261214-v2",
+      "title": "Code2Game 单人漫游 · UE Proxy v4：雪山：骑狮鹫飞行 / 雪山：从山崖起飞 / 海岸公路驾车 / 雪地峡湾公路驾车",
+      "description": "一批单人漫游片段，给 renderer 训练用。角色是 Echo：Game Animation Sample 的 motion matching 驱动隐藏的 UEFN 人体，在运行时用 IK retargeter 重定向到 Echo 身上（走、慢跑、急停、转身都来自动作匹配，不再是循环动画拼接）。上马、上车、长翅膀、骑狮鹫是新加的插件功能：骑乘时 Echo 的身体改由隐藏的“姿态源”驱动（马术包的骑手动画与马的步态逐帧同相位；驾驶时用坐姿动画），切换时姿态交叉淡化、身体从原位置滑到座位；飞行是穿过若干点的平滑样条，带前倾、爬升俯仰和转弯侧倾；翅膀是只显示翅膀材质分段的生物网格，从无到有地长出并在飞行中扇动；车门绕铰链开合，车轮按行驶距离滚动、前轮随转弯转向。\n\n本条目包含：\n- 雪山：骑狮鹫飞行：爬上雪台上等待的狮鹫，狮鹫起跳后载着她在山峰之间飞行，落到另一处雪台后下来。\n- 雪山：从山崖起飞：雪山高处的雪台上走到边缘，长出翅膀起跳，在山峰之间飞行约 800 m，落到另一处雪台。\n- 海岸公路驾车：走到海岸公路尽头的老式轿车旁，上车后沿公路向西再下坡开过棕榈林约 150 m。\n- 雪地峡湾公路驾车：雪后的峡湾公路：走到路边停着的老式轿车，上车后沿湖岸向北开过雪标杆和电线杆约 240 m。\n\n同一批前 3 段见 c2g-explore-proxy-20261213-v1；红杉林骑马、海边长廊漫步、湖上小镇漫步因渲染任务被抢占正在补渲，完成后另发新条目。\n\n每段按 Proxy v4 导出：真实画面一趟（本页不公开）、粗（盒子世界）、中（1 m 网格简化 + 方块人）、细（0.25 m 网格 + 自身网格）三种粒度各一趟，外加深度、分割、法线和光流；全部 24 fps 固定步长、每个视角 1344×768；视角是 Echo 跟随、跟随整体的航拍机位，有坐骑或车辆时另有它的跟随视角（骑乘时 Echo 的跟随视角改为跟随坐骑）。各粒度那一趟与真实画面那一趟逐帧比对根节点、骨骼与相机（见指标）。本页视频是浏览器预览（2×2 拼接，每格 672×384，H.264 CRF 26）。\n\n已知问题：严格的逐帧校验要求每帧至少有两个不同的物体编号、画面不能近乎纯色；个别帧不满足（跟随或航拍机位短暂穿进一个替身，如盒子世界里实心的树冠，或整个画面只看到一个物体、一片均匀的雪地），校验因此标记为“flagged”（数据照常导出，可按帧过滤）。\n\n真实画面未公开：场景素材包的许可尚未核实。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "proxy-v4",
+        "exploration",
+        "motion-matching",
+        "retargeting",
+        "car",
+        "flight",
+        "griffon",
+        "wings"
+      ],
+      "metrics": {
+        "frostholm_griffon: frames (24 fps)": 1145,
+        "frostholm_griffon: rgb stage validation": "flagged",
+        "frostholm_griffon: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "frostholm_griffon: styled passes aligned with rgb": "all passed, max offset 0.2 cm",
+        "frostholm_wings: frames (24 fps)": 1050,
+        "frostholm_wings: rgb stage validation": "passed",
+        "frostholm_wings: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "frostholm_wings: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "coast_drive: frames (24 fps)": 998,
+        "coast_drive: rgb stage validation": "passed",
+        "coast_drive: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "coast_drive: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "ice_drive: frames (24 fps)": 1209,
+        "ice_drive: rgb stage validation": "passed",
+        "ice_drive: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "ice_drive: styled passes aligned with rgb": "all passed, max offset 0.0 cm"
+      },
+      "created_at": "2026-12-14T08:14:37.845631Z",
+      "assets": [
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/01-0b91d49af233ff08.mp4",
+          "kind": "video",
+          "label": "雪山：骑狮鹫飞行 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 6009615,
+          "sha256": "0b91d49af233ff08b394d20cddbff2db7802115b68ac1494d27bd433cd0533c5"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/02-76f1917175f592b9.jpg",
+          "kind": "image",
+          "label": "雪山：骑狮鹫飞行 · 截帧",
+          "bytes": 55940,
+          "sha256": "76f1917175f592b956d025fd7204b5509ee33c7a98ded36b2a791365ad5804e7"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/03-7748645259df1d5d.mp4",
+          "kind": "video",
+          "label": "雪山：从山崖起飞 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 3242911,
+          "sha256": "7748645259df1d5d41b3dd3aa938c1ae04930f9f53a6fa0c99a673de07ae9e57"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/04-13108172a6f27193.jpg",
+          "kind": "image",
+          "label": "雪山：从山崖起飞 · 截帧",
+          "bytes": 44762,
+          "sha256": "13108172a6f27193f8877bee511f17ff3069527c3d59be91424c36e500da3344"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/05-0306f7d85f4eeb10.mp4",
+          "kind": "video",
+          "label": "海岸公路驾车 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 4263665,
+          "sha256": "0306f7d85f4eeb10e6b7aa45cec11f007f646eabf399efe3b8180e530d0aea00"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/06-874093be5b42958f.jpg",
+          "kind": "image",
+          "label": "海岸公路驾车 · 截帧",
+          "bytes": 77793,
+          "sha256": "874093be5b42958f7e243d6fe47a4ad0421f06b0e0ef0eb254a558479c0faf3e"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/07-c0b0d973dd8c23d3.mp4",
+          "kind": "video",
+          "label": "雪地峡湾公路驾车 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 6916813,
+          "sha256": "c0b0d973dd8c23d3c699c6f70bf9dfb742246c310968bc8d386145cb1051d154"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261214-v2/08-fcfa457bc035b2d2.jpg",
+          "kind": "image",
+          "label": "雪地峡湾公路驾车 · 截帧",
+          "bytes": 82062,
+          "sha256": "fcfa457bc035b2d2a81a0f9fbaf8743135b58338b144cf22421aa197c7ea1500"
+        }
+      ]
+    },
     {
       "id": "c2g-explore-proxy-20261213-v1",
       "title": "Code2Game 单人漫游 · UE Proxy v4：红杉林溪边漫步 / 日本小镇：长出翅膀飞过屋顶 / 日本小镇：上车开车",
