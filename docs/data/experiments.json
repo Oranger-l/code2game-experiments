@@ -1,7 +1,101 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:30:44.435283Z",
+  "updated_at": "2026-12-14T15:52:48.969357Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-rope-mvp-20261214-v1",
+      "title": "OC-BindRoPE MVP · 多 Reference 绑定 Proxy 组件的免训练 RoPE 路由验证（对比 Zing-1.0）",
+      "description": "【实验目标与方法】针对 Proxy 驱动游戏渲染器（MiniMax-H3 Ref2VA + SolarRenderer 4-step，1344x768, 158 帧 / 6.6s, 固定噪声 seed=42），对标 Zing-1.0（arXiv:2611.27336）自由前缀多参考注入，提出并验证免训练插件 OC-BindRoPE（Object-Centric Component-Bound RoPE）：(1) 精确 Split-SDPA LSE 归并（Hopper Flash-SDPA BF16 最大绝对误差 0.001953），保持 K_base（共享文本 + 对齐灰盒 Proxy <Video 1> + 自注意力）原生 MM-RoPE/PRoPE 不变；(2) 组件局部规范坐标回拉 Pullback RoPE（t_query -> t_ref 消除跨帧 Δt 漂移，Proxy 组件局部 UV 映射至参考图前景 canonical bbox）+ 前景 Key 隔离 + Jacobian 面积密度校准（校准扫描选定 beta*=3.0）；(3) Halo 余弦距离场软路由（r_halo=2.5，平滑 32px 潜空间块状边缘接缝）；(4) 跨视角地面重投影与 3D 相对视角方位角（Von Mises）路由。所有对比组共享逐比特一致的预编码 .safetensors 与噪声种子，仅改变 RoPE 路由。\n\n【核心正结果】\n1. 动态跟随相机（Follow-Cam B，跨视角场景 + 尺度变化双角色绑定）：Zing-1.0 自由前缀仅传递粗粒度颜色（Own-DINO 0.5830，接近仅文本的 0.5788），丢失冰青色腰带/衣襟纹饰与银色护肩；OC-BindRoPE Full 将跨角色 DINO 分离裕度从 +0.0766 提升至 +0.1437（+87.6%），CLIP 分离裕度从 +0.0747 提升至 +0.1273（+70.4%），Own-DINO 提升至 0.6510，精确迁移局部服饰部件，同时跨视角背景一致性达最高（Bg-CLIP 0.7589 vs 0.7466）。\n2. 全局双人协作视角（Global Co-op）：身份绑定准确率从 Zing-1.0 的 95.0% 提升至 100.0%，CLIP 身份分离裕度从 +0.0917 提升至 +0.1094（无 Halo 版 +0.1192），且因 Δt=0 回拉将 6.6s 时序身份衰减降低 44.5%（-0.0703 -> -0.0390）。\n3. Halo 软路由消融：硬掩码（r_halo=0）在披风/肩部非凸边缘产生可见 32px 潜块阶梯接缝（Follow-Cam 边界梯度比 1.3709）；Halo 软路由（r_halo=2.5）将接缝比降至 1.3290 并提升前景 DINO（0.6263 -> 0.6510）。\n\n【诊断性发现与免训练局限（直接指导后续 Stage-1/2 训练计划）】\n1. 反事实 A<->B RoPE 交换与冻结模型文本主导效应：实测注意力质量图显示模块化参考分支占 13%–21% Softmax 权重，K_base 占 79%–87%。在保持原具名色彩文本不变、仅交换 RoPE A<->B 绑定时，色度分离下降 17.1%（0.7844 -> 0.6502），但冻结 33B 模型的动作-文本交叉注意力阻止了全局颜色翻转（翻转率 0.0%）。这证明纯几何解耦绑定必须在训练期引入实体匿名化提示词 / 文本属性 Dropout。\n2. 单视图 2D 正面回拉的背面 Janus 贴图效应：当角色背对跟随相机行走时（t=1.3s），高强度单正面图 UV 回拉会将正面衣襟纹饰投射至背部，验证了引入 3D 多视角参考绑定的必要性。\n3. 3D 四视角资产 180° 转身实验（turn_w1）：未路由的 Zing 4-View 发生严重跨角色串色（Aegis-IV 的品红披风泄漏到错误的搭档角色 B 身上）；OC-BindRoPE 3D 完全消除了跨角色多视角串色（将白金装甲严格锁定在转身角色 A 上），但零样本下冻结通道 [96:128) 尚未学习相对视角相位，180°->0° 背正切换仍偏平滑（Yaw Corr +0.273），明确指向 Stage-2 轻量 View-Harmonic LoRA 微调。",
+      "tags": [
+        "renderer",
+        "oc-bindrope",
+        "multi-reference",
+        "proxy-binding",
+        "rope-routing",
+        "3d-turnaround",
+        "minimax-h3",
+        "mvp"
+      ],
+      "metrics": {
+        "LSE Split-SDPA MaxErr (BF16)": 0.001953,
+        "Calibrated Affinity beta*": 3.0,
+        "Global ID Acc - Zing-1.0 (%)": 95.0,
+        "Global ID Acc - OC-BindRoPE (%)": 100.0,
+        "Global CLIP Margin - Zing-1.0": 0.0917,
+        "Global CLIP Margin - OC-BindRoPE": 0.1094,
+        "Global Temp Drift - Zing-1.0": -0.0703,
+        "Global Temp Drift - OC-BindRoPE": -0.039,
+        "FollowCam Own-DINO - Zing-1.0": 0.583,
+        "FollowCam Own-DINO - OC-BindRoPE": 0.651,
+        "FollowCam DINO Margin - Zing-1.0": 0.0766,
+        "FollowCam DINO Margin - OC-BindRoPE": 0.1437,
+        "FollowCam CLIP Margin - Zing-1.0": 0.0747,
+        "FollowCam CLIP Margin - OC-BindRoPE": 0.1273,
+        "FollowCam Bg-CLIP - Zing-1.0": 0.7466,
+        "FollowCam Bg-CLIP - OC-BindRoPE": 0.7589,
+        "Seam Ratio - w/o Halo vs Halo": "1.371 -> 1.329",
+        "3D Turn Oracle CLIP - OC-Bind 3D": 0.688
+      },
+      "created_at": "2026-12-14T15:52:48.969357Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/01-d0a1f95b42575b31.mp4",
+          "kind": "video",
+          "label": "Exp 1a 视频 · 全局双人协作视角多参考组件绑定对比（2x3 同步网格）",
+          "bytes": 1327915,
+          "sha256": "d0a1f95b42575b31e54bdea8921579480f4b4aa62faea7d2fa0bde771c8cf9a4"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/02-e6cdff69cbdfa555.mp4",
+          "kind": "video",
+          "label": "Exp 1b 视频 · 动态跟随相机跨视角绑定 & 反事实 RoPE 交换诊断",
+          "bytes": 3562972,
+          "sha256": "e6cdff69cbdfa555045a90faf8dc8c13c71b1923842439e3d28d3069f7534448"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/03-caf3ebc0713f66cc.mp4",
+          "kind": "video",
+          "label": "Exp 2 视频 · 3D 四视角资产绑定角色 180° 转身对比（含 3D Oracle 实时朝向）",
+          "bytes": 1540323,
+          "sha256": "caf3ebc0713f66cc0d354a446a1440cf165fe66de38622e3bb5496c784500f9e"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/04-f618933089c61787.mp4",
+          "kind": "video",
+          "label": "3D 参考资产 · Aegis-IV 非对称前金后品红/青喷口 360° 转台展示",
+          "bytes": 206474,
+          "sha256": "f618933089c617870a4a13f109f812dcf0370ff0dfab6f5bcc1ab3fd5e848f8c"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/05-7985141c024b8ea5.jpg",
+          "kind": "image",
+          "label": "图 1 · 模块化 2D/3D 参考输入、实测 Transformer 注意力路由热力图与同种子对比",
+          "bytes": 449355,
+          "sha256": "7985141c024b8ea5f217146feb77cc16fae5d47ccc54f4f0b8761b958efe499d"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/06-ba9d838b4baf7880.jpg",
+          "kind": "image",
+          "label": "图 2 · 跨视角服饰细节迁移、Halo 边缘消融与 3D 180° 转身跨角色串色对比",
+          "bytes": 633898,
+          "sha256": "ba9d838b4baf7880b44c453f639a0eb0cb9f5a7caf0e69238e31680edea84c4b"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/07-7176f16204eed08c.jpg",
+          "kind": "image",
+          "label": "图 3 · DINO ViT-B/16、CLIP ViT-L/14 与 3D 朝向指标定量汇总",
+          "bytes": 156212,
+          "sha256": "7176f16204eed08ca1fca1401f95d8be6b672c878267496eb4c1d6ee1eaa6212"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-mvp-20261214-v1/08-311636f6e97996a9.html",
+          "kind": "html",
+          "label": "交互式报告 · 自包含关键帧方法切换器、时序曲线与完整定量指标表",
+          "bytes": 414465,
+          "sha256": "311636f6e97996a9c57882f89fda49f3ef12bd15a49d4862f4745cbf0e5583f3"
+        }
+      ]
+    },
     {
       "id": "c2g-medium-levels-20261214-b2",
       "title": "中关卡 b2：约束生成的宫殿房间接力（双人，成功 + 失败）",
