@@ -1,7 +1,76 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T08:14:37.845631Z",
+  "updated_at": "2026-12-14T13:19:31.276128Z",
   "experiments": [
+    {
+      "id": "c2g-medium-levels-20261214-b1",
+      "title": "中关卡第 1 批：日光宝库（成功 + 失败）",
+      "description": "中关卡（多机关组合）：每关由多个机关按严格逻辑组成，先做目标倒推设计（最终目标 → 必要条件 → 中间目标 → 资源 → 机关状态），再用抽象模型穷举状态空间验证（可解、无软锁、每个机关都必要、多人关卡任一单人无解），引擎内逐场景运行测试（成功路线、失败路线、单人必要性），最后按机关库同样的规格渲染：UE 5.5.4，24 fps，总览固定机位 + 每个角色一个跟随机位，1344×768，Proxy（粗/中/细三档 + 机关状态、深度、分割）与 SolarRenderer 样本。每关同时给出成功与失败视频，以及一张关卡图（布局、预期路线、逻辑图、验证结果）。\n【日光宝库（单人·太阳神殿）】一束阳光两个用途。核心谜题：镜子只能把阳光照向桥晶石（石板桥才稳固）或神龛门晶石（门才打开），二者不可兼得。教学：先照桥、过火渊，再在对岸踩日晷把光转向门。转折：最显眼的目标（门）恰恰是错误的第一步。洞察：光是可以挪动的资源：先后顺序决定成败。逻辑结构：resource competition (one beam -> bridge OR door) + order dependency + remote control across a one-way hazard。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 引擎逐场景测试）：可解，5 个状态，0 软锁，无冗余机关；预期解：A goes entry->far → A pulls sundial → A goes far->vault。失败视频：先开门再过桥：石板失去光照下沉，掉进火渊",
+      "tags": [
+        "code2game",
+        "medium-levels",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-styled",
+        "solarrenderer",
+        "success-and-failure"
+      ],
+      "metrics": {
+        "levels": 1,
+        "clips": 2,
+        "total_seconds": 26.1,
+        "frames_per_view": 624,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-14T13:19:31.276128Z",
+      "assets": [
+        {
+          "path": "runs/c2g-medium-levels-20261214-b1/01-9ef06ac97c07f712.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段（成功 / 失败），四个时刻（总览机位）",
+          "bytes": 251007,
+          "sha256": "9ef06ac97c07f7129aff1728f5d4fea066eb0f67d464ce02ca63889dde564dfb"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b1/02-17d6bccceac32afc.png",
+          "kind": "image",
+          "label": "temple_sun_vault：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 37318,
+          "sha256": "17d6bccceac32afc3f05879ca7c7af22ef63c73ab1e083bb9d972e4f6c6bf4f4"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b1/03-3573fc1528777e9b.mp4",
+          "kind": "video",
+          "label": "temple_sun_vault：成功通关｜总览 + 跟随视角",
+          "bytes": 2800086,
+          "sha256": "3573fc1528777e9b944c555615b554effbea720f4ac1a06e3a0dad033ebbdfd2"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b1/04-c7b0444fffbbe959.mp4",
+          "kind": "video",
+          "label": "temple_sun_vault：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 438011,
+          "sha256": "c7b0444fffbbe959b268c4674d0e09ee9113a0fb059d731000de632d65b06233"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b1/05-0c2d9703533558f9.mp4",
+          "kind": "video",
+          "label": "temple_sun_vault__fail_door_first：失败：先开门后过桥（石板下沉，被火吞没）｜总览 + 跟随视角",
+          "bytes": 2443668,
+          "sha256": "0c2d9703533558f971de8c033c79064a14584647718debb5b862cb41d36ba9fc"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b1/06-a27d984f817eba78.mp4",
+          "kind": "video",
+          "label": "temple_sun_vault__fail_door_first：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 421653,
+          "sha256": "a27d984f817eba780c4098b2f0720e357343b43dccae56b5b83bce8a38bd7080"
+        }
+      ]
+    },
     {
       "id": "c2g-explore-proxy-20261214-v2",
       "title": "Code2Game 单人漫游 · UE Proxy v4：雪山：骑狮鹫飞行 / 雪山：从山崖起飞 / 海岸公路驾车 / 雪地峡湾公路驾车",
