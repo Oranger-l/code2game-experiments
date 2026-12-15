@@ -1,7 +1,111 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T05:54:17.884404Z",
+  "updated_at": "2026-12-15T06:49:11.187523Z",
   "experiments": [
+    {
+      "id": "c2g-medium-levels-20261214-b5",
+      "title": "中关卡 b5：机器人山谷的接力房间（自动生成，两人协作）",
+      "description": "中关卡（多机关组合，约束生成）：生成器在房间网格上随机采样门与机关的连接，抽象模型穷举状态空间后只保留合格实例（可解、无软锁、每个机关都必要、多人关卡任一单人无解），再由同一份描述生成 UE 关卡与脚本，规则模拟器逐场景回放（含身体互相阻挡），引擎内逐场景运行测试（成功路线、失败路线），最后按机关库同样的规格渲染：UE 5.5.4，24 fps，总览固定机位 + 每个角色一个跟随机位，1344×768，Proxy（粗/中/细三档 + 机关状态、深度、分割）与 SolarRenderer 样本。每关同时给出成功与失败视频，以及一张关卡图（布局、预期路线、逻辑图、验证结果）。\n【生成关卡 gen_bot_b_2p_2_9（2 人·机器人世界（沙漠山谷））】约束生成的房间接力关卡：6 个带墙房间，每扇门由另一个房间里的机关控制（拉杆（锁存）、压板（按住才开）、定时按钮（4.5 秒）），门和它的机关用同色灯对应。生成器只接受：不死也能通关、无软锁、每个机关都必要、计划 8-16 步、至少 3 种机关、两人缺一不可，并在规则模拟器中逐场景回放（含身体互相阻挡）。验证：可解，68 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A 经d1门从r10到r00 → A 拉下拉杆l3 → A 站上压板p2 → B 经d3门从r10到r20 → B 经d5门从r20到r21 → B 经d4门从r21到r11 → B 经d2门从r11到r01 → A 离开压板p2 → B 按下定时按钮l0 → A 经d0门从r00到r01。失败视频：A 在 B 还在门下时离开压板，分体门合上砸中同伴\n【生成关卡 gen_bot_b_2p_2_1（2 人·机器人世界（沙漠山谷））】约束生成的房间接力关卡：6 个带墙房间，每扇门由另一个房间里的机关控制（拉杆（锁存）、压板（按住才开）、定时按钮（4.5 秒）），门和它的机关用同色灯对应。生成器只接受：不死也能通关、无软锁、每个机关都必要、计划 8-16 步、至少 3 种机关、两人缺一不可，并在规则模拟器中逐场景回放（含身体互相阻挡）。验证：可解，104 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A 经d4门从r20到r21 → A 拉下拉杆l0 → A 经d2门从r21到r11 → B 经d0门从r20到r10 → B 站上压板p1 → A 经d1门从r11到r12 → B 离开压板p1 → B 拉下拉杆l3 → A 经d3门从r12到r22 → B 经d0门从r10到r20 → B 经d4门从r20到r21 → A 按下定时按钮l5 → B 经d5门从r21到r22 → A 经d3门从r22到r12 → B 经d3门从r22到r12。失败视频：B 在 A 还在门下时离开压板，分体门合上砸中同伴",
+      "tags": [
+        "code2game",
+        "medium-levels",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-styled",
+        "solarrenderer",
+        "success-and-failure"
+      ],
+      "metrics": {
+        "levels": 2,
+        "clips": 4,
+        "total_seconds": 88.2,
+        "frames_per_view": 2113,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-15T06:49:11.187523Z",
+      "assets": [
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/01-9d4773249f1442c3.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段（成功 / 失败），四个时刻（总览机位）",
+          "bytes": 564519,
+          "sha256": "9d4773249f1442c3b7a177be276e284417d6ede60509ae379c17ffa4940d93b4"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/02-ce020035119c2003.png",
+          "kind": "image",
+          "label": "gen_bot_b_2p_2_9：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 64330,
+          "sha256": "ce020035119c20039151b5cee243896f6938689bc3b509869088667e936f8ef5"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/03-7a2ac62c8197e36f.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_9：成功通关｜总览 + 跟随视角",
+          "bytes": 8435940,
+          "sha256": "7a2ac62c8197e36faf89f31117356d47c6785b135ee4b9859c419ea9c3ab1fad"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/04-992924fe7dd130cc.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_9：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 476641,
+          "sha256": "992924fe7dd130cc27c0646be0bca52e331329a73e76cd535ae381876f27ab51"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/05-e5c4a4b3deb87966.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_9__fail_crushed：失败：机关时机错误（同伴被门砸中）｜总览 + 跟随视角",
+          "bytes": 6739109,
+          "sha256": "e5c4a4b3deb879663fe78ece99d812aae4fa41bfb1ac1a2f35946ff884228ec4"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/06-e350a8d478061e84.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_9__fail_crushed：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 431660,
+          "sha256": "e350a8d478061e8436ddd5793282dbde17bbb5d01d6df159fa4f233fbce7c5b6"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/07-3ef31788dcc01e16.png",
+          "kind": "image",
+          "label": "gen_bot_b_2p_2_1：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 72238,
+          "sha256": "3ef31788dcc01e16c5213c4b5afca96f9e05641327a96a21f0e9c404ce865d0a"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/08-0ba4f08826cd70ef.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_1：成功通关｜总览 + 跟随视角",
+          "bytes": 11214061,
+          "sha256": "0ba4f08826cd70ef61edc59140f3fc35254183ad01db8552530f49ddfd2813bb"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/09-f4799d71e53dda3e.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_1：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 601527,
+          "sha256": "f4799d71e53dda3e09139fbfbf6738410c0400ee7f74505a1c2342d768f0dabf"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/10-ba9942965e1b088e.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_1__fail_crushed：失败：机关时机错误（同伴被门砸中）｜总览 + 跟随视角",
+          "bytes": 6319302,
+          "sha256": "ba9942965e1b088ef0db0d91deea14f6244015ff718fcc3ca14f24bfc821c5c8"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b5/11-c6242210ae1414d8.mp4",
+          "kind": "video",
+          "label": "gen_bot_b_2p_2_1__fail_crushed：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 341603,
+          "sha256": "c6242210ae1414d8b62b73276f883a938d6a6180b49a7266b0d5e5a5b3ec7924"
+        }
+      ]
+    },
     {
       "id": "c2g-medium-levels-20261214-b4",
       "title": "中关卡 b4：单人生成关卡·机器人世界两地（成功 + 失败）",
