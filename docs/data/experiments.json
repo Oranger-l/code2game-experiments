@@ -1,7 +1,116 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T06:49:11.187523Z",
+  "updated_at": "2026-12-15T16:19:20.676755Z",
   "experiments": [
+    {
+      "id": "c2g-explore-proxy-20261215-v3",
+      "title": "Code2Game 单人漫游 · UE Proxy v4（12-15 修正版）：雪地峡湾驾车 / 海岸公路驾车 / 海边长廊 / 湖上小镇 / 红杉林",
+      "description": "一批单人漫游片段，给 renderer 训练用。角色是 Echo：Game Animation Sample 的 motion matching 驱动隐藏的 UEFN 人体，在运行时用 IK retargeter 重定向到 Echo 身上（走、慢跑、急停、转身都来自动作匹配，不再是循环动画拼接）。上马、上车、长翅膀、骑狮鹫是插件功能：骑乘时 Echo 的身体改由隐藏的“姿态源”驱动（马术包的骑手动画与马的步态逐帧同相位）。上马 / 上狮鹫前她先走到马术包上马动作第一帧的站位和朝向，再播放该包的上马、下马动作；上车用 City Sample 的真人动捕上车动作（走到车门、开门、坐进去，结束姿势对准这辆车的驾驶座），之后是驾驶坐姿。飞行是穿过若干点的平滑样条，带前倾、爬升俯仰和转弯侧倾；翅膀是只显示翅膀材质分段的生物网格，从无到有地长出并在飞行中扇动；车门绕铰链开合，车轮按行驶距离滚动、前轮随转弯转向，车身贴合看得见的路面（按车轮下的路面高度和坡度摆放）。跟随相机在骑乘、驾驶、飞行时转到行进方向的后方，步行时人物朝着相机的方向走，遇到墙或植被时相机抬高越过而不是穿进去。\n\n本条目包含：\n- 雪地峡湾公路驾车：雪后的峡湾公路：走到路边停着的老式轿车，按动捕上车动作坐进去，沿湖岸向北开过雪标杆和电线杆约 240 m（车身贴着看得见的路面）。\n- 海岸公路驾车：走到海岸公路尽头的老式轿车旁，按动捕上车动作坐进去，沿公路向西再下坡开过棕榈林约 150 m。\n- 海边长廊漫步：热带海滨：沿棕榈成行的海边长廊先走后慢跑约 135 m，停在栏杆边望海。\n- 湖上小镇黄昏漫步：黄昏下雪，在建于冰湖之上的木桩小镇里沿木栈道走过灯笼、小船和吊脚楼，最后停在栏杆边。\n- 红杉林溪边漫步：红杉林（Redwood Forest，白天）：沿溪流西岸穿过红杉与岩石，先走后慢跑再放慢，最后停下四处张望。\n\n本批修正（12-15）：上车改为 City Sample 真人动捕上车动作（走到车门、开门、坐进去、关门），坐姿对准驾驶座；车身贴合看得见的路面（雪地公路上不再陷进路面）；骑乘/驾驶时跟随相机转到车辆行进方向后方；步行时人物朝向与相机方向一致（修正了湖上小镇的侧身走）；相机遇到墙和植被会抬高越过；车辆转向平滑。海岸公路驾车：上车时跟随相机在 997 帧中有 15 帧与真实画面那一趟相差最多 3.7 cm（已标记）。粗粒度盒子世界里细长物体（灯架、杆子）按外框画成整块，个别帧被大块遮挡（已标记，可按帧过滤）。\n\n每段按 Proxy v4 导出：真实画面一趟（本页不公开）、粗（盒子世界）、中（1 m 网格简化 + 方块人）、细（0.25 m 网格 + 自身网格）三种粒度各一趟，外加深度、分割、法线和光流；全部 24 fps 固定步长、每个视角 1344×768；视角是 Echo 跟随、跟随整体的航拍机位，有坐骑或车辆时另有它的跟随视角（骑乘时 Echo 的跟随视角改为跟随坐骑）。各粒度那一趟与真实画面那一趟逐帧比对根节点、骨骼与相机（见指标）。本页视频是浏览器预览（2×2 拼接，每格 672×384，H.264 CRF 26）。\n\n已知问题：严格的逐帧校验要求每帧至少有两个不同的物体编号、画面不能近乎纯色；个别帧不满足（跟随或航拍机位短暂穿进一个替身，如盒子世界里实心的树冠，或整个画面只看到一个物体、一片均匀的雪地），校验因此标记为“flagged”（数据照常导出，可按帧过滤）。\n\n真实画面未公开：场景素材包的许可尚未核实。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "proxy-v4",
+        "exploration",
+        "motion-matching",
+        "retargeting",
+        "car"
+      ],
+      "metrics": {
+        "ice_drive: frames (24 fps)": 1233,
+        "ice_drive: rgb stage validation": "passed",
+        "ice_drive: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "ice_drive: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "coast_drive: frames (24 fps)": 997,
+        "coast_drive: rgb stage validation": "passed",
+        "coast_drive: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "coast_drive: styled passes aligned with rgb": "not all passed, max offset 3.9 cm",
+        "coast_walk: frames (24 fps)": 1239,
+        "coast_walk: rgb stage validation": "flagged",
+        "coast_walk: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "coast_walk: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "laketown_walk: frames (24 fps)": 887,
+        "laketown_walk: rgb stage validation": "passed",
+        "laketown_walk: styled stage validation": "flagged in coarse/medium (some frames show a single object or an almost uniform surface)",
+        "laketown_walk: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "redwood_walk: frames (24 fps)": 824,
+        "redwood_walk: rgb stage validation": "passed",
+        "redwood_walk: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "redwood_walk: styled passes aligned with rgb": "all passed, max offset 0.0 cm"
+      },
+      "created_at": "2026-12-15T16:19:20.676755Z",
+      "assets": [
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/01-cf1c30be70ece0e7.mp4",
+          "kind": "video",
+          "label": "雪地峡湾公路驾车 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 7967597,
+          "sha256": "cf1c30be70ece0e705a9c6cc26352e819e22a62d902a2ff1647f14e5270b1aae"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/02-d9635c3959d6d291.jpg",
+          "kind": "image",
+          "label": "雪地峡湾公路驾车 · 截帧",
+          "bytes": 91356,
+          "sha256": "d9635c3959d6d2911b36d97c95be7b7cf17806aaabd3ba92fd87b6d82f18188b"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/03-8e5358cd25e3891a.mp4",
+          "kind": "video",
+          "label": "海岸公路驾车 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 4508833,
+          "sha256": "8e5358cd25e3891a1efa7beda75ea77316c7d9d59e06cf10ad4beb9a91b505c5"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/04-c48664cbecf8ff56.jpg",
+          "kind": "image",
+          "label": "海岸公路驾车 · 截帧",
+          "bytes": 69148,
+          "sha256": "c48664cbecf8ff56e46bf6a866b3d58ec45ee1ff25dbd5acffeb28b37b61b054"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/05-869f509aefb20edd.mp4",
+          "kind": "video",
+          "label": "海边长廊漫步 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 5908516,
+          "sha256": "869f509aefb20eddbf1dfe0ca3399eb005cc0cb800c9a56d7c86d17faf2becda"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/06-ac79578e834cc1c1.jpg",
+          "kind": "image",
+          "label": "海边长廊漫步 · 截帧",
+          "bytes": 76334,
+          "sha256": "ac79578e834cc1c1562e6b2f94fb6df9c12ecd5ffd598be98ab6e1d3dbec561b"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/07-50836f9212c589e8.mp4",
+          "kind": "video",
+          "label": "湖上小镇黄昏漫步 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 6982483,
+          "sha256": "50836f9212c589e8e2c14f2d36c5dcddeed077d2ad9bf0c51baf9212a815e812"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/08-100361286a2033ab.jpg",
+          "kind": "image",
+          "label": "湖上小镇黄昏漫步 · 截帧",
+          "bytes": 86396,
+          "sha256": "100361286a2033ab7b5f6360da63aadeef4b94ede18af9bee8a27e0c2955b671"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/09-39b72a059fc63ee4.mp4",
+          "kind": "video",
+          "label": "红杉林溪边漫步 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 4953316,
+          "sha256": "39b72a059fc63ee4bbfc968d405b03c1334ecfcd0bcd3b33d6fda5f779b4b573"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v3/10-b261af9d1256b40b.jpg",
+          "kind": "image",
+          "label": "红杉林溪边漫步 · 截帧",
+          "bytes": 86028,
+          "sha256": "b261af9d1256b40b58bb18033a5bdfe34db35cac72b8e78316a2b35a1ed03e7d"
+        }
+      ]
+    },
     {
       "id": "c2g-medium-levels-20261214-b5",
       "title": "中关卡 b5：机器人山谷的接力房间（自动生成，两人协作）",
