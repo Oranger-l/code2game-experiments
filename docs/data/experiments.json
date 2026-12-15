@@ -1,7 +1,111 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T16:19:20.676755Z",
+  "updated_at": "2026-12-15T16:44:23.707051Z",
   "experiments": [
+    {
+      "id": "c2g-progress-20261215-am",
+      "title": "code2game 地图原生关卡 · 进度看板（12-15 上午）",
+      "description": "阶段性进度报告（不是最终成品）。用户指示：关卡必须基于地图本身设计（地图原有结构就是机关，玩家操作改变地图的可达性、路线、结构或环境状态），并通过空地测试。本条目展示：进度看板（完整状态表）；12 张地图里两张的真实勘测画面（设计依据）；已渲染片段及审片结论（神殿失败结局已修复死亡取景，但开头仍偏暗，下一版加补光；工厂和宫殿两个失败结局不发布，原因写在素材标签里）；四个地图原生关卡的设计图（路线 + 逻辑图 + 验证结果）。其中守墓人之钟、最后的电流、干涸护城河三个关卡已通过引擎全部场景测试，镜头修正后渲染成功 + 失败视频；封山脊是第 4 轮首个关卡，审核为 WEAK，正在扩展。正式的关卡条目会在成功 + 失败视频都通过审片后单独发布。",
+      "tags": [
+        "code2game",
+        "progress",
+        "map-native",
+        "level-design",
+        "ue5",
+        "co-op"
+      ],
+      "metrics": {
+        "map_dossiers": 12,
+        "new_hosts": 6,
+        "level_designers": 15,
+        "engine_verified_levels": 3,
+        "audit_pass": 8,
+        "audit_weak": 5,
+        "audit_fail": 2,
+        "host_probes_passed": 6,
+        "host_probes_total": 8
+      },
+      "created_at": "2026-12-15T16:44:23.707051Z",
+      "assets": [
+        {
+          "path": "runs/c2g-progress-20261215-am/01-14f2f1825480d01e.jpg",
+          "kind": "image",
+          "label": "地图分析：中式山城逐层勘测（真实地图结构，设计依据）",
+          "bytes": 665928,
+          "sha256": "14f2f1825480d01e4e1252cc76a6cba1e8b9ccb37b90229e419fc17d32b24b58"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/02-c165d25b767151ad.html",
+          "kind": "html",
+          "label": "进度看板：地图原生关卡计划、关卡状态、审核标准、已修复问题、下一步",
+          "bytes": 6664,
+          "sha256": "c165d25b767151ad9586e6efeb238ccf1624577ffe6e1bf1ca9118ae88647b2a"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/03-56d5813f4c69764f.mp4",
+          "kind": "video",
+          "label": "神殿失败结局（工作版本）：死亡保持在俯视画面内；开头仍偏暗，将加补光重渲",
+          "bytes": 2584618,
+          "sha256": "56d5813f4c69764feae4a01d33d96071d54e291a6f577fb003dd7c4628bbe04a"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/04-8f496167a5bddc4c.jpg",
+          "kind": "image",
+          "label": "神殿失败结局逐帧：死亡时俯视镜头保持稳定（修复前会甩向幸存者）",
+          "bytes": 253246,
+          "sha256": "8f496167a5bddc4c8f90a76359309b49bbcc593513718de651c59c7fe7087816"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/05-cd4dd2d6a9038395.jpg",
+          "kind": "image",
+          "label": "未发布·工厂失败结局：俯视人物过小、死亡在屋檐下不可见、核心是压板",
+          "bytes": 484671,
+          "sha256": "cd4dd2d6a903839556046c3d26da8437eaf9f378dd1ea2902904fc75b4264014"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/06-fd824dbf4385aa76.jpg",
+          "kind": "image",
+          "label": "未发布·宫殿顶门失败结局：人物过小、复活入镜、压板模式",
+          "bytes": 424124,
+          "sha256": "fd824dbf4385aa7667403fd4aa3672d88859997d4f1111905e1bcbefbb992c31"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/07-289f26d94a407324.png",
+          "kind": "image",
+          "label": "第4轮首个地图原生关卡·封山脊：地图落石被驱动（审核WEAK，扩展中）",
+          "bytes": 62478,
+          "sha256": "289f26d94a4073245d31446def3956835e8f536f2dde77db8665487927289a34"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/08-9148a7ef8f3a80ed.png",
+          "kind": "image",
+          "label": "墓园·守墓人之钟：引擎全部场景通过（待镜头修正后渲染）",
+          "bytes": 109774,
+          "sha256": "9148a7ef8f3a80ed56ddbdb15fe67ac3d7752040cf75d9f53c226e1207150162"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/09-a1918f4a6e9c6157.png",
+          "kind": "image",
+          "label": "地铁·最后的电流：地图自带安全栅栏被驱动，引擎全部场景通过",
+          "bytes": 113933,
+          "sha256": "a1918f4a6e9c6157f45fd9fb6cc12485feff542c69bf1ec2b30a0c9e9ca85266"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/10-d412b925d71d3381.png",
+          "kind": "image",
+          "label": "城下町·干涸护城河：真实陡坡吊笼 + 护城河灌水，引擎全部场景通过",
+          "bytes": 99097,
+          "sha256": "d412b925d71d3381e70de00759500371e1b08fd3e17a1c59435cb23e1e59aaf5"
+        },
+        {
+          "path": "runs/c2g-progress-20261215-am/11-39bf294a7a98784d.jpg",
+          "kind": "image",
+          "label": "地图分析：废弃走廊侧翼勘测（真实地图结构）",
+          "bytes": 191501,
+          "sha256": "39bf294a7a98784d9c66f36d30a8388434114cb041b445ec2e16797823f7b2a7"
+        }
+      ]
+    },
     {
       "id": "c2g-explore-proxy-20261215-v3",
       "title": "Code2Game 单人漫游 · UE Proxy v4（12-15 修正版）：雪地峡湾驾车 / 海岸公路驾车 / 海边长廊 / 湖上小镇 / 红杉林",
