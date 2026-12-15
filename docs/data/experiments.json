@@ -1,7 +1,146 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:52:48.969357Z",
+  "updated_at": "2026-12-15T05:53:59.134523Z",
   "experiments": [
+    {
+      "id": "c2g-medium-levels-20261214-b3",
+      "title": "中关卡 b3：双钥匙同时转动、镜子接力、宫中天平（成功 + 失败）",
+      "description": "中关卡（多机关组合）：每关由多个机关按严格逻辑组成，先做目标倒推设计（最终目标 → 必要条件 → 中间目标 → 资源 → 机关状态），再用抽象模型穷举状态空间验证（可解、无软锁、每个机关都必要、多人关卡任一单人无解），引擎内逐场景运行测试（成功路线、失败路线、单人必要性），最后按机关库同样的规格渲染：UE 5.5.4，24 fps，总览固定机位 + 每个角色一个跟随机位，1344×768，Proxy（粗/中/细三档 + 机关状态、深度、分割）与 SolarRenderer 样本。每关同时给出成功与失败视频，以及一张关卡图（布局、预期路线、逻辑图、验证结果）。\n【双钥匙同时转动（双人·机器人世界）】两把钥匙同一时刻。核心谜题：两个钥匙按钮相距 8 米、必须在 1.6 秒内同时按下；两侧房门互锁（一开一关），选择按钮在房间里面。教学：选择按钮让两扇门的红绿灯互换；钥匙灯亮琥珀色 1.6 秒；单独超时会在金库上方闪红灯。转折：先进去的机器人要把自己关在里面，才能给同伴开门。洞察：相信汇合点：金库一开所有门都开。逻辑结构：XOR (interlocked doors, one selector) + time-window AND (two pulse keys) + convergence (vault opens all doors)。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 封闭性检查 + 引擎逐场景测试）：可解，98 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A goes hall->W via dw → A pulls sel_w → B goes hall->E via de → A pulls key_w → B pulls key_e → A goes W->hall via dw → A goes hall->V via dv → B goes E->hall via de → B goes hall->V via dv。失败视频：两人按钥匙相隔 2.4 秒：各自超时闪红灯，金库不开\n【镜子接力（双人·机器人世界）】激光接力，陷阱就是谜题自身的光。核心谜题：两块压板各控制一面镜子；只有同伴已站在镜子 B 的压板上，激光才会被送到闸门接收器，否则会落在通往壁龛的电网上。教学：激光全程可见，压板灯变绿；电网安全时是暗蓝色。转折：先转自己的镜子，正好让同伴的路变成死路。洞察：路远的人先走；先站好、再出手。逻辑结构：AND of two held plates (relay of two mirrors) + NOT (mirror B unheld turns the beam into a hazard on the only way in) -> order dependency -> latch -> convergence。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 封闭性检查 + 引擎逐场景测试）：可解，35 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A goes hall->alcove via grid → A stands on pB → B stands on pA → A steps off pB → B steps off pA → A goes alcove->hall via grid → A goes hall->exit via gate → B goes hall->exit via gate。失败视频：同伴还在电网上时他踩上压板：同伴被电击\n【宫中天平（单人·韩式宫殿）】称出来：3 = 1 + 2。核心谜题：只有天平两端平衡时内院门才开；三块石头重 1、2、3（大小对应），唯一的平衡是 3 对 1+2，而最重的石头锁在石库里。教学：石头大小即重量；横梁向重的一侧倾斜；只有水平时门上灯笼才亮。转折：用来压开石库门的那块轻石头，之后还要放回天平上。洞察：临时的压重完成任务后可以收回再用。逻辑结构：arithmetic equality (multi-item pans) + substitution (a light stone holds the store open) + backtracking (take it back)。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 封闭性检查 + 引擎逐场景测试）：可解，431 个状态，0 软锁，无冗余机关；预期解：A picks up S1 → A puts S1 on P1 → A goes court->store via sdoor → A picks up S3 → A goes store->court via sdoor → A puts S3 on panL → A picks up S1 → A puts S1 on panR → A picks up S2 → A puts S2 on panR → A goes court->north via gate。失败视频：3 对 2：横梁倾斜，灯笼不亮，门不开",
+      "tags": [
+        "code2game",
+        "medium-levels",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-styled",
+        "solarrenderer",
+        "success-and-failure"
+      ],
+      "metrics": {
+        "levels": 3,
+        "clips": 6,
+        "total_seconds": 142.3,
+        "frames_per_view": 3408,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-15T05:53:59.134523Z",
+      "assets": [
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/01-e18267ab1f460716.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段（成功 / 失败），四个时刻（总览机位）",
+          "bytes": 812735,
+          "sha256": "e18267ab1f460716ad668965e93cc4388e8bb9a267565c3ab3768de8c76e812e"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/02-dc3fb3a2736f0c68.png",
+          "kind": "image",
+          "label": "bot_twin_keys：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 65504,
+          "sha256": "dc3fb3a2736f0c687a1af33d340a0a09ce8864f305eca47a876c6726ff884c54"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/03-d4fd3a92d53ce5f6.mp4",
+          "kind": "video",
+          "label": "bot_twin_keys：成功通关｜总览 + 跟随视角",
+          "bytes": 9556354,
+          "sha256": "d4fd3a92d53ce5f66e3c12f729e7a766b5574cef8269e2020d064755bbfa6ce5"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/04-5bf1d5ae52e04155.mp4",
+          "kind": "video",
+          "label": "bot_twin_keys：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 520303,
+          "sha256": "5bf1d5ae52e04155917803aa6779c8fc6e2bd1d5f22e1819ee5620fd5171fdab"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/05-08a44da97d99a6b2.mp4",
+          "kind": "video",
+          "label": "bot_twin_keys__fail_late：失败：两把钥匙相隔 2.4 秒（超时红灯，门不开）｜总览 + 跟随视角",
+          "bytes": 4617944,
+          "sha256": "08a44da97d99a6b2630c22b058d20a0f65d390d8a9b5fb33cdb829f18e494740"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/06-c8b36d86491932a4.mp4",
+          "kind": "video",
+          "label": "bot_twin_keys__fail_late：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 300602,
+          "sha256": "c8b36d86491932a4a7d903a946a5dbaf318638cfb52626b2f95507472539a0b1"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/07-151842c4dbedb42e.png",
+          "kind": "image",
+          "label": "bot_mirror_relay：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 51045,
+          "sha256": "151842c4dbedb42e47062d38f215035cd1d826c807ecb31ffa97d7c75308d680"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/08-cadd771720e82bb4.mp4",
+          "kind": "video",
+          "label": "bot_mirror_relay：成功通关｜总览 + 跟随视角",
+          "bytes": 10987269,
+          "sha256": "cadd771720e82bb4c27b9a0c4ff003c0b2891b00388432d95bb3d85cc2e62760"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/09-5b63dbd030d3b3d0.mp4",
+          "kind": "video",
+          "label": "bot_mirror_relay：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 854739,
+          "sha256": "5b63dbd030d3b3d0dfec56389932fe2bbcc773ec21da1d895873bb0b2262bae1"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/10-c1be71166cd244e0.mp4",
+          "kind": "video",
+          "label": "bot_mirror_relay__fail_zapped：失败：激光/电网通电时踩上去（被电击）｜总览 + 跟随视角",
+          "bytes": 3442654,
+          "sha256": "c1be71166cd244e0fffaff9d85e0822b2bb545cd4c4c34f2ab98e52002cba06f"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/11-0a3c9a4c7d512805.mp4",
+          "kind": "video",
+          "label": "bot_mirror_relay__fail_zapped：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 417899,
+          "sha256": "0a3c9a4c7d512805d8bc46deb045854f2446412d9b287a2a21b61bc58fca99a0"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/12-2b4a36431d166826.png",
+          "kind": "image",
+          "label": "palace_balance_scale：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 80194,
+          "sha256": "2b4a36431d16682697e2a1a3405e3b29b7196673b3651a84e701f4944747b377"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/13-ba04472ee4291939.mp4",
+          "kind": "video",
+          "label": "palace_balance_scale：成功通关｜总览 + 跟随视角",
+          "bytes": 7237375,
+          "sha256": "ba04472ee429193956c3ec4bc6e1ba3239ddfc2d0481d5edb8baccb475ae83ce"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/14-336ab3e39dad72da.mp4",
+          "kind": "video",
+          "label": "palace_balance_scale：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 634898,
+          "sha256": "336ab3e39dad72dac1fbf7a9f65c739ebb0a6f59136bfbfc035c24d523ae696a"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/15-70a647896fd9020d.mp4",
+          "kind": "video",
+          "label": "palace_balance_scale__fail_unbalanced：失败：3 对 2，天平倾斜，门不开｜总览 + 跟随视角",
+          "bytes": 4658855,
+          "sha256": "70a647896fd9020d0b7bf99cdfe685d0c0e8c213eec9069a2c7a5551499beace"
+        },
+        {
+          "path": "runs/c2g-medium-levels-20261214-b3/16-21ded85aebdd3259.mp4",
+          "kind": "video",
+          "label": "palace_balance_scale__fail_unbalanced：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 433127,
+          "sha256": "21ded85aebdd325961eec9979bb7a5519bb6506304f35002b4a58daac4a1f3bd"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-rope-mvp-20261214-v1",
       "title": "OC-BindRoPE MVP · 多 Reference 绑定 Proxy 组件的免训练 RoPE 路由验证（对比 Zing-1.0）",
