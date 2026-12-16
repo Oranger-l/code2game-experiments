@@ -1,7 +1,83 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T05:25:04.729313Z",
+  "updated_at": "2026-12-16T10:19:42.749124Z",
   "experiments": [
+    {
+      "id": "c2g-explore-proxy-20261216-v6",
+      "title": "自由漫游 Proxy v4：山地湖岸、雪山鞍部、夜晚礼拜堂（89-125 s 长片段）",
+      "description": "一批单人漫游片段，给 renderer 训练用。角色是 Echo：Game Animation Sample 的 motion matching 驱动隐藏的 UEFN 人体，在运行时用 IK retargeter 重定向到 Echo 身上（走、慢跑、急停、转身都来自动作匹配，不再是循环动画拼接）。上马、上车、长翅膀、骑狮鹫是插件功能：骑乘时 Echo 的身体改由隐藏的“姿态源”驱动（马术包的骑手动画与马的步态逐帧同相位）。上马 / 上狮鹫前她先走到马术包上马动作第一帧的站位和朝向，再播放该包的上马、下马动作；上车用 City Sample 的真人动捕上车动作（走到车门、开门、坐进去，结束姿势对准这辆车的驾驶座），之后是驾驶坐姿。飞行是穿过若干点的平滑样条，带前倾、爬升俯仰和转弯侧倾；翅膀是只显示翅膀材质分段的生物网格，从无到有地长出并在飞行中扇动；车门绕铰链开合，车轮按行驶距离滚动、前轮随转弯转向，车身贴合看得见的路面（按车轮下的路面高度和坡度摆放）。跟随相机在骑乘、驾驶、飞行时转到行进方向的后方，步行时人物朝着相机的方向走，遇到墙或植被时相机抬高越过而不是穿进去。\n\n本条目包含：\n- 山地湖岸小径：大型山地地形（Landscape Mountains）：沿湖岸土路慢跑和奔跑，穿过草坡与碎石，一路到峡谷长桥前停下（约 611 m，125 s）。\n- 雪山鞍部徒步：雪山（Frostholm）东谷：从高处雪坡下到鞍部，再沿山脊旁的雪道走到对面的谷地（约 347 m，119 s；为避免雪面过曝，曝光下调 0.8 档）。\n- 夜晚墓园：走进小礼拜堂：夜晚的墓园：穿过大门和南院，礼拜堂的双开门在她走近时打开，她沿烛光中的长椅过道走到讲台，绕一圈再走出来（约 89 s，第一个夜晚室内片段）。\n\n本批三段都是 89-125 s 的连续长片段，自动质检（朝向、取景、横移、滑步、漂浮、骨骼与相机跳变、遮挡、黑帧与过曝等）和三种粒度与真实画面的逐帧对齐（0.0 cm）全部通过。为节省站点空间，本条目的预览视频缩小为每格 504×288 并用较低码率编码。\n\n每段按 Proxy v4 导出：真实画面一趟（本页不公开）、粗（盒子世界）、中（1 m 网格简化 + 方块人）、细（0.25 m 网格 + 自身网格）三种粒度各一趟，外加深度、分割、法线和光流；全部 24 fps 固定步长、每个视角 1344×768；视角是 Echo 跟随、跟随整体的航拍机位，有坐骑或车辆时另有它的跟随视角（骑乘时 Echo 的跟随视角改为跟随坐骑）。各粒度那一趟与真实画面那一趟逐帧比对根节点、骨骼与相机（见指标）。本页视频是浏览器预览（2×2 拼接，每格 504×288，H.264 CRF 31）。\n\n已知问题：严格的逐帧校验要求每帧至少有两个不同的物体编号、画面不能近乎纯色；个别帧不满足（跟随或航拍机位短暂穿进一个替身，如盒子世界里实心的树冠，或整个画面只看到一个物体、一片均匀的雪地），校验因此标记为“flagged”（数据照常导出，可按帧过滤）。\n\n真实画面未公开：场景素材包的许可尚未核实。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "proxy-v4",
+        "exploration",
+        "motion-matching",
+        "retargeting",
+        "interior",
+        "mountain",
+        "night",
+        "snow"
+      ],
+      "metrics": {
+        "land_shore: frames (24 fps)": 3000,
+        "land_shore: rgb stage validation": "flagged",
+        "land_shore: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "land_shore: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "frost_saddle2: frames (24 fps)": 2857,
+        "frost_saddle2: rgb stage validation": "flagged",
+        "frost_saddle2: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "frost_saddle2: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "cemetery_chapel_night_b: frames (24 fps)": 2141,
+        "cemetery_chapel_night_b: rgb stage validation": "flagged",
+        "cemetery_chapel_night_b: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "cemetery_chapel_night_b: styled passes aligned with rgb": "all passed, max offset 0.0 cm"
+      },
+      "created_at": "2026-12-16T10:19:42.749124Z",
+      "assets": [
+        {
+          "path": "runs/c2g-explore-proxy-20261216-v6/01-efb8edd01e456e8f.mp4",
+          "kind": "video",
+          "label": "山地湖岸小径 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 8918099,
+          "sha256": "efb8edd01e456e8f021cbe72a1d19b38dd6fc6eb9ec9879266dd1b6d48c3b1ac"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261216-v6/02-3869643005192d4a.jpg",
+          "kind": "image",
+          "label": "山地湖岸小径 · 截帧",
+          "bytes": 96034,
+          "sha256": "3869643005192d4aa3a7ecf14ceb647484168910bbd991cf608b5e0786cbdc13"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261216-v6/03-81294869d6a96e57.mp4",
+          "kind": "video",
+          "label": "雪山鞍部徒步 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 3212649,
+          "sha256": "81294869d6a96e572f737df994c96dfa580e6591a76cdd15f570816215b4f198"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261216-v6/04-0a454526038c5ba5.jpg",
+          "kind": "image",
+          "label": "雪山鞍部徒步 · 截帧",
+          "bytes": 48116,
+          "sha256": "0a454526038c5ba577ee406a369948e90d7508db6b430fe02311e4bb2ae5363a"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261216-v6/05-e6e4f367e7299754.mp4",
+          "kind": "video",
+          "label": "夜晚墓园：走进小礼拜堂 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 5000854,
+          "sha256": "e6e4f367e729975433beab794fe14662aeb9509fdc5dd44db3d1aa4079454950"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261216-v6/06-bab1802e3e886fdd.jpg",
+          "kind": "image",
+          "label": "夜晚墓园：走进小礼拜堂 · 截帧",
+          "bytes": 66728,
+          "sha256": "bab1802e3e886fdd447ee47f9a363c0d043582a67621ce4be79f0ecc0a884551"
+        }
+      ]
+    },
     {
       "id": "c2g-level-r2b-sky-course-20261215",
       "title": "空中赛道（双人·机器人世界）：成功 + 失败",
