@@ -1,7 +1,82 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T03:42:28.483596Z",
+  "updated_at": "2026-12-16T04:25:04.909333Z",
   "experiments": [
+    {
+      "id": "c2g-explore-proxy-20261215-v4",
+      "title": "自由漫游 Proxy v4：日本小镇飞行与上车、海边拱桥驾车",
+      "description": "一批单人漫游片段，给 renderer 训练用。角色是 Echo：Game Animation Sample 的 motion matching 驱动隐藏的 UEFN 人体，在运行时用 IK retargeter 重定向到 Echo 身上（走、慢跑、急停、转身都来自动作匹配，不再是循环动画拼接）。上马、上车、长翅膀、骑狮鹫是插件功能：骑乘时 Echo 的身体改由隐藏的“姿态源”驱动（马术包的骑手动画与马的步态逐帧同相位）。上马 / 上狮鹫前她先走到马术包上马动作第一帧的站位和朝向，再播放该包的上马、下马动作；上车用 City Sample 的真人动捕上车动作（走到车门、开门、坐进去，结束姿势对准这辆车的驾驶座），之后是驾驶坐姿。飞行是穿过若干点的平滑样条，带前倾、爬升俯仰和转弯侧倾；翅膀是只显示翅膀材质分段的生物网格，从无到有地长出并在飞行中扇动；车门绕铰链开合，车轮按行驶距离滚动、前轮随转弯转向，车身贴合看得见的路面（按车轮下的路面高度和坡度摆放）。跟随相机在骑乘、驾驶、飞行时转到行进方向的后方，步行时人物朝着相机的方向走，遇到墙或植被时相机抬高越过而不是穿进去。\n\n本条目包含：\n- 日本小镇：长出翅膀飞过屋顶：沿小镇主街散步，停下后背上长出翅膀，起跳飞过屋顶绕小镇一圈（约 180 m），落回街上收起翅膀。\n- 日本小镇：上车开车：从小巷走到停在主街的老式轿车旁，按真人动捕的上车动作开门、坐进驾驶位、关门，然后沿主街开走约 60 m。\n- 海边拱桥驾车：海边的拱桥：从桥头人行道走到路边停着的老式轿车旁，按真人动捕的上车动作开门、坐进驾驶位、关门，然后沿桥面开过拱桥约 80 m（车身贴着看得见的路面）。\n\n已知问题（如实标注）：日本小镇上车片段在上车动作的 2.5 s 内，三个风格化 pass 的跟随相机与 rgb 最多相差 4.9 cm（根骨与骨骼完全一致，已定位为相机读取盆骨的时序问题，下一版插件修复）；两个驾车片段减速时车速在一帧内降下来（速度命令只在加速时平滑），下一版修复。\n\n每段按 Proxy v4 导出：真实画面一趟（本页不公开）、粗（盒子世界）、中（1 m 网格简化 + 方块人）、细（0.25 m 网格 + 自身网格）三种粒度各一趟，外加深度、分割、法线和光流；全部 24 fps 固定步长、每个视角 1344×768；视角是 Echo 跟随、跟随整体的航拍机位，有坐骑或车辆时另有它的跟随视角（骑乘时 Echo 的跟随视角改为跟随坐骑）。各粒度那一趟与真实画面那一趟逐帧比对根节点、骨骼与相机（见指标）。本页视频是浏览器预览（2×2 拼接，每格 672×384，H.264 CRF 26）。\n\n已知问题：严格的逐帧校验要求每帧至少有两个不同的物体编号、画面不能近乎纯色；个别帧不满足（跟随或航拍机位短暂穿进一个替身，如盒子世界里实心的树冠，或整个画面只看到一个物体、一片均匀的雪地），校验因此标记为“flagged”（数据照常导出，可按帧过滤）。\n\n真实画面未公开：场景素材包的许可尚未核实。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "proxy-v4",
+        "exploration",
+        "motion-matching",
+        "retargeting",
+        "car",
+        "flight",
+        "wings"
+      ],
+      "metrics": {
+        "japan_wings: frames (24 fps)": 1153,
+        "japan_wings: rgb stage validation": "passed",
+        "japan_wings: styled stage validation": "passed",
+        "japan_wings: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
+        "japan_drive: frames (24 fps)": 785,
+        "japan_drive: rgb stage validation": "passed",
+        "japan_drive: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
+        "japan_drive: styled passes aligned with rgb": "not all passed, max offset 4.9 cm",
+        "bridge_drive: frames (24 fps)": 766,
+        "bridge_drive: rgb stage validation": "passed",
+        "bridge_drive: styled stage validation": "passed",
+        "bridge_drive: styled passes aligned with rgb": "all passed, max offset 0.0 cm"
+      },
+      "created_at": "2026-12-16T04:25:04.909333Z",
+      "assets": [
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v4/01-4e5fbc4448ccff81.mp4",
+          "kind": "video",
+          "label": "日本小镇：长出翅膀飞过屋顶 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 11673409,
+          "sha256": "4e5fbc4448ccff81059769b29afdb08c10d8b477d84c2004b4a80e8ec1171f16"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v4/02-5acf44e420bae4af.jpg",
+          "kind": "image",
+          "label": "日本小镇：长出翅膀飞过屋顶 · 截帧",
+          "bytes": 152375,
+          "sha256": "5acf44e420bae4af1c640ece34c7f148fc09520626fe87b5d6b90e23d2800d3a"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v4/03-098b9250cb5b166a.mp4",
+          "kind": "video",
+          "label": "日本小镇：上车开车 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 6457536,
+          "sha256": "098b9250cb5b166aa0612ea4f9179215ab69fbccb257519f9491337135cb2506"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v4/04-99028a8167d515a5.jpg",
+          "kind": "image",
+          "label": "日本小镇：上车开车 · 截帧",
+          "bytes": 104031,
+          "sha256": "99028a8167d515a5cd656bef0a6a9447913e176752018e2b66435dd1b7a273d3"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v4/05-c76c3ee83f6316b3.mp4",
+          "kind": "video",
+          "label": "海边拱桥驾车 · 粗 | 中 / 细 | 深度（跟随视角）",
+          "bytes": 2667209,
+          "sha256": "c76c3ee83f6316b3bd76964d88d9a486eae426f8f2d7ef30ab5a05c441959d79"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261215-v4/06-793e14a604194349.jpg",
+          "kind": "image",
+          "label": "海边拱桥驾车 · 截帧",
+          "bytes": 67456,
+          "sha256": "793e14a604194349f8c1d5a901304fa91b6d4a4a4f1cb083edc19e02223e3b72"
+        }
+      ]
+    },
     {
       "id": "c2g-level-r3c-sexton-bell-20261215",
       "title": "守墓人之钟（双人·奇幻墓园夜景）·首个地图原生关卡成品",
