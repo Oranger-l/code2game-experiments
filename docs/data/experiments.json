@@ -1,7 +1,76 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T16:44:23.707051Z",
+  "updated_at": "2026-12-16T03:42:28.483596Z",
   "experiments": [
+    {
+      "id": "c2g-level-r3c-sexton-bell-20261215",
+      "title": "守墓人之钟（双人·奇幻墓园夜景）·首个地图原生关卡成品",
+      "description": "中关卡（多机关组合）：每关由多个机关按严格逻辑组成，先做目标倒推设计（最终目标 → 必要条件 → 中间目标 → 资源 → 机关状态），再用抽象模型穷举状态空间验证（可解、无软锁、每个机关都必要、多人关卡任一单人无解），引擎内逐场景运行测试（成功路线、失败路线、单人必要性），最后按机关库同样的规格渲染：UE 5.5.4，24 fps，总览固定机位 + 每个角色一个跟随机位，1344×768，Proxy（粗/中/细三档 + 机关状态、深度、分割）与 SolarRenderer 样本。每关同时给出成功与失败视频，以及一张关卡图（布局、预期路线、逻辑图、验证结果）。\n【守墓人之钟（双人·奇幻墓园夜景）】守墓人之钟：只能靠体重的石骑士，和会攀爬、跳跃、搬运的点灯人。核心谜题：骑士不能攀爬、搬运或跳跃，他的体重要在相隔很远的两处各用一次（翘板一端、称重石）；屋顶上的瞭望灯既让跳下的捷径变安全，也解开下沉墓园另一边那座墓的封印。教学：绿色封印在围栏墓和礼拜堂门上发光；石板只在骑士踩上时翘起；点亮的灯光照到墓上，封印碎裂；称重石被压住时灵柩才升起。转折：站上一块石头，另一块石头才会升起；屋顶上的灯，决定 18 米外和下方黑暗角落里会发生什么。洞察：重的那个人就是引擎：哪里需要东西升起，他就必须站在别处。逻辑结构：hold-to-open seesaw (strip) -> roof; latch lamp on the roof -> unseals the grave + lights the dark corner (plot); one-way leap roof -> plot (deadly while dark); hold-to-open weighing stone AND the lamp -> the bier rises -> the handbell; the handbell carried -> the chapel doors (latch); the handbell on the altar = the goal and the climax。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 封闭性检查 + 引擎逐场景测试）：可解，220 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A stands on seesaw_hi → B goes yard->roof via seesaw → A steps off seesaw_hi → A goes yard->plot via south_stairs → A stands on wstone → B pulls lamp → B goes roof->plot via leap → B picks up bell → B goes plot->yard via south_stairs → B pulls porch → B goes yard->nave via chapel_door → B puts bell on altar。失败视频（本条目收录 1 段）：灯还没点亮就跳进下沉墓园，黑暗角落里的亡者醒来（失败结局 2「手铃未取出就离开称重石」渲染中）。地图原生：路线与机关都取自墓园地图本身——陵墓屋顶路线、下沉墓园与红色台阶、礼拜堂、灯柱与封印墓；离开这张地图关卡不成立。质检：引擎逻辑逐场景通过；渲染数据守卫（RGB/细/中/粗四种风格）全部通过；画面质检通过（无过暗、无过曝、无眩光）；缩略图人工审片通过。",
+      "tags": [
+        "code2game",
+        "medium-levels",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-styled",
+        "solarrenderer",
+        "success-and-failure"
+      ],
+      "metrics": {
+        "levels": 1,
+        "clips": 2,
+        "total_seconds": 75.7,
+        "frames_per_view": 1815,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-16T03:42:28.483596Z",
+      "assets": [
+        {
+          "path": "runs/c2g-level-r3c-sexton-bell-20261215/01-25f937d7344af623.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段（成功 / 失败），四个时刻（总览机位）",
+          "bytes": 251467,
+          "sha256": "25f937d7344af623f9a2dea83b1a99f8183247568315db4068d0b3c249dcfc89"
+        },
+        {
+          "path": "runs/c2g-level-r3c-sexton-bell-20261215/02-f2b21c8e068f9320.png",
+          "kind": "image",
+          "label": "r3c_sexton_bell：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 109097,
+          "sha256": "f2b21c8e068f9320cd8192e17a5782b1fb8fc02623ccec7c17ca48e35085e495"
+        },
+        {
+          "path": "runs/c2g-level-r3c-sexton-bell-20261215/03-202ab5195f9b261d.mp4",
+          "kind": "video",
+          "label": "r3c_sexton_bell：成功通关｜总览 + 跟随视角",
+          "bytes": 19866026,
+          "sha256": "202ab5195f9b261d0a465c9c669405aefbb1982c6bb33da9bae1cfb71eebaa1b"
+        },
+        {
+          "path": "runs/c2g-level-r3c-sexton-bell-20261215/04-570be6434a851b97.mp4",
+          "kind": "video",
+          "label": "r3c_sexton_bell：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 7717244,
+          "sha256": "570be6434a851b9717ce6283c0eadacecee58459df83a2937ff61e61060b5a0a"
+        },
+        {
+          "path": "runs/c2g-level-r3c-sexton-bell-20261215/05-3c8dc24bb6917991.mp4",
+          "kind": "video",
+          "label": "r3c_sexton_bell__fail_dark：失败：灯还没点亮就跳进下沉墓园，黑暗角落里的亡者醒来｜总览 + 跟随视角",
+          "bytes": 10931552,
+          "sha256": "3c8dc24bb6917991cbadfbeb955b2c72d12d77f80dfde7955314b458d6d2ed3d"
+        },
+        {
+          "path": "runs/c2g-level-r3c-sexton-bell-20261215/06-5cf2399e7c9fed60.mp4",
+          "kind": "video",
+          "label": "r3c_sexton_bell__fail_dark：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 2836261,
+          "sha256": "5cf2399e7c9fed60456892eb96abd2fc78c618e9233b249788e70bc3ff16778c"
+        }
+      ]
+    },
     {
       "id": "c2g-progress-20261215-am",
       "title": "code2game 地图原生关卡 · 进度看板（12-15 上午）",
