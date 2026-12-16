@@ -1,7 +1,76 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T05:03:16.255432Z",
+  "updated_at": "2026-12-16T05:25:04.729313Z",
   "experiments": [
+    {
+      "id": "c2g-level-r2b-sky-course-20261215",
+      "title": "空中赛道（双人·机器人世界）：成功 + 失败",
+      "description": "中关卡（多机关组合）：每关由多个机关按严格逻辑组成，先做目标倒推设计（最终目标 → 必要条件 → 中间目标 → 资源 → 机关状态），再用抽象模型穷举状态空间验证（可解、无软锁、每个机关都必要、多人关卡任一单人无解），引擎内逐场景运行测试（成功路线、失败路线、单人必要性），最后按机关库同样的规格渲染：UE 5.5.4，24 fps，总览固定机位 + 每个角色一个跟随机位，1344×768，Proxy（粗/中/细三档 + 机关状态、深度、分割）与 SolarRenderer 样本。每关同时给出成功与失败视频，以及一张关卡图（布局、预期路线、逻辑图、验证结果）。\n【空中赛道（双人·机器人世界）】空中赛道：一个机器人走空中路线，另一个在地面操作路线上的每一个机关。核心谜题：上方的机器人只能走地面伙伴准备好的路：配重、桥板和接地开关都在地面上，离它们起作用的地方很远；上方机器人带过去的能量球，最后反过来把地面伙伴抬上来，渡轮要两人都上去才出发。教学：踩住压板时配重鼓沿龙门架升起、立柱下沉（头灯变绿）；拉杆旁的面板从地面升起；电缆带电时冒火花、杆灯发红，接地后接地线变绿；能量球放进引擎，渡轮下方的地环才亮。转折：踩住压板反而让升降柱下降——松开压板，上面的人才会升起；唯一能过去的电缆，在伙伴从远端接地之前是致命的。洞察：地面上的机器人并不是在等：空中赛道的每一步都由它从下面准备，而上方机器人带过去的东西，正是伙伴上来的路。逻辑结构：relay across two storeys: plate (floor, SE) -> host elevator rides the climber up; lever (floor) -> bridge panel rises (course); jetpack ring -> ramp; item on the ramp; switch (floor, N) grounds the cable (course, S) -> glide with the item 13 m across the basin; socket (ferry) -> hop ring (floor) lifts the partner; AND of the socket and two rider pads -> the ferry rises (last fact)。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 封闭性检查 + 引擎逐场景测试）：可解，266 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A stands on cw → B goes floor->lift via elev_in → A steps off cw → A pulls brl → A pulls gsw → B goes lift->pad via bridge → B goes pad->ramp via hopr → B picks up orb → B goes ramp->north via cable → B puts orb on ferry_sock → A goes floor->north via lring → A stands on ferry_pad0 → B stands on ferry_pad1。失败视频：电缆还带电时就抓上去：被电击，能量球飞回原处。地图原生：赛道沿机器人世界地图自身的盆地、平台与机械布置，通过地图原生审核（总览机位已拉近到 14.5 m，两个机器人清晰可辨）。质检：引擎逻辑逐场景通过；渲染数据守卫（RGB/细/中/粗四种风格）全部通过；画面质检通过（无过暗、无过曝、无眩光）；缩略图人工审片通过。",
+      "tags": [
+        "code2game",
+        "medium-levels",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-styled",
+        "solarrenderer",
+        "success-and-failure"
+      ],
+      "metrics": {
+        "levels": 1,
+        "clips": 2,
+        "total_seconds": 100.6,
+        "frames_per_view": 2413,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-16T05:25:04.729313Z",
+      "assets": [
+        {
+          "path": "runs/c2g-level-r2b-sky-course-20261215/01-7f60b678d885f0e2.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段（成功 / 失败），四个时刻（总览机位）",
+          "bytes": 277542,
+          "sha256": "7f60b678d885f0e2a025b4fa7d70f917f1fe527c361b93c65710a722639d6524"
+        },
+        {
+          "path": "runs/c2g-level-r2b-sky-course-20261215/02-14e6b7eac3d60d5b.png",
+          "kind": "image",
+          "label": "r2b_sky_course：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 114180,
+          "sha256": "14e6b7eac3d60d5b44b00f38a2118d3a8f18f8df7650b81017c782867bd7d8dc"
+        },
+        {
+          "path": "runs/c2g-level-r2b-sky-course-20261215/03-186a935c8f08c078.mp4",
+          "kind": "video",
+          "label": "r2b_sky_course：成功通关｜总览 + 跟随视角",
+          "bytes": 18369102,
+          "sha256": "186a935c8f08c078f8ed993e5673a7c15f8521137cf20ee3166f19a31cfbb238"
+        },
+        {
+          "path": "runs/c2g-level-r2b-sky-course-20261215/04-c339d609c6af7ea5.mp4",
+          "kind": "video",
+          "label": "r2b_sky_course：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 7232336,
+          "sha256": "c339d609c6af7ea5e75ed88ebb190db617d984f09670d3ad30b87cf42089b45b"
+        },
+        {
+          "path": "runs/c2g-level-r2b-sky-course-20261215/05-936722ce4fbed9f6.mp4",
+          "kind": "video",
+          "label": "r2b_sky_course__fail_zapped：失败：激光/电网通电时踩上去（被电击）｜总览 + 跟随视角",
+          "bytes": 18351542,
+          "sha256": "936722ce4fbed9f63b8dfd1ab34ff68349e61f44a98f440c4b6ea25ebc95ea84"
+        },
+        {
+          "path": "runs/c2g-level-r2b-sky-course-20261215/06-8c60333d2387c2b9.mp4",
+          "kind": "video",
+          "label": "r2b_sky_course__fail_zapped：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 3847978,
+          "sha256": "8c60333d2387c2b9c66baf057ae3fcb4513f0fbefdebe7dea8cb8aae44aef0c1"
+        }
+      ]
+    },
     {
       "id": "c2g-level-r3c-sexton-bell-20261215-v2",
       "title": "守墓人之钟（双人·奇幻墓园夜景）·完整版：成功 + 两个失败结局",
