@@ -1,7 +1,143 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T10:19:42.749124Z",
+  "updated_at": "2026-12-17T10:16:42.199932Z",
   "experiments": [
+    {
+      "id": "c2g-explore-proxy-20261217-v7",
+      "title": "自由漫游 Proxy v4 质检批：城市、赛博朋克、海岛、峡谷、红杉林、冰雪驾驶（8 段）",
+      "description": "最新一批自由漫游数据（12-16 下午至 12-17 凌晨通过自动质检并入库），供人工质检。每段是 Echo 单人连续长片段（50-148 s），UE 5.5，24 fps，跟随视角 A；预览为 Proxy v4 四格：粗（盒子世界）、中、细、深度，与真实画面逐帧对齐。\n\n覆盖：城市（City Sample 两段）、赛博朋克街区、现代城市、海岛黄昏沙滩、红色峡谷、红杉林晨雾、冰雪公路驾驶。\n\n质检说明：自动质检（朝向、取景、横移、滑步、漂浮、骨骼与相机跳变、遮挡、黑帧与过曝）均通过；滑步比例 0.1-3.1 %（海岛黄昏段最高 3.1 %，驾驶段 1.9 %），朝向偏离 >45° 的帧 0-2.3 %。本条目只放跟随视角的 Proxy 预览，不含 RGB；RGB 与总览视角在训练数据中。超过 25 MiB 的预览（峡谷大佛、铁路厂区、山地等）未放入。",
+      "tags": [
+        "explore",
+        "proxy",
+        "qa",
+        "long-clip",
+        "city",
+        "nature",
+        "vehicle"
+      ],
+      "metrics": {
+        "clips": 8,
+        "total_seconds": 891.6,
+        "max_foot_skate_pct": 3.1,
+        "max_heading_off45_pct": 2.3,
+        "float_pct": 0.0
+      },
+      "created_at": "2026-12-17T10:16:42.199932Z",
+      "assets": [
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/01-b2b1abd6bfdb2c81.mp4",
+          "kind": "video",
+          "label": "城市（City Sample）东北区市中心步行 · 粗 | 中 / 细 | 深度（跟随视角，148 s）",
+          "bytes": 15159044,
+          "sha256": "b2b1abd6bfdb2c8134b8a084929ffe817b3097ac21743f8f93f91a58cd26d171"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/02-3a3daad4575bec2d.jpg",
+          "kind": "image",
+          "label": "城市（City Sample）东北区市中心步行 · 截帧",
+          "bytes": 52859,
+          "sha256": "3a3daad4575bec2d64ed87ba02bb174d9946074d5cd9bfee05492ae1903503a9"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/03-7d168fa8a3767347.mp4",
+          "kind": "video",
+          "label": "城市（City Sample）北港海滨步道 · 粗 | 中 / 细 | 深度（跟随视角，108 s）",
+          "bytes": 10158692,
+          "sha256": "7d168fa8a3767347718e586430d623e1a145c61ba370ad662bdbfc9427724bde"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/04-f48eabf5d359a2b6.jpg",
+          "kind": "image",
+          "label": "城市（City Sample）北港海滨步道 · 截帧",
+          "bytes": 58870,
+          "sha256": "f48eabf5d359a2b645145c07674afffbb6669bd219ffc10bd7aa075ffed866b8"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/05-9b35345658fa0dc9.mp4",
+          "kind": "video",
+          "label": "赛博朋克街区白天绕街区步行 · 粗 | 中 / 细 | 深度（跟随视角，123 s）",
+          "bytes": 12172179,
+          "sha256": "9b35345658fa0dc97cc15e2d69812b09c2fe413d65d72e0afef280b0ff3f31d3"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/06-3e90931de54f749f.jpg",
+          "kind": "image",
+          "label": "赛博朋克街区白天绕街区步行 · 截帧",
+          "bytes": 66886,
+          "sha256": "3e90931de54f749ffc29f2f6a69827c130b097038274480446d8834862f2b5bd"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/07-5a047304a0dbe1a0.mp4",
+          "kind": "video",
+          "label": "现代城市东区午后步行 · 粗 | 中 / 细 | 深度（跟随视角，137 s）",
+          "bytes": 15745544,
+          "sha256": "5a047304a0dbe1a0708d3f1a4846d09307e51b776c9c0b4ba738e03d8fd01484"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/08-0b893f4702171530.jpg",
+          "kind": "image",
+          "label": "现代城市东区午后步行 · 截帧",
+          "bytes": 52444,
+          "sha256": "0b893f4702171530b1e98b05698b937de5a2b8c6982a4ebd16bc89c36458fe01"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/09-8328bbe68eb4321f.mp4",
+          "kind": "video",
+          "label": "海岛西海岸黄昏金光下沿沙滩步行 · 粗 | 中 / 细 | 深度（跟随视角，85 s）",
+          "bytes": 17174269,
+          "sha256": "8328bbe68eb4321f3007f94944cec98ff409fc3548b81964848f0e2256f65984"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/10-d3b0d36603e7d37e.jpg",
+          "kind": "image",
+          "label": "海岛西海岸黄昏金光下沿沙滩步行 · 截帧",
+          "bytes": 88882,
+          "sha256": "d3b0d36603e7d37e13a17e0444251f03ca1daa456e7842e6311aa2169fe0ab14"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/11-3ce0d4cff03e0552.mp4",
+          "kind": "video",
+          "label": "红色峡谷谷底在沙丘山脊间上行 · 粗 | 中 / 细 | 深度（跟随视角，121 s）",
+          "bytes": 13060986,
+          "sha256": "3ce0d4cff03e055221b6a825719282811586a6e726a39f402af929a45b97c02b"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/12-260a4033e9ee9c00.jpg",
+          "kind": "image",
+          "label": "红色峡谷谷底在沙丘山脊间上行 · 截帧",
+          "bytes": 42511,
+          "sha256": "260a4033e9ee9c005094e7ef2ebef40291e11a2875188004f147c7920eeff55f"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/13-63f81b17075558ec.mp4",
+          "kind": "video",
+          "label": "红杉林北部雾蒙蒙的早晨徒步 · 粗 | 中 / 细 | 深度（跟随视角，120 s）",
+          "bytes": 16048663,
+          "sha256": "63f81b17075558ec4e3b08a49a76944019dab0d5f737334c87a4e6c27eede732"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/14-1cbd520fa8333a51.jpg",
+          "kind": "image",
+          "label": "红杉林北部雾蒙蒙的早晨徒步 · 截帧",
+          "bytes": 68813,
+          "sha256": "1cbd520fa8333a51639f33604364e9443b1b0b64fda5ee6fa011c71f83be3f2b"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/15-42d8aed6c86774c2.mp4",
+          "kind": "video",
+          "label": "冰雪公路驾驶（迎面来车） · 粗 | 中 / 细 | 深度（跟随视角，50 s）",
+          "bytes": 7942421,
+          "sha256": "42d8aed6c86774c20b77577a69005eb427318215062a8fc911d1dfee269e124b"
+        },
+        {
+          "path": "runs/c2g-explore-proxy-20261217-v7/16-16f407279acb2d93.jpg",
+          "kind": "image",
+          "label": "冰雪公路驾驶（迎面来车） · 截帧",
+          "bytes": 91414,
+          "sha256": "16f407279acb2d93e07af23ba0abbc9d0371f10570f0fe659b52c4c5bc4701aa"
+        }
+      ]
+    },
     {
       "id": "c2g-explore-proxy-20261216-v6",
       "title": "自由漫游 Proxy v4：山地湖岸、雪山鞍部、夜晚礼拜堂（89-125 s 长片段）",
