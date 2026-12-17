@@ -1,7 +1,111 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T10:16:42.199932Z",
+  "updated_at": "2026-12-17T10:25:18.209096Z",
   "experiments": [
+    {
+      "id": "c2g-level-r4t-r3u-20261217",
+      "title": "中关卡新批次：一转双神（双人·太阳神殿）+ 最后的电流（双人）｜成功 + 失败",
+      "description": "中关卡（多机关组合）：每关由多个机关按严格逻辑组成，先做目标倒推设计（最终目标 → 必要条件 → 中间目标 → 资源 → 机关状态），再用抽象模型穷举状态空间验证（可解、无软锁、每个机关都必要、多人关卡任一单人无解），引擎内逐场景运行测试（成功路线、失败路线、单人必要性），最后按机关库同样的规格渲染：UE 5.5.4，24 fps，总览固定机位 + 每个角色一个跟随机位，1344×768，Proxy（粗/中/细三档 + 机关状态、深度、分割）与 SolarRenderer 样本。每关同时给出成功与失败视频，以及一张关卡图（布局、预期路线、逻辑图、验证结果）。\n【一转双神（双人·太阳神殿）】一转双神：一次转动同时转动两位女神——让两姐妹沿着唯一能互相看见的那条线面对面。核心谜题：一次转动会同时转动两位女神，却从不改变她们之间的角度；面对面需要相差半圈，而被解开的女神只能单独转四分之一——所以要在各自的殿里各转四分之一、方向相反，再让链条把两位一起转回；同时还要保住那座桥：只有链条绷紧、大女神正望着桥时，桥才立着。教学：开场展示联动（两位都转向东方，桥落下）；庭院里被解开的女神单独转动，解开期间她的凸饰灯是暗的；推动链条把远处那位转回来，桥在视野中升起。转折：在大殿里必须把链条往“错误”的方向转（桥会在身后落下），小女神才能转过来面对它；然后解开大女神，单独把她转回来。洞察：保持的是差值，而不是位置：链条同时转动两位，销子让每位各自保留自己的四分之一。逻辑结构：coupled pointer pair (chain k; each goddess +-1 own offset while her pin is out) -> derived facings -> derived span (coupled & great looks north) gating the only link between the buildings; the court offset must be stored before crossing, the hall offset cuts the players off until the last pin。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 封闭性检查 + 引擎逐场景测试）：可解，188 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：B pulls cpin_out → A pulls swing_c_off → B pulls cpin_in → A pulls chain_c_back → A goes court->gallery via estair → A goes gallery->bridge via nmouth → A goes bridge->hall via smouth → B goes court->gallery via estair → B goes gallery->bridge via nmouth → B goes bridge->hall via smouth → A pulls chain_h_on → B goes hall->hstep via hclimb → B pulls gpin_out → A pulls swing_h_off → B pulls gpin_in → A goes hall->bridge via smouth → B goes hstep->hall via hdrop → B goes hall->bridge via smouth。失败视频：同伴还在桥上时又多转了一圈链条：大女神转开，桥在她脚下塌落\n【最后的电流（双人·废弃地铁站）】最后的电流：废弃地铁站里只剩一块电池，水里一根带电的电缆把通道一分为二。核心谜题：街口闸门旁的继电器，只有在楼梯平台的应急底座插着电池时才能转动——可电池一插上，平台和街梯之间的积水就带电：插电池的人不可能同时去扳继电器。手轮要在通电之前带过积水；电池还得再拔出来，才能送到闸门电机。教学：拱廊亮着，应急灯是红的；电池插上后底座光环和蓝灯亮起，水里的电缆按节奏迸出蓝色电弧；继电器通电时灯变琥珀色，扳下后变绿；总电箱把电流沿导管送上去，灯管一根根亮起，闸门升起。转折：继电器需要的电，正是封死去路的电；救命的电池必须离开唯一给继电器供电的底座——继电器扳下后会保持原位。洞察：把车站分成两半：一人在通电前就站到街梯顶上，一人守着底座；然后断电，把电池送到闸门。逻辑结构：hub (the passage) with two spokes at two heights: the stairwell landing (+1.5 m) and the street stair (to +2.4 m) with the exit beyond its gate; one item (the cell) visits arcade -> dock -> master box, one (the handwheel) landing -> relay; the dock powers the relay AND electrifies the water between the landing and the stair。验证（抽象状态空间穷举 + 规则模拟器逐场景回放 + 封闭性检查 + 引擎逐场景测试）：可解，1114 个状态，0 软锁，无冗余机关；多人必要性：任一单人子集均无解（A=False, B=False）；预期解：A picks up cell → A goes hall->south via puddle → A goes south->landing via stair → B goes hall->south via puddle → B goes south->landing via stair → B picks up wheel → B goes landing->south via stair → B goes south->hall via puddle → A puts cell on dock → B goes hall->tunnel via mouth → B puts wheel on relay → B pulls crank → A picks up cell → A goes landing->south via stair → A goes south->hall via puddle → A puts cell on mbox → B goes tunnel->street via gate。失败视频：同伴还在平台一侧就插上电池：她走进带电的积水，被电击身亡",
+      "tags": [
+        "code2game",
+        "medium-levels",
+        "mechanisms",
+        "renderer-data",
+        "ue5",
+        "proxy-styled",
+        "solarrenderer",
+        "success-and-failure"
+      ],
+      "metrics": {
+        "levels": 2,
+        "clips": 4,
+        "total_seconds": 165.0,
+        "frames_per_view": 3955,
+        "fps": 24,
+        "view_width": 1344,
+        "view_height": 768
+      },
+      "created_at": "2026-12-17T10:25:18.209096Z",
+      "assets": [
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/01-220ac4df11e75993.jpg",
+          "kind": "image",
+          "label": "全批次缩略图：每行一段（成功 / 失败），四个时刻（总览机位）",
+          "bytes": 600892,
+          "sha256": "220ac4df11e75993c9961ae71c1bba767adae275c6670dacf00cc9066e863dbf"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/02-05e98cc7fe5f9303.png",
+          "kind": "image",
+          "label": "r4t_one_turn：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 87472,
+          "sha256": "05e98cc7fe5f93037166ca0079deacb4e0ac4c2a09b39835ca9f46e430e3aeae"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/03-fb162ea12ac4fcd8.mp4",
+          "kind": "video",
+          "label": "r4t_one_turn：成功通关｜总览 + 跟随视角",
+          "bytes": 23063487,
+          "sha256": "fb162ea12ac4fcd869bbe95052a8550bcb91e071f6aa6f4786f83bc5aec80e8d"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/04-12ba944116927ff5.mp4",
+          "kind": "video",
+          "label": "r4t_one_turn：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 3362542,
+          "sha256": "12ba944116927ff5c036f41d6dcd9b05eb9adf59ec03a9167fab8360ed7ae73c"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/05-bf6c9c73ee3a0184.mp4",
+          "kind": "video",
+          "label": "r4t_one_turn__fail_one_turn：失败：同伴还在桥上时又多转了一圈链条，大女神转开，桥在她脚下塌落｜总览 + 跟随视角",
+          "bytes": 13390633,
+          "sha256": "bf6c9c73ee3a018476fd3dd937fbd93b0b0e47e41fd3a608deccf4dd9df01557"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/06-4eb99d315393fda1.mp4",
+          "kind": "video",
+          "label": "r4t_one_turn__fail_one_turn：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 2517192,
+          "sha256": "4eb99d315393fda1b7cf457149c8793e97fc2c05a1f205ec22a8c8aa40061163"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/07-a56425729aa1a5c4.png",
+          "kind": "image",
+          "label": "r3u_last_current：关卡图（俯视布局+预期路线+逻辑图+验证结果）",
+          "bytes": 113221,
+          "sha256": "a56425729aa1a5c40648ce74dab432e268d1af87b47458e7e44674e1623a41ee"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/08-7123f705fcf62ab6.mp4",
+          "kind": "video",
+          "label": "r3u_last_current：成功通关｜总览 + 跟随视角",
+          "bytes": 24606519,
+          "sha256": "7123f705fcf62ab6bad291c064f84cb70589ce016aaff0b5b1befddbf388bedd"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/09-4c27bd3aa614cdc9.mp4",
+          "kind": "video",
+          "label": "r3u_last_current：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 2268171,
+          "sha256": "4c27bd3aa614cdc9cb1b2fac1de2d2dae07ece78116b771faf0ef93d6e0edb74"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/10-4053839164406f8a.mp4",
+          "kind": "video",
+          "label": "r3u_last_current__fail_shocked：失败：同伴还在楼梯平台一侧就插上电池，她走进带电的积水，被电击身亡｜总览 + 跟随视角",
+          "bytes": 15422658,
+          "sha256": "4053839164406f8ac1ed126cf91f75a017e8b771326be481c8ec42f1cdc99836"
+        },
+        {
+          "path": "runs/c2g-level-r4t-r3u-20261217/11-65ea9c49e5f32126.mp4",
+          "kind": "video",
+          "label": "r3u_last_current__fail_shocked：Proxy（总览）RGB | 细 | 中 | 粗(盒子世界) | 深度 | 分割",
+          "bytes": 1006289,
+          "sha256": "65ea9c49e5f32126f1559a36da371c1b8f44f705acbe0cc63afbe8263ee7792a"
+        }
+      ]
+    },
     {
       "id": "c2g-explore-proxy-20261217-v7",
       "title": "自由漫游 Proxy v4 质检批：城市、赛博朋克、海岛、峡谷、红杉林、冰雪驾驶（8 段）",
