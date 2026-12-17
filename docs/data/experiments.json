@@ -1,7 +1,160 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T19:34:57.344182Z",
+  "updated_at": "2026-12-17T22:27:45.358196Z",
   "experiments": [
+    {
+      "id": "c2g-sm5-vs-sm6-20261217",
+      "title": "SM6（NRT）对比 SM5（EOS）：同一关卡同一帧的渲染差异评估",
+      "description": "同一条已发布关卡 clip 在 NRT（H200，驱动 580，Vulkan SM6）与 EOS（H100，驱动 535，只能 SM5）上逐帧对比：同一模拟步（固定 24 fps、确定性场景），左 SM6、右 SM5。两边使用完全相同的关卡 JSON、插件 rc5、引擎镜像与地图内容，只有着色器模型不同。\n【结论】光照与曝光完全一致（平均亮度比 1.000–1.001）；阴影一致（仅亚像素边缘差异）；材质一致，SM5 下无编译失败；室内 GI/反射一致，光泽曲面的高光有轻微偏移。SM5 不支持 Nanite，会改用回退网格：太阳神殿（无 Nanite 内容）逐像素等价（PSNR 41–50 dB）；Stack O Bot 只在远处箱子、岩层和棕榈叶轮廓等细节上不同（2–10% 像素，PSNR 22–28 dB，正常观看尺度下看不出）。\n【速度】该地图的 SM5 着色器已在缓存中时，EOS SM5 与 NRT SM6 持平或更快（r2t 0.98 vs 1.05 秒/帧）；某地图第一次跑 SM5 要编译着色器，慢约 3 倍，之后缓存复用。\n【限制】驱动 535 下 m_factory 地图即使用 -sm5 也会在第 3 帧卡死，所以 SM5 不是对所有地图都可用。\n这是给 SM5 能否作为补充渲染线的评估，不是新的训练数据。",
+      "tags": [
+        "code2game",
+        "ue5",
+        "sm5",
+        "sm6",
+        "rendering-comparison",
+        "eos",
+        "evaluation"
+      ],
+      "metrics": {
+        "clips": 2,
+        "stills": 12,
+        "videos": 6,
+        "psnr_sun_temple_db_min": 40.9,
+        "psnr_stackobot_db_median_global": 28.8,
+        "luma_ratio_sm5_sm6": 1.001,
+        "r2t_s_per_frame_sm6": 1.05,
+        "r2t_s_per_frame_sm5": 0.98
+      },
+      "created_at": "2026-12-17T22:27:45.358196Z",
+      "assets": [
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/01-71561cf091ee650c.jpg",
+          "kind": "image",
+          "label": "r2b 空中赛道｜B 视角 f1224｜植被（棕榈）与远处岩层：左 NRT SM6，右 EOS SM5",
+          "bytes": 327883,
+          "sha256": "71561cf091ee650c559c3f561293856dd127f9741378c007694ecec4013c8b9c"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/02-92ecaf340250898a.mp4",
+          "kind": "video",
+          "label": "r2b｜B 视角视频（49–57 s：棕榈、远景地形、滑索）左 SM6 右 SM5",
+          "bytes": 10976905,
+          "sha256": "92ecaf340250898a3a6e4e4b75ee435480104abd1dee9cc2f4a7457a1ed67e3b"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/03-8e58c619ad0a16a1.mp4",
+          "kind": "video",
+          "label": "r2b｜A 视角视频",
+          "bytes": 5190487,
+          "sha256": "8e58c619ad0a16a1cce8333ddbe5c3130e975b168445c1accd7c90fd8994e98c"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/04-4b233aa75ee21e1e.mp4",
+          "kind": "video",
+          "label": "r2b｜总览视频",
+          "bytes": 2836255,
+          "sha256": "4b233aa75ee21e1ef2f5152b0c1e19bd92626cfd862240563c69ced6d7dc75ac"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/05-f0b6da1658dab426.mp4",
+          "kind": "video",
+          "label": "r2t｜A 视角视频（3.3–11.3 s：火、死亡、火焰）",
+          "bytes": 4703608,
+          "sha256": "f0b6da1658dab426aca3ee5fd461a21ddfd9e2c91f5c80e37fd344880035213c"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/06-0a65c4768f61697b.mp4",
+          "kind": "video",
+          "label": "r2t｜B 视角视频",
+          "bytes": 5574656,
+          "sha256": "0a65c4768f61697b0aced54d00c993767a2dda0b6d94cd40c8daa303c968b12d"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/07-aaec8594788474a9.mp4",
+          "kind": "video",
+          "label": "r2t｜总览视频",
+          "bytes": 2465691,
+          "sha256": "aaec8594788474a9e08525a3b61c049cda02025d6357592a5e597593b9059b65"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/08-b71ece109501b3f9.jpg",
+          "kind": "image",
+          "label": "r2b｜A 视角 f624｜远景（堆叠箱子、岩石）与光泽管道",
+          "bytes": 276200,
+          "sha256": "b71ece109501b3f9d1a9fc95c754c4cbe0819329b2e7c379689fecca1ee46133"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/09-798c81fd1ac65039.jpg",
+          "kind": "image",
+          "label": "r2b｜A 视角 f840｜光泽管道高光、远处箱子",
+          "bytes": 243867,
+          "sha256": "798c81fd1ac65039d265c5bc77e25188a2e69df06d84a2c54312b2c6e9bc2de3"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/10-033d5a935229a874.jpg",
+          "kind": "image",
+          "label": "r2b｜总览 f1560｜传送门特效",
+          "bytes": 282605,
+          "sha256": "033d5a935229a874e0e1aadd0e3e97f2c06ac446f03066e0540d0713ddc55a9b"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/11-b23dfa6a2c3775ff.jpg",
+          "kind": "image",
+          "label": "r2b｜总览 f1344",
+          "bytes": 256956,
+          "sha256": "b23dfa6a2c3775ffa87ae7c74e517b4a12bf802d414b2c43e9d89efaa183a79e"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/12-9f6fecbd80221d6e.jpg",
+          "kind": "image",
+          "label": "r2b｜B 视角 f552",
+          "bytes": 284119,
+          "sha256": "9f6fecbd80221d6e7970b3160f511eb02a1d7c4b88d184ae8b961d0c7a2422be"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/13-ac28b68f91bf3317.jpg",
+          "kind": "image",
+          "label": "r2t 太阳神殿（室内火光）｜总览 f40",
+          "bytes": 203358,
+          "sha256": "ac28b68f91bf33171a5aa275bf40f762b0215ba8e1d8c03a545b6ae091a4a5f3"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/14-5b5ca929df41c074.jpg",
+          "kind": "image",
+          "label": "r2t｜A 视角 f70",
+          "bytes": 183112,
+          "sha256": "5b5ca929df41c074ca13df620e2437767b83d75a22eed659d59cae561d52dda2"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/15-4d1ed4fcbe4feeb8.jpg",
+          "kind": "image",
+          "label": "r2t｜B 视角 f110",
+          "bytes": 195405,
+          "sha256": "4d1ed4fcbe4feeb81c20069d3f0d92615d6418bd29591b82ba5f7a03dd3a8372"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/16-233594e7d81c3b60.jpg",
+          "kind": "image",
+          "label": "r2t｜总览 f205（死亡时刻）",
+          "bytes": 171073,
+          "sha256": "233594e7d81c3b60a9a3a3626b2936b5d8944983d4099217ec6c6be715e5e9bd"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/17-9fa7b279e9d32e55.jpg",
+          "kind": "image",
+          "label": "r2t｜A 视角 f236（火焰）",
+          "bytes": 176179,
+          "sha256": "9fa7b279e9d32e556ebaa6247019bcbc70c25ce417e0d057e6f2bef826572af4"
+        },
+        {
+          "path": "runs/c2g-sm5-vs-sm6-20261217/18-de1e4a5e30a6a4ec.jpg",
+          "kind": "image",
+          "label": "r2t｜B 视角 f262",
+          "bytes": 192916,
+          "sha256": "de1e4a5e30a6a4ec8190aec1a21cdc4c4f8ede8aec14b511526b7a7de372492b"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-rope-lora-ft-20261215-v1",
       "title": "OC-BindRoPE LoRA：四个留出回合的五组对照",
