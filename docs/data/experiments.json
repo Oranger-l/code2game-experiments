@@ -1,7 +1,123 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T10:25:18.209096Z",
+  "updated_at": "2026-12-17T15:53:48.057033Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-rope-lora-ft-20261215-v1",
+      "title": "OC-BindRoPE LoRA：四个留出回合的五组对照",
+      "description": "结论：这版 LoRA 没有稳定改善换装、背面行走或 180° 转身。训练使用自渲染 UE5 的 8 个回合：164 个不同镜头窗口经增强得到 208 个样本（174 个宫殿、34 个机器人场景样本）。四个测试回合均未用于微调；宫殿曾用于零样本参数校准。五段视频逐列为结构引导、Zing-1.0、原版 Zero-Shot OC-BindRoPE、最终 FT-LoRA。三种方法均用 H100、seed 42、同一结构输入及四次去噪前向。另有 11/13 个窗口可对比开启相同二维视角相位、但不加 LoRA 的基线（见指标总表 Phase-on），避免把相位的效果归给 LoRA。固定文本、交换肖像后，宫殿原版零样本翻转 17/77，FT 仅 5/67；镜像接力从 3/61 变为 0/53。分母为各方法交换前偏好正确且可见的角色帧。背面行走时，FT 的 B 看起来穿着朝后的蓝披风，原版零样本可见正面纹样；但相同相位下，未加 LoRA 的背面文本分数已略高于 FT（各 6 帧），不足以证明 LoRA 修复了背面贴脸。宫殿转身 FT 判对 31/39（恒猜背面即可 30/39），目标人物未稳定呈现参考背部的洋红披风和青色推进器。灯笼镇转身三种方法都是 15/33。神殿跟随镜头的构图比原版零样本更接近引导，但没有形成跨场景一致的角色外观增益。单个种子；帧不是独立试验。",
+      "tags": [
+        "video",
+        "UE5",
+        "LoRA",
+        "multi-view"
+      ],
+      "metrics": {
+        "短序列更新": 151,
+        "全长更新": 10,
+        "宫殿路由翻转（Zing | Zero | FT）": "0/78 | 12/77 | 2/67",
+        "宫殿换图翻转（Zing | Zero | FT）": "1/78 | 17/77 | 5/67",
+        "镜像路由翻转（Zing | Zero | FT）": "0/37 | 3/61 | 0/53",
+        "镜像换图翻转（Zing | Zero | FT）": "1/37 | 3/61 | 0/53",
+        "背面文字分数（Zing | Zero | FT）": "+0.0469 (n=6) | -0.0009 (n=6) | +0.0552 (n=6)",
+        "宫殿正背面判对帧（Zing | Zero | FT）": "29/39 | 27/39 | 31/39",
+        "宫殿转身采样与固定预测基准": "178.9°，正 9 / 背 30；恒猜多数侧 30/39",
+        "灯笼镇正背面判对帧（Zing | Zero | FT）": "15/33 | 15/33 | 15/33",
+        "灯笼镇转身采样与固定预测基准": "180.8°，正 18 / 背 15；恒猜多数侧 18/33",
+        "神殿全景角色 DINO（Zing | Zero | FT）": "0.268 (n=39) | 0.273 (n=39) | 0.271 (n=39)",
+        "神殿跟随角色 DINO（Zing | Zero | FT）": "0.359 (n=40) | 0.351 (n=40) | 0.364 (n=40)",
+        "同相位无 LoRA → FT：肖像交换": "宫殿 16/78 → 5/67；镜像 1/56 → 0/53",
+        "同相位无 LoRA → FT：背面文字分数": "+0.05672 → +0.05517（各 6 帧；非解剖检测）",
+        "同相位无 LoRA → FT：转身判对": "宫殿 33/39 → 31/39；灯笼镇 15/33 → 15/33"
+      },
+      "created_at": "2026-12-17T15:53:48.057033Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/01-0b2a22b9b173d1d6.html",
+          "kind": "html",
+          "label": "交互查看五组对比、指标及真实分母",
+          "bytes": 1720573,
+          "sha256": "0b2a22b9b173d1d67ff1ae7f463140220c1523ec89be351c4cfee77d41b30181"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/02-5e9a51891389de5e.jpg",
+          "kind": "image",
+          "label": "正式指标总表：三种方法、相同相位无 LoRA 的额外对照及真实分母",
+          "bytes": 239957,
+          "sha256": "5e9a51891389de5ec1ccf7a864e4f2736a46551f238a221130af25527e4a1736"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/03-3259e237f426aed1.mp4",
+          "kind": "video",
+          "label": "宫殿：双人换装和背面行走 · 视频",
+          "bytes": 1576710,
+          "sha256": "3259e237f426aed14d054ebf4bdaa5a852f781ce3b68be3192b3ef896e0614fb"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/04-f610dd69b3168888.jpg",
+          "kind": "image",
+          "label": "宫殿：双人换装和背面行走 · 关键帧",
+          "bytes": 1558084,
+          "sha256": "f610dd69b31688882651e4e1a5e6bd89dea1276eb83b844d0b79ab045f7289a1"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/05-f8f958d0e018ffe7.mp4",
+          "kind": "video",
+          "label": "宫殿：四视角转身 · 视频",
+          "bytes": 384311,
+          "sha256": "f8f958d0e018ffe7f3d97eda47b97c416aee4d6ec481e47181b4b081440abaa6"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/06-7308d9be46514925.jpg",
+          "kind": "image",
+          "label": "宫殿：四视角转身 · 关键帧",
+          "bytes": 390476,
+          "sha256": "7308d9be465149257d3095c1ded966917bf305c0c73f629bc7235981e1388c70"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/07-f547dca89753d090.mp4",
+          "kind": "video",
+          "label": "镜像接力：双人换装 · 视频",
+          "bytes": 1584124,
+          "sha256": "f547dca89753d090d3e88990b8381941d416f3237569b7567d7258f4251efb2e"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/08-acc6676e8aadfa2c.jpg",
+          "kind": "image",
+          "label": "镜像接力：双人换装 · 关键帧",
+          "bytes": 1353706,
+          "sha256": "acc6676e8aadfa2cc8150ca6056a2c56d43d22efc61618001de3989642fcee89"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/09-5161b533bbbae2df.mp4",
+          "kind": "video",
+          "label": "太阳神殿：跨镜头 · 视频",
+          "bytes": 791380,
+          "sha256": "5161b533bbbae2dfe2dde6f30a250be36da7b38a8f61ec27b97237c4a41f4e0d"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/10-fa4780756a662e6f.jpg",
+          "kind": "image",
+          "label": "太阳神殿：跨镜头 · 关键帧",
+          "bytes": 714788,
+          "sha256": "fa4780756a662e6fefb30168a68ffb6ca24ebc6164ee6ddc39ad5385a0197ce1"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/11-56df53261118c180.mp4",
+          "kind": "video",
+          "label": "灯笼镇：黄昏转身 · 视频",
+          "bytes": 771027,
+          "sha256": "56df53261118c180440d54673f3faeb2ed34265150a7390efdef277e753c4476"
+        },
+        {
+          "path": "runs/c2g-ocbind-rope-lora-ft-20261215-v1/12-02305fa34b037775.jpg",
+          "kind": "image",
+          "label": "灯笼镇：黄昏转身 · 关键帧",
+          "bytes": 611688,
+          "sha256": "02305fa34b037775f7d62f9cbc73db958a9b34aaaeedbb872fc17b283bd1b61a"
+        }
+      ]
+    },
     {
       "id": "c2g-level-r4t-r3u-20261217",
       "title": "中关卡新批次：一转双神（双人·太阳神殿）+ 最后的电流（双人）｜成功 + 失败",
