@@ -1,7 +1,134 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T05:22:33.432750Z",
+  "updated_at": "2026-12-18T05:25:34.178712Z",
   "experiments": [
+    {
+      "id": "c2g-roam-rgb-20261218",
+      "title": "自由漫游实景 · 7 段 UE 渲染与同帧训练条件",
+      "description": "先看第一项的 56 秒实景连播。每隔 8 秒切换一次场景，单独播放各段时镜头连续。每段来自跟随视角 A 的 192 帧，保留原始速度、光照和镜头运动，网页视频经过压缩。\n00:00 登上废厂油罐间的栈桥　00:08 驾车驶过老城路口　00:16 穿过航站楼座椅区　00:24 跑过秋色草地　00:32 走进未来街区　00:40 在村道转弯　00:48 暮色中跟随林间黑犬\n每段实景后面紧跟同一时段的四格对照。左上是 RGB，右上是灰模，左下是语义分割，右下是掩码与骨架。可用左右方向键切换，观察阶梯、车辆、长发和树木边缘的对应关系。",
+      "tags": [
+        "code2game",
+        "自由漫游",
+        "RGB",
+        "UE5",
+        "SolarRenderer",
+        "训练样本"
+      ],
+      "metrics": {
+        "场景": 7,
+        "单段时长": "8 秒",
+        "实景分辨率": "1344 × 768",
+        "帧率": "24 fps"
+      },
+      "created_at": "2026-12-18T05:25:34.178712Z",
+      "assets": [
+        {
+          "path": "runs/c2g-roam-rgb-20261218/01-743f4c12ba48662c.mp4",
+          "kind": "video",
+          "label": "实景连播 · 7 个场景 · 56 秒",
+          "bytes": 22666554,
+          "sha256": "743f4c12ba48662c9bb27262f431ab947fa584bf01756f4e4f7d4738c9584e03"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/02-978907f46853f151.mp4",
+          "kind": "video",
+          "label": "01 废厂油罐栈桥 · RGB 实景 · 8 秒",
+          "bytes": 8136135,
+          "sha256": "978907f46853f151b2d58038aeaa02e11a17facfde851be5ae5e3595f30992f4"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/03-2b73711d40298311.mp4",
+          "kind": "video",
+          "label": "01 废厂油罐栈桥 · 同帧四格对照",
+          "bytes": 7818015,
+          "sha256": "2b73711d40298311da13ef708a2a5f5dc670150ca2cb4674ccd685494f5aa7f2"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/04-d53ca8f42cc3c084.mp4",
+          "kind": "video",
+          "label": "02 老城大道驾驶 · RGB 实景 · 8 秒",
+          "bytes": 8113381,
+          "sha256": "d53ca8f42cc3c084d51c0c5acf4e1683e9a99bb4a9d6af88a20b8cdfdf2c8da3"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/05-d0b112c75529786c.mp4",
+          "kind": "video",
+          "label": "02 老城大道驾驶 · 同帧四格对照",
+          "bytes": 8827060,
+          "sha256": "d0b112c75529786ce97efad6aef82b15b63e566f57a5389ca5e8490f05482cff"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/06-dbbc850b583458a0.mp4",
+          "kind": "video",
+          "label": "03 航站楼穿行 · RGB 实景 · 8 秒",
+          "bytes": 7394935,
+          "sha256": "dbbc850b583458a09a1d1b561125383c0f5a8d51f000f5d45a78d6c0b82726be"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/07-1ee60712d5023ccf.mp4",
+          "kind": "video",
+          "label": "03 航站楼穿行 · 同帧四格对照",
+          "bytes": 7862657,
+          "sha256": "1ee60712d5023ccf10aa264670f69b9258e33890540fdf735b16e2b5e216b93f"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/08-84038e97e9d9b339.mp4",
+          "kind": "video",
+          "label": "04 秋色草地奔跑 · RGB 实景 · 8 秒",
+          "bytes": 7031376,
+          "sha256": "84038e97e9d9b339cdd1b0c352b7f3970e9f39231c6f9733c07e47424ae3ac9e"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/09-82c5fa6bc1a64b17.mp4",
+          "kind": "video",
+          "label": "04 秋色草地奔跑 · 同帧四格对照",
+          "bytes": 8150188,
+          "sha256": "82c5fa6bc1a64b17bf8b7a81a4078b26e22ee85a4951b822d3c389d5b5daf741"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/10-ceddd9e92f13b0e2.mp4",
+          "kind": "video",
+          "label": "05 未来街区漫步 · RGB 实景 · 8 秒",
+          "bytes": 6200191,
+          "sha256": "ceddd9e92f13b0e2a87fe22ccd3f94e03f705d616b431672c0fa7d0a3917155c"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/11-1546b2671d108d93.mp4",
+          "kind": "video",
+          "label": "05 未来街区漫步 · 同帧四格对照",
+          "bytes": 4140448,
+          "sha256": "1546b2671d108d93e1b0f2d5f165c4ded8c4f82c1806f5608045a68bb25a6d79"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/12-8c1214c462e48658.mp4",
+          "kind": "video",
+          "label": "06 日式村落转弯 · RGB 实景 · 8 秒",
+          "bytes": 8132666,
+          "sha256": "8c1214c462e48658b61f25c90cbd1c2d1ac9ca0dbd89aa591b40b38d1b63ba3d"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/13-8e4071873debfa4e.mp4",
+          "kind": "video",
+          "label": "06 日式村落转弯 · 同帧四格对照",
+          "bytes": 7419785,
+          "sha256": "8e4071873debfa4e76e43c486ea750aaa146332f93f029f8695a3938c47bdfae"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/14-f0b9df6dae489f4e.mp4",
+          "kind": "video",
+          "label": "07 暮色林间跟随 · RGB 实景 · 8 秒",
+          "bytes": 8048752,
+          "sha256": "f0b9df6dae489f4ed7cc8a09cba27c1981a195fa5175e8ec76754aa531414377"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261218/15-4b6dc31ae1d171c4.mp4",
+          "kind": "video",
+          "label": "07 暮色林间跟随 · 同帧四格对照",
+          "bytes": 8011016,
+          "sha256": "4b6dc31ae1d171c45d4846fda5ff0147b86bcc03773c792c195fbc3954b327e4"
+        }
+      ]
+    },
     {
       "id": "c2g-coop-20261218-r6",
       "title": "双人机关关卡 · 山门点灯、井底寻箱与悬梯脱困",
