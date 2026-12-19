@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>first_ice round 3</title>
+<style>body{font-family:sans-serif;max-width:1000px;margin:auto;padding:1em}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #999;padding:4px}figure{margin:1em 0}.bad{color:#b00}.ok{color:#070}</style></head><body>
+<h1>Co-op level pilot, round 3: first_ice (rc10b development plugin)</h1>
+<p><b>Test renders, not training data.</b> 0 of 3 clips accepted. first_ice is now parked as a reference test level; production continues with short new levels (round P1).</p>
+<h2>Verdict per clip</h2><table><tr><th>clip</th><th>logic</th><th>weapon contact</th><th>effect vs cause</th><th>death</th><th>camera</th><th>foot slide (limit: median 25 cm/s, 30 % fast frames)</th><th>result</th></tr>
+<tr><td>happy path (41.6 s)</td><td>PASS</td><td>whip 0.0 cm / 0.0 cm</td><td>all effects at or after contact</td><td>-</td><td>A out of frame f514-526 at the lip drop; arm squeezed to 85 cm</td><td>A 37 cm/s median; B 40 % fast frames</td><td class="bad">HOLD</td></tr>
+<tr><td>fail_glaze (12.5 s)</td><td>PASS</td><td>whip 0.0 cm</td><td>OK</td><td>A struck, lies flat, stays down</td><td>ends before the drop: OK</td><td>A 39 % fast frames</td><td class="bad">HOLD</td></tr>
+<tr><td>fail_ice (36.1 s)</td><td>PASS</td><td>whip 0.0 cm / 0.0 cm</td><td>OK (fall 13 f after the yank, by design)</td><td>A drowns, cause in view</td><td>same lip-drop defect as the happy path</td><td>A 37 cm/s; B 38 % fast frames</td><td class="bad">HOLD</td></tr>
+</table>
+<h2>Fixed since round 2</h2><ul class="ok">
+<li>Both whip beats connect: the measured whip-to-target distance in the render is 0.0 cm (round 2: missed by 3-4 m).</li>
+<li>Every effect starts at or after its contact (the ice breaks 2 frames after the whip touches it; the spar falls 13 frames after the yank, by design).</li>
+<li>The frozen toggle became a 1.5 m ice-crusted timber spar placed on the measured whip tip, so the whip visibly hits it at every facing error tested.</li>
+<li>Ice breaks into mesh chunks instead of sparks; the drowning is a sinking ladder plate; B no longer starts inside a crate stack.</li></ul>
+<h2>Still wrong (the reasons for HOLD)</h2><ul class="bad">
+<li><b>Camera at A's lip-edge drop:</b> the follow camera loses him (at least half out of frame for 13 consecutive frames, f514-526) and squeezes to 85 cm before springing back. The automatic framing check only counted the share of frames and missed it; a consecutive-run check is being added.</li>
+<li><b>Foot slide:</b> while walking (A median 37 cm/s against 25; B 38-40 % of planted frames too fast against 30 %) and while turning (A 78 cm/s, B 54 cm/s).</li>
+<li><b>Standing turns:</b> the level still needs 25 waived turns on the spot, so it can only be a test level.</li>
+<li><b>Skin cards:</b> none exist for this development plugin, so the release check reports the mismatch (as designed). Cards now exist for the frozen rc10b plugin used in production.</li></ul>
+<h2>Camera defect, frame by frame</h2>
+<figure><img src="02-0504f725c3003b3a.jpg" width="960" alt="Camera defect: A&#x27;s follow view at the lip-edge drop, frames 504-558 every 3rd frame (happy path)"><figcaption>Camera defect: A&#x27;s follow view at the lip-edge drop, frames 504-558 every 3rd frame (happy path)</figcaption></figure>
+<figure><img src="03-6f88bfab0e533fc4.jpg" width="960" alt="Camera defect, same drop in the fail_ice branch, frames 504-558 every 3rd frame"><figcaption>Camera defect, same drop in the fail_ice branch, frames 504-558 every 3rd frame</figcaption></figure>
+<h2>happy path</h2>
+<figure><video controls preload="none" width="640" src="04-1e46e46896b7fc8f.mp4"></video><figcaption>happy path, RGB overview</figcaption></figure>
+<figure><video controls preload="none" width="640" src="05-3ed6c65e6ef2c8a0.mp4"></video><figcaption>happy path, 2x2: RGB | bare proxy / depth | segmentation</figcaption></figure>
+<figure><video controls preload="none" width="640" src="06-cf1871629a348703.mp4"></video><figcaption>happy path, RGB follow view of A (man3)</figcaption></figure>
+<h2>fail_glaze branch</h2>
+<figure><video controls preload="none" width="640" src="07-02f2e84b8eadfa52.mp4"></video><figcaption>fail_glaze branch, RGB overview</figcaption></figure>
+<figure><video controls preload="none" width="640" src="08-a1f3444b960cf071.mp4"></video><figcaption>fail_glaze branch, 2x2: RGB | bare proxy / depth | segmentation</figcaption></figure>
+<h2>fail_ice branch</h2>
+<figure><video controls preload="none" width="640" src="09-1f6e85ca17026674.mp4"></video><figcaption>fail_ice branch, 2x2: RGB | bare proxy / depth | segmentation</figcaption></figure>
+<p>Multi-channel grids: top left RGB, top right bare proxy, bottom left depth, bottom right segmentation (same frames). The mid / fine proxy styles and the B follow views are rendered too but left out of this page to stay within the site budget.</p></body></html>

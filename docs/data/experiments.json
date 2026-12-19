@@ -1,7 +1,107 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:00:22.190867Z",
+  "updated_at": "2026-12-19T19:34:38.474990Z",
   "experiments": [
+    {
+      "id": "c2g-pilot-first-ice-r3-20261219",
+      "title": "Co-op level pilot, round 3 (first_ice, rc10b dev plugin): RGB, Proxy, multi-channel and QA per clip",
+      "description": "Pilot round 3 of the co-op level pipeline: first_ice re-rendered on the rc10b development plugin after the round-3 redesign. Test renders, not training data; 0 of 3 clips accepted. Fixed vs round 2: both whip beats connect (0.0 cm in the render), every effect starts at or after its contact, the frozen toggle is now a timber spar on the measured whip tip, ice breaks into chunks, the drowning is a sinking plate. Still wrong: the follow camera loses A at the lip-edge drop (13 consecutive frames at least half out of frame, squeezed to 85 cm), feet slide while walking and turning, 25 waived standing turns keep it a test level, and no skin cards exist for the development plugin. first_ice is parked as a reference level; production continues with short new levels.",
+      "tags": [
+        "code2game",
+        "coop-level",
+        "pilot",
+        "round-3",
+        "rgb",
+        "proxy",
+        "multi-channel",
+        "qa",
+        "rc10b"
+      ],
+      "metrics": {
+        "clips": 3,
+        "clips_accepted": 0,
+        "scenario_pass": 3,
+        "whip_contact_cm_max": 0.0,
+        "effect_after_contact_ok": 3,
+        "death_pose_ok": 2,
+        "knee_reverse_pct_max": 1.5,
+        "foot_slide_a_median_cms": 37.1,
+        "foot_slide_b_fast_pct": 40,
+        "turn_slide_a_median_cms": 78.5,
+        "turn_slide_b_median_cms": 53.6,
+        "waived_standing_turns": 25,
+        "drop_out_of_frame_frames": 13,
+        "drop_min_camera_arm_cm": 84.6,
+        "rgb_qa_ok": 3,
+        "cards_matching_plugin": 0
+      },
+      "created_at": "2026-12-19T19:34:38.474990Z",
+      "assets": [
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/01-25b1247a36934cdf.html",
+          "kind": "html",
+          "label": "Round-3 QA page: verdict per clip, fixes, remaining problems, camera defect sheets, videos",
+          "bytes": 4947,
+          "sha256": "25b1247a36934cdf2bce7a2a164b50013ea28066620ca5e39f8e807bbaf5c150"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/02-0504f725c3003b3a.jpg",
+          "kind": "image",
+          "label": "Camera defect: A's follow view at the lip-edge drop, frames 504-558 every 3rd frame (happy path)",
+          "bytes": 274720,
+          "sha256": "0504f725c3003b3a223a33d794c4876e041d6294f4e443986bfe7736b7e9f251"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/03-6f88bfab0e533fc4.jpg",
+          "kind": "image",
+          "label": "Camera defect, same drop in the fail_ice branch, frames 504-558 every 3rd frame",
+          "bytes": 274611,
+          "sha256": "6f88bfab0e533fc446972202e29699dc7eba24223a07f7e2da27ab840e578aed"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/04-1e46e46896b7fc8f.mp4",
+          "kind": "video",
+          "label": "happy path, RGB overview",
+          "bytes": 4159554,
+          "sha256": "1e46e46896b7fc8f1502c47562aa8a136b64bc337022bd4326634bb9b0b0a821"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/05-3ed6c65e6ef2c8a0.mp4",
+          "kind": "video",
+          "label": "happy path, 2x2: RGB | bare proxy / depth | segmentation",
+          "bytes": 2709397,
+          "sha256": "3ed6c65e6ef2c8a04b96937703a815e98a020d5284c3dcd6fa78333ebe21ef37"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/06-cf1871629a348703.mp4",
+          "kind": "video",
+          "label": "happy path, RGB follow view of A (man3)",
+          "bytes": 4587995,
+          "sha256": "cf1871629a3487030933b586ac3c2d1c5496d81a97fd68de2007a077fcb5fad2"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/07-02f2e84b8eadfa52.mp4",
+          "kind": "video",
+          "label": "fail_glaze branch, RGB overview",
+          "bytes": 1381498,
+          "sha256": "02f2e84b8eadfa5230df4e65f1de9e57a90524f04da1317d6f829d378ffd7267"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/08-a1f3444b960cf071.mp4",
+          "kind": "video",
+          "label": "fail_glaze branch, 2x2: RGB | bare proxy / depth | segmentation",
+          "bytes": 722888,
+          "sha256": "a1f3444b960cf0717df0bc60b8236e917c7cbd7fc57979f1f81c2548c840442c"
+        },
+        {
+          "path": "runs/c2g-pilot-first-ice-r3-20261219/09-1f6e85ca17026674.mp4",
+          "kind": "video",
+          "label": "fail_ice branch, 2x2: RGB | bare proxy / depth | segmentation",
+          "bytes": 2536386,
+          "sha256": "1f6e85ca17026674ca5a6cbf554c1aa9680e9a989d53d0793a8b3a07afa7fb05"
+        }
+      ]
+    },
     {
       "id": "c2g-pilot-first-ice-r2-20261218",
       "title": "Co-op level pilot, round 2 (first_ice, rc10a): RGB, Proxy, multi-channel and QA per clip",
