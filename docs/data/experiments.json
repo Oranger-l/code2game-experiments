@@ -1,7 +1,150 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T12:51:11.976574Z",
+  "updated_at": "2026-12-20T16:30:09.136578Z",
   "experiments": [
+    {
+      "id": "c2g-p2-batch2-20261220",
+      "title": "Co-op levels, production round P2 batch 2: 14 accepted clips incl. the new crossed-booms mechanism",
+      "description": "Second P2 batch of the co-op level pipeline on the frozen rc10b plugin: a new crossed-booms co-op barrier, three block-timed chases, two gate chains, two turn-lamp layouts, two twin-plate layouts, two walk-crossing gangways and a relay with a finale gate, on a coastal bridge, a seaside car park and the StackOBot valley. All shown clips passed the automatic checks and a human eye check. Known issue: the event list in the text descriptions is being re-exported; the media do not change.",
+      "tags": [
+        "code2game",
+        "coop-level",
+        "production",
+        "p2",
+        "rgb",
+        "proxy",
+        "multi-channel",
+        "qa",
+        "rc10b"
+      ],
+      "metrics": {
+        "clips_accepted_p2": 60,
+        "clips_shown": 14,
+        "clips_rejected": 21,
+        "mechanism_families_shown": 8,
+        "maps_shown": 3,
+        "new_templates_shown": 1,
+        "clip_length_min_s": 7.71,
+        "clip_length_max_s": 10.08,
+        "validator_failures_shown": 0,
+        "waivers": 0
+      },
+      "created_at": "2026-12-20T16:30:09.136578Z",
+      "assets": [
+        {
+          "path": "runs/c2g-p2-batch2-20261220/01-e86569f9a8af9c16.html",
+          "kind": "html",
+          "label": "P2 batch 2 page: status, clip table, videos, known issues",
+          "bytes": 9680,
+          "sha256": "e86569f9a8af9c165b8c78cc51f5cc766606bd973726ea794b88f807b548a601"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/02-a82b9dbdcc39da08.mp4",
+          "kind": "video",
+          "label": "r8i_bridge_crossed_barrier (NEW template, success): RGB from the 3 cameras (overview | follow A | follow B)",
+          "bytes": 295972,
+          "sha256": "a82b9dbdcc39da08061530e6e14c03c9b24cff78c5b020f09fbe975996e5280f"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/03-99eb020138dfc7c3.mp4",
+          "kind": "video",
+          "label": "r8i_bridge_crossed_barrier (success): overview 2x2 RGB | proxy box / depth | segmentation",
+          "bytes": 121165,
+          "sha256": "99eb020138dfc7c398c0c0b0d4e0c53d38dfe47db6ec610cca5cc39e64210657"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/04-6cf985daa383f240.mp4",
+          "kind": "video",
+          "label": "r8i_bridge_crossed_barrier__fail_skip (failure: A skips her pad, B's boom stays down): 2x2",
+          "bytes": 106898,
+          "sha256": "6cf985daa383f2406a2508b1a71423661b7e08970e44a532f14397554678de7c"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/05-f4d25383c157e762.mp4",
+          "kind": "video",
+          "label": "r8d_bridge_chase (success): the block run, overview 2x2",
+          "bytes": 96633,
+          "sha256": "f4d25383c157e762cb8b61d80baa255de530578bac51bb3fafa63e37f15fabbe"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/06-86a5c23b2ad2732c.mp4",
+          "kind": "video",
+          "label": "r8g_beach_twogate_chase (success): two gates before the block, overview 2x2",
+          "bytes": 91921,
+          "sha256": "86a5c23b2ad2732c6fbdf9001f36bab07122d9447713e7133f5498baf372f560"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/07-be50a5001285dc8f.mp4",
+          "kind": "video",
+          "label": "r8j_beach_heldgate_chase (success): a held gate shuts behind the runner, overview 2x2",
+          "bytes": 99925,
+          "sha256": "be50a5001285dc8fcf1d0459b24af7b215df3b16e15dd2eb2b264469a5494ad4"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/08-69203c8c8f9e02b7.mp4",
+          "kind": "video",
+          "label": "r8f_bridge_facing_gatechain (success): two-stage gate chain, overview 2x2",
+          "bytes": 92326,
+          "sha256": "69203c8c8f9e02b775b84ec13e77e9d21b5b8979a7d31881222e815ba1fdebd7"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/09-076140aecbbf8502.mp4",
+          "kind": "video",
+          "label": "r8a_botb_gatechain (success): gate chain in the StackOBot valley, overview 2x2",
+          "bytes": 88348,
+          "sha256": "076140aecbbf8502f90f9fb939a4dd4ee8e0e1cca4dc051de1578fd703051a86"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/10-32970e789c7ab5f4.mp4",
+          "kind": "video",
+          "label": "r8f_bridge_echelon_turns (success): staggered turn-lamp pens, overview 2x2",
+          "bytes": 89887,
+          "sha256": "32970e789c7ab5f4acc393f124d9d521726c8b58e3990bd923f4b26666a7276e"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/11-b39234d6d8f0412d.mp4",
+          "kind": "video",
+          "label": "r8f_beach_zipturns (success): two diagonal turn-lamp lanes, overview 2x2",
+          "bytes": 124654,
+          "sha256": "b39234d6d8f0412d8d685668ec2de9b701a8b79d3400c64f9f0be6e560d33edf"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/12-a0ccc334c8161cce.mp4",
+          "kind": "video",
+          "label": "r8h_bridge_apart_twinplate (success): plates far apart open the end gates, overview 2x2",
+          "bytes": 96266,
+          "sha256": "a0ccc334c8161cce6afccaa5eff41cca652c39325d5b481a683d7b1f40f1e2a5"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/13-d38798733f2e0cd4.mp4",
+          "kind": "video",
+          "label": "r8k_beach_swap_twinplate (success): both plates held, they trade sides, overview 2x2",
+          "bytes": 105004,
+          "sha256": "d38798733f2e0cd4dec3e975f612abf8e0c4b16fb3e9cbb7095f14561372d4f0"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/14-2428d24f2651dce4.mp4",
+          "kind": "video",
+          "label": "r8g_bridge_tpier_gangway (success): a held gangway to the T-pier, walk crossing, 2x2",
+          "bytes": 87013,
+          "sha256": "2428d24f2651dce4a93e21424c12d806034d4835dff88f698db6787dad420591"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/15-c7a1aa33531f6cb1.mp4",
+          "kind": "video",
+          "label": "r8k_botb_offset_gangway (success): offset piers, a plate extends the plank, 2x2",
+          "bytes": 99059,
+          "sha256": "c7a1aa33531f6cb1ed2d267d7e36c19523f2a1a8bd9428a160566773e4fd91fb"
+        },
+        {
+          "path": "runs/c2g-p2-batch2-20261220/16-c3c1e3f884c5d36d.mp4",
+          "kind": "video",
+          "label": "r8k_bridge_finale_relay (success): relay hand-off then a twin-plate finale gate, 2x2",
+          "bytes": 78097,
+          "sha256": "c3c1e3f884c5d36d21cc1c37499834b44583635299d0192441ad644a79db7945"
+        }
+      ]
+    },
     {
       "id": "c2g-p2-batch1-20261220",
       "title": "Co-op levels, production round P2 batch 1: accepted clips from 6 mechanism families (event text being re-exported)",

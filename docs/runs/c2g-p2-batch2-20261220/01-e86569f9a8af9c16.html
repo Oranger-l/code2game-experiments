@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>P2 batch 2</title>
+<style>body{font-family:sans-serif;max-width:1000px;margin:auto;padding:1em}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #999;padding:4px}figure{margin:1em 0}.bad{color:#a40}.ok{color:#070}</style></head><body>
+<h1>Co-op level production round P2, batch 2 (frozen rc10b plugin)</h1>
+<p>P2 第二批已验收片段：14 段，覆盖新的“交叉栏杆”合作机制、三种追逐（滑块计时）、两种闸门链、两种轮流踏板、两种双踏板、两种行走式栈桥与接力终门。全部通过自动 QA（含穿模、冻结滑行、动画速率、通道时间对齐）与人工目检。<b>文字描述中的事件列表仍待离线重新导出</b>（见“已知问题”）。</p>
+<p><b>Status (2026-12-20 08:28 PST):</b> P2 has 60 accepted clips so far (14 more shown here; batch 1 showed 10). Rejected so far: 21 clips, all by measured defects (14 by the export validator or a coordinator ruling, 7 at render time by the camera checks): hands inside walls or a terrace, a landing foot slide on the jump gangways, proxy channels 1-2 frames behind RGB, a sideways knee, a lever release that started before the hand touched it. Every shown clip passed the logic scenario, the strict release check with no waivers, the proxy-alignment guard, camera framing / jump / drop checks, foot-slide, knee and bone-length checks, RGB exposure and the export validator v2.9 (0 failures).</p>
+<h2>Clips shown</h2><table><tr><th>clip</th><th>map</th><th>players</th><th>interaction</th><th>branch</th><th>length (s)</th><th>frames + channels</th><th>event text</th></tr>
+<tr><td>r8i_bridge_crossed_barrier</td><td>coastal bridge road</td><td>A Yin, B TwinBlast</td><td>crossed booms: each pad lifts the OTHER lane&#x27;s boom (colour-coded pads, booms and painted stripes); both must cross together</td><td>success</td><td>8.04</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8i_bridge_crossed_barrier__fail_skip</td><td>coastal bridge road</td><td>A Yin, B TwinBlast</td><td>A walks over her pad, so B&#x27;s boom never lifts</td><td>failure</td><td>7.92</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8d_bridge_chase</td><td>coastal bridge road</td><td>A Jua Lee, B TwinBlast</td><td>B holds a plate to open A&#x27;s gate; a block on rails shuts it when it arrives</td><td>success</td><td>7.83</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8g_beach_twogate_chase</td><td>seaside car park</td><td>A Echo, B Yin</td><td>two gates in a row before the block arrives, opened by B&#x27;s plate</td><td>success</td><td>9.08</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8j_beach_heldgate_chase</td><td>seaside car park</td><td>A TwinBlast, B Cheng Yi 02</td><td>held gate: open while B stands on the plate, shut by the block behind A</td><td>success</td><td>7.71</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8f_bridge_facing_gatechain</td><td>coastal bridge road</td><td>A Yin, B Cheng Yi 02</td><td>two-stage chain: a plate hold and a wall pull open the gates in turn</td><td>success</td><td>9.83</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8a_botb_gatechain</td><td>StackOBot valley</td><td>A Jua Lee, B Echo</td><td>gate chain on the valley map: B holds, A passes both stages</td><td>success</td><td>8.46</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8f_bridge_echelon_turns</td><td>coastal bridge road</td><td>A Echo, B Yin</td><td>staggered pens; plates pressed in turn (amber lamps) open both doors</td><td>success</td><td>9.13</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8f_beach_zipturns</td><td>seaside car park</td><td>A Jua Lee, B Yin</td><td>two diagonal lanes; alternating plate turns open both doors</td><td>success</td><td>9.58</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8h_bridge_apart_twinplate</td><td>coastal bridge road</td><td>A Yin, B Cheng Yi 02</td><td>two plates far apart; both held opens the end gates</td><td>success</td><td>10.08</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8k_beach_swap_twinplate</td><td>seaside car park</td><td>A Cheng Yi 02, B TwinBlast</td><td>both plates held, the gates open and the players trade sides</td><td>success</td><td>8.92</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8g_bridge_tpier_gangway</td><td>coastal bridge road</td><td>A Jua Lee, B Yin</td><td>B&#x27;s plate holds a gangway out; A walks across to the T-pier</td><td>success</td><td>9.42</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8k_botb_offset_gangway</td><td>StackOBot valley</td><td>A TwinBlast, B Jua Lee</td><td>offset piers: B&#x27;s plate extends A&#x27;s plank and he walks across</td><td>success</td><td>8.71</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8k_bridge_finale_relay</td><td>coastal bridge road</td><td>A Echo, B Jua Lee</td><td>relay hand-off, then a twin-plate finale gate that catches open</td><td>success</td><td>9.33</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+</table>
+<p>Overview grids are 2x2 (same frames): top left RGB, top right proxy box render, bottom left depth, bottom right segmentation. Only the first 8.0 s of each clip is training data.</p>
+<h2>NEW: crossed booms (coastal bridge)</h2>
+<figure><video controls preload="none" width="960" src="02-a82b9dbdcc39da08.mp4"></video><figcaption>r8i_bridge_crossed_barrier (NEW template, success): RGB from the 3 cameras (overview | follow A | follow B)</figcaption></figure>
+<figure><video controls preload="none" width="800" src="03-99eb020138dfc7c3.mp4"></video><figcaption>r8i_bridge_crossed_barrier (success): overview 2x2 RGB | proxy box / depth | segmentation</figcaption></figure>
+<figure><video controls preload="none" width="800" src="04-6cf985daa383f240.mp4"></video><figcaption>r8i_bridge_crossed_barrier__fail_skip (failure: A skips her pad, B&#x27;s boom stays down): 2x2</figcaption></figure>
+<h2>Chases (a block on rails as the timer)</h2>
+<figure><video controls preload="none" width="800" src="05-f4d25383c157e762.mp4"></video><figcaption>r8d_bridge_chase (success): the block run, overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="06-86a5c23b2ad2732c.mp4"></video><figcaption>r8g_beach_twogate_chase (success): two gates before the block, overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="07-be50a5001285dc8f.mp4"></video><figcaption>r8j_beach_heldgate_chase (success): a held gate shuts behind the runner, overview 2x2</figcaption></figure>
+<h2>Gate chains</h2>
+<figure><video controls preload="none" width="800" src="08-69203c8c8f9e02b7.mp4"></video><figcaption>r8f_bridge_facing_gatechain (success): two-stage gate chain, overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="09-076140aecbbf8502.mp4"></video><figcaption>r8a_botb_gatechain (success): gate chain in the StackOBot valley, overview 2x2</figcaption></figure>
+<h2>Turn lamps</h2>
+<figure><video controls preload="none" width="800" src="10-32970e789c7ab5f4.mp4"></video><figcaption>r8f_bridge_echelon_turns (success): staggered turn-lamp pens, overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="11-b39234d6d8f0412d.mp4"></video><figcaption>r8f_beach_zipturns (success): two diagonal turn-lamp lanes, overview 2x2</figcaption></figure>
+<h2>Twin plates</h2>
+<figure><video controls preload="none" width="800" src="12-a0ccc334c8161cce.mp4"></video><figcaption>r8h_bridge_apart_twinplate (success): plates far apart open the end gates, overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="13-d38798733f2e0cd4.mp4"></video><figcaption>r8k_beach_swap_twinplate (success): both plates held, they trade sides, overview 2x2</figcaption></figure>
+<h2>Walk-crossing gangways</h2>
+<figure><video controls preload="none" width="800" src="14-2428d24f2651dce4.mp4"></video><figcaption>r8g_bridge_tpier_gangway (success): a held gangway to the T-pier, walk crossing, 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="15-c7a1aa33531f6cb1.mp4"></video><figcaption>r8k_botb_offset_gangway (success): offset piers, a plate extends the plank, 2x2</figcaption></figure>
+<h2>Relay with a finale gate</h2>
+<figure><video controls preload="none" width="800" src="16-c3c1e3f884c5d36d.mp4"></video><figcaption>r8k_bridge_finale_relay (success): relay hand-off then a twin-plate finale gate, 2x2</figcaption></figure>
+<h2>Known issues</h2><ul class="bad">
+<li><b>Event text:</b> the detailed description of every clip still lists internal state names and can stop before the visible outcome; an offline text-only re-export is planned. The media do not change.</li>
+<li><b>Look-alike pairs:</b> Yin and Cheng Yi 02 both read as white-clothed women in the overview (r8f_bridge_facing_gatechain, r8h_bridge_apart_twinplate); new levels prefer contrasting pairs.</li>
+<li><b>Held / quarantined:</b> spring-launch climbs (a hand inside the terrace), jump gangways (landing foot slide), wall-press countdowns (a hand inside the wall; a calibrated offline reach check now runs before any render), and lever-release seesaws (the release starts 0.4 s before the hand touches the lever).</li></ul>
+</body></html>
