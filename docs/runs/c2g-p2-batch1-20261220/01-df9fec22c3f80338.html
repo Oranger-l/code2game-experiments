@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><title>P2 batch 1</title>
+<style>body{font-family:sans-serif;max-width:1000px;margin:auto;padding:1em}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #999;padding:4px}figure{margin:1em 0}.bad{color:#a40}.ok{color:#070}</style></head><body>
+<h1>Co-op level production round P2, batch 1 (frozen rc10b plugin)</h1>
+<p>P2 首批已验收片段：画面、各代理通道、深度、分割、相机与动作均通过自动 QA（含新的穿模、冻结滑行、动画速率检查）与人工目检。<b>文字描述中的事件列表仍有内部名称</b>（见“已知问题”），将离线重新导出文字；画面不变。</p>
+<p><b>Status (2026-12-20 04:50 PST):</b> P2 has 26 accepted clips so far (10 shown here, from 6 mechanism families on 2 maps), and 11 clips were rejected: 7 by the automatic checks (a hand inside a wall x3, a climb hand inside a terrace, proxy channels 1-2 frames behind RGB x2, a sideways knee) and 4 for a measured landing foot slide on the gangway jump. Every shown clip passed the logic scenario, the strict release check with no waivers, the proxy-alignment guard, camera framing / jump / drop checks, foot-slide, knee and bone-length checks, RGB exposure, and the export validator v2.9 (0 failures) including keypoint clipping, frozen glide and animation rate.</p>
+<h2>Clips shown</h2><table><tr><th>clip</th><th>map</th><th>players</th><th>interaction</th><th>branch</th><th>length (s)</th><th>frames + channels</th><th>event text</th></tr>
+<tr><td>r8e_bridge_turns</td><td>coastal bridge road</td><td>A Yin, B TwinBlast</td><td>turn lamps: each player steps on the plate whose amber lamp is lit; the row lamps turn green, the gates open, both walk through</td><td>success</td><td>9.42</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8e_bridge_turns__fail_order</td><td>coastal bridge road</td><td>A Yin, B TwinBlast</td><td>same course; a plate is pressed out of turn, the red lamp resets the row and the doors stay shut</td><td>failure</td><td>7.75</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8a_beach_gatechain</td><td>seaside car park</td><td>A TwinBlast, B Echo</td><td>two-stage gate chain: plates held in turn open gate 1 and gate 2; A passes while the second plate is held</td><td>success</td><td>9.00</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8a_beach_gatechain__fail_pass</td><td>seaside car park</td><td>A TwinBlast, B Echo</td><td>same chain; the holder steps off before A is through, the gate shuts in front of him</td><td>failure</td><td>9.21</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8e_bridge_crossturns</td><td>coastal bridge road</td><td>A Cheng Yi 02, B Jua Lee</td><td>crossed controls: B pulls a wall switch and A presses a plate in the right order; both gates open</td><td>success</td><td>9.50</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8e_bridge_crossturns__fail_twice</td><td>coastal bridge road</td><td>A Cheng Yi 02, B Jua Lee</td><td>same course; a control is used twice, the red lamp lights and the gates stay shut</td><td>failure</td><td>10.08</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8h_bridge_double_twingate</td><td>coastal bridge road</td><td>A Jua Lee, B Cheng Yi 02</td><td>double twin gate: both bolts must be pulled together; the two gates slide open with green lamps</td><td>success</td><td>9.13</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8h_bridge_double_twingate__fail_slow</td><td>coastal bridge road</td><td>A Jua Lee, B Cheng Yi 02</td><td>same gate; the second pull comes too late, the gates stay shut with red lamps</td><td>failure</td><td>9.13</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8b_beach_springclimb__fail_double</td><td>seaside car park</td><td>A Echo, B Cheng Yi 02</td><td>spring launch to a terrace; the launch is pressed twice and refused, nobody climbs</td><td>failure</td><td>9.08</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+<tr><td>r8c_beach_swap_gangway__fail_early</td><td>seaside car park</td><td>A Echo, B TwinBlast</td><td>gangway held out by a plate; the holder steps off early, the gangway retracts and B stops at the edge</td><td>failure</td><td>7.33</td><td class="ok">PASS</td><td class="bad">re-export pending</td></tr>
+</table>
+<p>The overview grids are 2x2 (same frames): top left RGB, top right proxy box render, bottom left depth, bottom right segmentation. Only the first 8.0 s of each clip is training data (one 8 s window); every decisive event happens inside it.</p>
+<h2>Turn lamps, success (coastal bridge)</h2>
+<figure><video controls preload="none" width="960" src="02-7b9a75c2dceb5357.mp4"></video><figcaption>r8e_bridge_turns (success): RGB from the 3 recorded cameras (overview | follow A | follow B)</figcaption></figure>
+<figure><video controls preload="none" width="800" src="03-09993b36a4cdb3fc.mp4"></video><figcaption>r8e_bridge_turns (success): overview 2x2 RGB | proxy box / depth | segmentation</figcaption></figure>
+<h2>Turn lamps, failure</h2>
+<figure><video controls preload="none" width="800" src="04-4df9b7ae409a8f0e.mp4"></video><figcaption>r8e_bridge_turns__fail_order (failure: plates pressed out of turn): overview 2x2</figcaption></figure>
+<h2>Two-stage gate chain (seaside car park)</h2>
+<figure><video controls preload="none" width="800" src="05-606e5e4aa3526182.mp4"></video><figcaption>r8a_beach_gatechain (success): overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="06-8ffef0d73d214dd3.mp4"></video><figcaption>r8a_beach_gatechain__fail_pass (failure: the holder leaves too early): overview 2x2</figcaption></figure>
+<h2>Crossed controls (coastal bridge)</h2>
+<figure><video controls preload="none" width="800" src="07-b90020fc9826ce01.mp4"></video><figcaption>r8e_bridge_crossturns (success): overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="08-56031b955b4f0e69.mp4"></video><figcaption>r8e_bridge_crossturns__fail_twice (failure: a switch pressed twice): overview 2x2</figcaption></figure>
+<h2>Double twin gate (coastal bridge)</h2>
+<figure><video controls preload="none" width="800" src="09-f3b80b1b32dd6458.mp4"></video><figcaption>r8h_bridge_double_twingate (success): overview 2x2</figcaption></figure>
+<figure><video controls preload="none" width="800" src="10-0baba82ef77997a3.mp4"></video><figcaption>r8h_bridge_double_twingate__fail_slow (failure: the second pull comes too late): overview 2x2</figcaption></figure>
+<h2>Spring launch, failure branch (seaside car park)</h2>
+<figure><video controls preload="none" width="800" src="11-f123a71523f70f3f.mp4"></video><figcaption>r8b_beach_springclimb__fail_double (failure branch, no climb played): overview 2x2</figcaption></figure>
+<h2>Retracting gangway, failure branch (seaside car park)</h2>
+<figure><video controls preload="none" width="800" src="12-5196b18fb4cd10a6.mp4"></video><figcaption>r8c_beach_swap_gangway__fail_early (failure: the holder steps off, the gangway retracts): 2x2</figcaption></figure>
+<h2>Known issues</h2><ul class="bad">
+<li><b>Event text:</b> the detailed description of every P1 and P2 clip lists internal state names (e.g. "turn w1 on", "mover started (w1 plate)") instead of the visible events, and it stops after 16 entries, so the visible outcome can be missing. A fix that narrates only visible events by object name is in progress; every accepted clip then gets an offline text-only re-export and re-validation. The media shown here do not change.</li>
+<li><b>Rejected, not shown:</b> the spring-launch success climb (a hand 20 cm inside the terrace; the climb is quarantined until its path is re-fitted), the gangway jump clips (a landing foot slides about 25 cm), the first countdown level (a hand 8 cm inside a wall), two twin-plate failure clips (proxy channels 1-2 frames behind RGB in one view) and one failure clip with a sideways knee.</li>
+<li><b>Maps:</b> a Swiss alpine meadow and a temple hall are qualified; levels there are being designed. The temple overview is very dark, so temple levels must use lit areas.</li></ul>
+</body></html>

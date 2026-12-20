@@ -1,7 +1,122 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T00:22:04.484892Z",
+  "updated_at": "2026-12-20T12:51:11.976574Z",
   "experiments": [
+    {
+      "id": "c2g-p2-batch1-20261220",
+      "title": "Co-op levels, production round P2 batch 1: accepted clips from 6 mechanism families (event text being re-exported)",
+      "description": "First P2 production batch of the co-op level pipeline on the frozen rc10b plugin: turn lamps, a two-stage gate chain, crossed controls, a double twin gate, a spring launch and a retracting gangway on a coastal bridge and a seaside car park, success and failure branches. All shown clips passed the automatic checks (incl. keypoint clipping, frozen glide and animation rate) and a human eye check. Known issue: the event list in the text descriptions uses internal names and is being re-exported; the media do not change.",
+      "tags": [
+        "code2game",
+        "coop-level",
+        "production",
+        "p2",
+        "rgb",
+        "proxy",
+        "multi-channel",
+        "qa",
+        "rc10b"
+      ],
+      "metrics": {
+        "clips_accepted_p2": 26,
+        "clips_shown": 10,
+        "clips_rejected": 11,
+        "mechanism_families_shown": 6,
+        "maps_shown": 2,
+        "failure_branch_clips_shown": 6,
+        "clip_length_min_s": 7.33,
+        "clip_length_max_s": 10.08,
+        "validator_failures_shown": 0,
+        "waivers": 0
+      },
+      "created_at": "2026-12-20T12:51:11.976574Z",
+      "assets": [
+        {
+          "path": "runs/c2g-p2-batch1-20261220/01-df9fec22c3f80338.html",
+          "kind": "html",
+          "label": "P2 batch 1 page: status, clip table, videos, known issues",
+          "bytes": 8375,
+          "sha256": "df9fec22c3f803387f888c3a965d390b46b6af86ef05ac6cca83154a84b5d45d"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/02-7b9a75c2dceb5357.mp4",
+          "kind": "video",
+          "label": "r8e_bridge_turns (success): RGB from the 3 recorded cameras (overview | follow A | follow B)",
+          "bytes": 254756,
+          "sha256": "7b9a75c2dceb5357de1730659ac032cf4188031e873f98fbe780ceb0bcaba7a2"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/03-09993b36a4cdb3fc.mp4",
+          "kind": "video",
+          "label": "r8e_bridge_turns (success): overview 2x2 RGB | proxy box / depth | segmentation",
+          "bytes": 98777,
+          "sha256": "09993b36a4cdb3fc772069130c9a8326b49c36df9fc307bb56f2bf150b7070c8"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/04-4df9b7ae409a8f0e.mp4",
+          "kind": "video",
+          "label": "r8e_bridge_turns__fail_order (failure: plates pressed out of turn): overview 2x2",
+          "bytes": 84163,
+          "sha256": "4df9b7ae409a8f0ece1fb0daef39d181154cb1c85882b20e79ef0509d033273e"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/05-606e5e4aa3526182.mp4",
+          "kind": "video",
+          "label": "r8a_beach_gatechain (success): overview 2x2",
+          "bytes": 89124,
+          "sha256": "606e5e4aa35261822a8a39afc40e0daf9f96dc2e25cd484f90e5147d5aa082df"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/06-8ffef0d73d214dd3.mp4",
+          "kind": "video",
+          "label": "r8a_beach_gatechain__fail_pass (failure: the holder leaves too early): overview 2x2",
+          "bytes": 89926,
+          "sha256": "8ffef0d73d214dd3f23b4f5313edd54fe525369874ef6a9fd94dd67fc3f86c38"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/07-b90020fc9826ce01.mp4",
+          "kind": "video",
+          "label": "r8e_bridge_crossturns (success): overview 2x2",
+          "bytes": 90932,
+          "sha256": "b90020fc9826ce0186e471e5706ff96c4d74f984e13d22eb2f3e9dce15b3a9ff"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/08-56031b955b4f0e69.mp4",
+          "kind": "video",
+          "label": "r8e_bridge_crossturns__fail_twice (failure: a switch pressed twice): overview 2x2",
+          "bytes": 85687,
+          "sha256": "56031b955b4f0e6965d3543f7611814fce42f9d958a9da3ccf494c1cd9ef5646"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/09-f3b80b1b32dd6458.mp4",
+          "kind": "video",
+          "label": "r8h_bridge_double_twingate (success): overview 2x2",
+          "bytes": 82312,
+          "sha256": "f3b80b1b32dd6458037f9ca38ef5bdd95b02809386d76876b76d6f344f106382"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/10-0baba82ef77997a3.mp4",
+          "kind": "video",
+          "label": "r8h_bridge_double_twingate__fail_slow (failure: the second pull comes too late): overview 2x2",
+          "bytes": 67554,
+          "sha256": "0baba82ef77997a3b4383e3cf3e35b9b1e31886dd51b4b1898dd59ffac7990f3"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/11-f123a71523f70f3f.mp4",
+          "kind": "video",
+          "label": "r8b_beach_springclimb__fail_double (failure branch, no climb played): overview 2x2",
+          "bytes": 66366,
+          "sha256": "f123a71523f70f3ffbeb89940b46c672519f6b66cd796e9124e9ae1d11d03c4e"
+        },
+        {
+          "path": "runs/c2g-p2-batch1-20261220/12-5196b18fb4cd10a6.mp4",
+          "kind": "video",
+          "label": "r8c_beach_swap_gangway__fail_early (failure: the holder steps off, the gangway retracts): 2x2",
+          "bytes": 69621,
+          "sha256": "5196b18fb4cd10a60c4ec15875ae7b4cd21b28b6ac908c1a82d6a71c33a863b8"
+        }
+      ]
+    },
     {
       "id": "c2g-p1-batch1-20261219",
       "title": "Co-op levels, production round P1 batch 1: RGB, proxy and training channels (text being corrected)",
