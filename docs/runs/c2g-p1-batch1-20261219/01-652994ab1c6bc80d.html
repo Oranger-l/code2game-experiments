@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>P1 batch 1</title>
+<style>body{font-family:sans-serif;max-width:1000px;margin:auto;padding:1em}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #999;padding:4px}figure{margin:1em 0}.bad{color:#b00}.ok{color:#070}</style></head><body>
+<h1>Co-op level production round P1, batch 1 (frozen rc10b plugin)</h1>
+<p>首批 P1 生产片段：画面与各训练通道已通过自动 QA 与目检；<b>外观文字通道正在修正</b>（见“已知问题”），修正并重新验证之前不计入有效产量。</p>
+<p><b>Status:</b> 8 clips have valid frames and channels (RGB, proxy styles, depth, segmentation, instance masks, skeleton keypoints, logic). <b>0 count as fully valid yet</b>: their appearance text is being corrected (see known issues) and is re-exported offline before they count; the media do not change. 5 of the 8 are shown here.</p>
+<h2>Clips shown</h2><table><tr><th>clip</th><th>map</th><th>players</th><th>interaction</th><th>branch</th><th>length (s)</th><th>frames + channels</th><th>text</th></tr>
+<tr><td>r7a_botb_lockgate</td><td>StackOBot desert valley</td><td>A Jua Lee, B Cheng Yi 02</td><td>two-person gate: B holds a counterweight plate down, A draws the bolt, the gate slides open, A walks through</td><td>success</td><td>9.21</td><td class="ok">PASS</td><td class="bad">being corrected</td></tr>
+<tr><td>r7a_botb_lockgate__fail_early</td><td>StackOBot desert valley</td><td>A Jua Lee, B Cheng Yi 02</td><td>same gate; the plate is not held, the gate stays locked and both end at the closed gate</td><td>failure (diverges at 2.83 s)</td><td>8.75</td><td class="ok">PASS</td><td class="bad">being corrected</td></tr>
+<tr><td>r7a_beach_twingate</td><td>seaside car park</td><td>A Cheng Yi 02, B Jua Lee</td><td>twin gates: each player draws the bolt of one gate, both open, they walk through side by side</td><td>success</td><td>9.83</td><td class="ok">PASS</td><td class="bad">being corrected</td></tr>
+<tr><td>r7a_beach_lockgate__fail_early</td><td>seaside car park</td><td>A Cheng Yi 02, B Echo</td><td>two-person gate; the plate holder steps off early, the gate stays locked</td><td>failure (diverges at 2.96 s)</td><td>8.88</td><td class="ok">PASS</td><td class="bad">being corrected</td></tr>
+<tr><td>r7a_bridge_barrier_gate</td><td>coastal bridge road</td><td>Cheng Yi 02 (solo)</td><td>sensor pad: light turns green, the barrier arm lifts, she walks under it, it closes behind her</td><td>success</td><td>9.54</td><td class="ok">PASS</td><td class="bad">being corrected</td></tr>
+</table>
+<p>Frames + channels PASS means: logic scenario passed; release check complete with no waivers (strict mode); proxy alignment guard, camera framing / jump / drop checks, foot-slide, knee and bone-length checks clean; RGB exposure check OK; export validator 0 failures. The overview grids are 2x2: top left RGB, top right proxy box render, bottom left depth, bottom right segmentation (same frames).</p>
+<h2>Two-person gate, success (StackOBot valley)</h2>
+<figure><video controls preload="none" width="960" src="03-75a39bad0a951885.mp4"></video><figcaption>r7a_botb_lockgate (success): RGB from the 3 recorded cameras (overview | follow A | follow B)</figcaption></figure>
+<figure><video controls preload="none" width="960" src="04-50f03cf281b915ed.mp4"></video><figcaption>botb_lockgate success, follow cam A, 8 s training window: RGB | graybox | near depth / semantic | instance mask | proxy</figcaption></figure>
+<figure><video controls preload="none" width="800" src="02-7dbbb0f4161a37fc.mp4"></video><figcaption>r7a_botb_lockgate (success): overview camera, 2x2 RGB | proxy box / depth | segmentation</figcaption></figure>
+<h2>Two-person gate, failure branch</h2>
+<figure><video controls preload="none" width="800" src="05-1d5fc0caf53c5e72.mp4"></video><figcaption>r7a_botb_lockgate__fail_early (failure branch): overview 2x2</figcaption></figure>
+<h2>Twin gates, success (seaside car park)</h2>
+<figure><video controls preload="none" width="800" src="06-4117066a51048f39.mp4"></video><figcaption>r7a_beach_twingate (success): overview 2x2</figcaption></figure>
+<h2>Two-person gate with Echo, failure branch (seaside car park)</h2>
+<figure><video controls preload="none" width="800" src="07-b92446c4924cdab3.mp4"></video><figcaption>r7a_beach_lockgate__fail_early (failure branch): overview 2x2</figcaption></figure>
+<h2>Barrier gate, solo (coastal bridge)</h2>
+<figure><video controls preload="none" width="800" src="08-11ce0258c16ca89b.mp4"></video><figcaption>r7a_bridge_barrier_gate (solo success): overview 2x2</figcaption></figure>
+<h2>Known issues</h2><ul class="bad">
+<li><b>Appearance text (blocking the count):</b> the skin cards of this plugin render dark hair and dark cloth much lighter than the real game renders (Cheng Yi 02: dark braid shown light blonde, dark leggings shown grey; Jua Lee: black hair shown silver grey; TwinBlast: dark hair shown blond; Echo matches). Today the appearance words were taken from those cards, so these clips describe the wrong hair and leggings colours. The words are being rewritten from in-game frames (2+ maps per character), then every clip gets an offline text re-export and re-validation.</li>
+<li><b>Skin cards:</b> the same wash-out makes the cards poor identity references; a fixed-exposure re-render and an automatic card-vs-game colour check are planned.</li>
+<li><b>Volume ceiling:</b> only 4 characters pass the walk / stand / station tests on this plugin (the male mannequin-skeleton characters skid at every landing with all three walk animations tried). With the rule that one pair appears in at most 2 levels, this round can reach about 28-30 clips; more needs more passing characters or a rule change.</li>
+<li><b>Excluded for now:</b> the palace and town maps (our engine hit GPU memory faults there), carried objects, running, and standing turns over 5 degrees.</li></ul>
+<h2>Card vs game</h2>
+<figure><img src="09-28b201e40b0f1d4f.jpg" width="960" alt="Known issue: Cheng Yi 02 skin card (front, back) vs the same character in a real render"><figcaption>Known issue: Cheng Yi 02 skin card (front, back) vs the same character in a real render</figcaption></figure>
+<figure><img src="10-9bb575235aeefd44.jpg" width="960" alt="Known issue: in-game Cheng Yi 02 and Jua Lee (enlarged) vs the Jua Lee skin card"><figcaption>Known issue: in-game Cheng Yi 02 and Jua Lee (enlarged) vs the Jua Lee skin card</figcaption></figure>
+</body></html>
