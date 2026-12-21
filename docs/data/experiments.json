@@ -1,7 +1,75 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T16:30:09.136578Z",
+  "updated_at": "2026-12-21T23:39:08.628471Z",
   "experiments": [
+    {
+      "id": "c2g-p3-aftershock-proxy-20261221-v1",
+      "title": "Co-op levels P3, first complete level: Aftershock Street (castle map), happy path + fail_flail as full continuous proxy runs",
+      "description": "First complete multi-stage level of production round P3: Aftershock Street (r9b_castle_aftershock) on the castle map. Two players climb the castle town's only street to the open plaza under aftershocks and must get through before the leaning upper storey of the east row comes down into the street. Shown: the two accepted clips as full continuous runs, proxy passes only (no RGB): the happy path (39.2 s, 6 stages, level complete) and the failure fail_flail (28.1 s, A is struck by a swinging rafter).\nGoal: reach the open plaza at the top of the street before the leaning storey comes down; the level completes once the storey is down and both players are on the plaza (37.7 s).\nStages: (1) quake, 0.5 s: the street shakes and the stone lantern at the west kerb topples over; (2) timber 1 shored, 8.9 s: A stands on a counterweight board so a fallen timber rises, B walks under it onto the shore lever and the shore post rises beneath the timber; (3) timber 2 handover, 16.5 s: B holds the south shore lever for A, then A holds the north lever for B; (4) one shock, two beams, 31.5 s: the second aftershock yanks a hanging timber up and they walk under it during the shock, then they wait for two swinging broken rafters to settle and cross behind them onto the plaza; (5) collapse, 35.9 s: the east row's upper storey tips over and comes down into the street; (6) level complete, 37.7 s.\nRole swaps: at timber 1 A is the anchor on the board and B the runner who walks under onto the shore lever, so the shore post rises beneath the timber; at timber 2 the roles swap inside the stage (the first one through holds for the second); at the hanging timber and the rafters both act together and the timing is the puzzle: the shock that makes the rafters deadly is the only thing that lifts the hanging timber.\nWhat fails: in fail_flail A does not wait for the rafters to settle. She stops beneath the inn-side rafter while it still swings and is struck at 21.75 s (the kill fires 1 frame after the first visible contact); B is not hit and the level is not completed. Everything before the second aftershock (19.0 s) is the same as in the happy run.\nPlayers: A is a young woman with black hair in two buns with red ornaments, in a short red qipao with a gold dragon pattern and red heels; B is a woman with long dark beaded braids under a gold headband, wrapped in pale bandages with armour plates at the shoulders and hips, wearing high heels. In the proxies A is orange and B cyan; in the mid proxy the moving level props (timbers, rafters, the falling storey) are orange too.\nVideos: each frame is a 2x2 of the overview, A's and B's follow cameras (mid proxy pass) and the overview's depth (bare pass), 24 fps, with a bar showing the run time and the six stages. The level card page lists every stage, who does what and the failure timeline.\nChecks: both clips passed the release checks, the export validator (39 checks passed, 0 failed, each) and a visual check of the key frames on contact sheets. The happy run was first held by a validator version-matching defect (fixed) and then accepted on the same render. Motion is walking only (200 cm/s); every hold is a stand-on.",
+      "tags": [
+        "code2game",
+        "coop-level",
+        "production",
+        "p3",
+        "complete-level",
+        "proxy",
+        "proxy-only",
+        "castle",
+        "qa",
+        "rc10b"
+      ],
+      "metrics": {
+        "clips_shown": 2,
+        "stages": 6,
+        "happy_length_s": 39.21,
+        "fail_flail_length_s": 28.08,
+        "t_quake_s": 0.5,
+        "t_timber1_shored_s": 8.875,
+        "t_timber2_handover_s": 16.5,
+        "t_both_up_s": 31.458,
+        "t_collapse_s": 35.875,
+        "t_level_complete_s": 37.708,
+        "fail_flail_t_death_s": 21.75,
+        "fail_flail_kill_after_contact_frames": 1,
+        "aftershocks_before_collapse": 2,
+        "validator_checks_passed_per_clip": 39,
+        "validator_failures": 0,
+        "walk_speed_cms": 200,
+        "views": 3,
+        "fps": 24
+      },
+      "created_at": "2026-12-21T23:39:08.628471Z",
+      "assets": [
+        {
+          "path": "runs/c2g-p3-aftershock-proxy-20261221-v1/01-d66c7b64f4d6bf73.html",
+          "kind": "html",
+          "label": "Level card: goal, 6 stages, role swaps, what fails in fail_flail, timeline (proxy only)",
+          "bytes": 8694,
+          "sha256": "d66c7b64f4d6bf73bdbab4fcc806b9656da94aa9e31e0ca26d66ce29ec8f3ff2"
+        },
+        {
+          "path": "runs/c2g-p3-aftershock-proxy-20261221-v1/02-3ba396f18b0e3930.mp4",
+          "kind": "video",
+          "label": "Happy path, full continuous run (39.2 s): overview | follow A / follow B | depth, proxy",
+          "bytes": 2673220,
+          "sha256": "3ba396f18b0e3930706c027f2ed7bfcf761a7745ca5b40921b6cf51bcedee739"
+        },
+        {
+          "path": "runs/c2g-p3-aftershock-proxy-20261221-v1/03-e3bd336b5a136538.mp4",
+          "kind": "video",
+          "label": "fail_flail, full continuous run (28.1 s): A struck by a swinging rafter at 21.75 s, proxy",
+          "bytes": 1915412,
+          "sha256": "e3bd336b5a1365381f93cc3e269ddb870dab20edbcc1cd18fb5f2f22436fcec9"
+        },
+        {
+          "path": "runs/c2g-p3-aftershock-proxy-20261221-v1/04-dcaf8a2cd19fe7ec.jpg",
+          "kind": "image",
+          "label": "Stage moments: proxy frames of both runs",
+          "bytes": 284723,
+          "sha256": "dcaf8a2cd19fe7ecbae8da5d5b6adedd6057673580e2e6bbc7491a2dc79de6c0"
+        }
+      ]
+    },
     {
       "id": "c2g-p2-batch2-20261220",
       "title": "Co-op levels, production round P2 batch 2: 14 accepted clips incl. the new crossed-booms mechanism",

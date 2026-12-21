@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Aftershock Street: level card</title>
+<style>body{font-family:sans-serif;max-width:1000px;margin:auto;padding:1em;line-height:1.45;color:#111;background:#fff}table{border-collapse:collapse;font-size:13px;width:100%;margin:.5em 0}td,th{border:1px solid #999;padding:4px 6px;vertical-align:top;text-align:left}th{background:#eee}.ok{color:#070;font-weight:bold}.bad{color:#a40;font-weight:bold}figure{margin:1em 0}figcaption{font-size:13px;color:#444}video,img{max-width:100%;background:#000}.note{font-size:13px;color:#444}</style></head><body>
+<h1>Aftershock Street: a complete co-op level (production round P3), proxy runs</h1>
+<p>P3 第一个完整关卡「余震街」（城堡地图）：余震不断，两名玩家沿城下町唯一的上坡街道走向顶端的开阔广场，必须在东侧排屋倾斜的上层楼体倒入街道之前通过。本页展示两段已验收片段的完整连续 Proxy 画面（无 RGB）：成功路线（39.2 秒，6 个阶段，关卡完成）与失败分支 fail_flail（28.1 秒，A 在仍在摆动的断椽下被击中）。</p>
+<p><b>Status (2026-12-21):</b> both clips are accepted: the export validator passed 39 checks with 0 failures for each clip, followed by a visual check of the key frames on contact sheets. <b>Proxy only:</b> every frame in this entry (videos, still, posters) comes from the proxy passes (mid proxy and the bare pass depth); there is no RGB.</p>
+<h2>The level</h2>
+<table>
+<tr><th>level</th><td>r9b_castle_aftershock, "Aftershock Street", a complete multi-stage level (one run = 6 stages)</td></tr>
+<tr><th>map</th><td>castle map: the town's only street, which climbs about 49 m (4.4 m up) from the lower town to the open plaza, between the inn (west) and the east row of houses</td></tr>
+<tr><th>goal</th><td>reach the open plaza at the top of the street before the leaning upper storey of the east row comes down; the level completes once the storey is down and both players are on the plaza</td></tr>
+<tr><th>player A</th><td>a young woman with black hair in two buns with red ornaments, in a short red qipao with a gold dragon pattern and red heels (orange in the proxies)</td></tr>
+<tr><th>player B</th><td>a woman with long dark beaded braids under a gold headband, wrapped in pale bandages with armour plates at the shoulders and hips, wearing high heels (cyan in the proxies)</td></tr>
+<tr><th>motion</th><td>walking at 200 cm/s on straight lines and measured arcs; every hold is standing on a board or lever (no presses, carries, jumps, climbs or runs in this level)</td></tr>
+<tr><th>hazards</th><td>scripted aftershocks, triggered by the players' progress, each with a 0.8 s rumble before the jolt: the first while B is under the first timber, the second once both wait at the hanging timber, the collapse 2 s after B reaches the plaza</td></tr>
+</table>
+<h2>Stages (happy path)</h2>
+<table><tr><th>#</th><th>stage</th><th>what happens</th><th>A</th><th>B</th><th>done at</th></tr>
+<tr><td>1</td><td>quake</td><td>The main shock: the street shakes and the stone lantern at the street's west kerb topples over while both walk at the foot of the street.</td><td>walks up</td><td>walks up</td><td>0.50 s</td></tr>
+<tr><td>2</td><td>timber 1 shored</td><td>A fallen timber lies across the street. A stands on a counterweight board and the timber rises; B walks under it onto the shore lever and the shore post rises beneath the timber; A steps off, the timber stays up on its shore, and she follows. The first aftershock comes at 9.7 s.</td><td>anchor: stands on the board</td><td>runner: walks under onto the shore lever</td><td>8.88 s</td></tr>
+<tr><td>3</td><td>timber 2 handover</td><td>B steps onto the south shore lever and the second fallen timber rises; A walks under it onto the north shore lever and holds it; B steps off and walks under; A steps off and the timber drops behind them.</td><td>walks under, then holds the north lever</td><td>holds the south lever, then walks under</td><td>16.50 s</td></tr>
+<tr><td>4</td><td>one shock, two beams</td><td>Both wait at a hanging timber. The second aftershock (19.0 s) yanks it up and they walk under it while the street shakes; the same shock swings two broken rafters across the street, so they stop until the rafters settle (23.7 s), cross behind them and walk onto the plaza.</td><td>waits, crosses during the shock, then after the rafters settle</td><td>the same</td><td>31.46 s</td></tr>
+<tr><td>5</td><td>collapse</td><td>Both are on the plaza; the east row's upper storey tips over and comes down into the street.</td><td>on the plaza</td><td>on the plaza</td><td>35.88 s</td></tr>
+<tr><td>6</td><td>level complete</td><td>The goal holds: the storey is down and both players are on the plaza.</td><td></td><td></td><td>37.71 s</td></tr>
+</table>
+<h2>Role swaps</h2>
+<ul><li>Timber 1: A is the anchor (her weight on the board holds the timber up) and B the runner, whose step onto the shore lever raises the shore post beneath the timber; the timber drops the moment A leaves the board unless the shore post is in.</li>
+<li>Timber 2: the roles swap inside the stage. Each lever is on one side of the timber, so the first one through holds for the second: B holds first (A walks under), then A holds (B walks under).</li>
+<li>Hanging timber and rafters: no holds; both act together and the timing is the puzzle. The aftershock that makes the rafters deadly is the only thing that lifts the hanging timber: go during the shock at the timber, go after it at the rafters.</li></ul>
+<h2>What fails: fail_flail</h2>
+<p>The same level with one changed decision: A does not wait for the rafters to settle. She stops beneath the inn-side rafter while it is still swinging and it swings down onto her. B is not hit. The level is not completed.</p>
+<table><tr><th>t</th><th>fail_flail</th></tr>
+<tr><td>0.50 s</td><td>quake, as in the happy run</td></tr>
+<tr><td>8.88 s</td><td>timber 1 shored, as in the happy run</td></tr>
+<tr><td>16.50 s</td><td>timber 2 handover done, as in the happy run</td></tr>
+<tr><td>19.04 s</td><td>the second aftershock: the hanging timber is yanked up and the two rafters start to swing</td></tr>
+<tr><td>19.25 s</td><td>A walks on under the hanging timber (in the happy run both go at 19.8 s) and on towards the swinging rafters</td></tr>
+<tr><td class="bad">21.75 s</td><td class="bad">A is struck by the inn-side rafter (the kill fires 1 frame after the first visible contact); from here A's follow-camera cell shows the overview camera</td></tr>
+<tr><td>23.67 s</td><td>the rafters settle</td></tr>
+<tr><td>28.08 s</td><td>the clip ends, 6.3 s after the death</td></tr></table>
+<h2>Videos: the full continuous runs</h2>
+<figure><video controls preload="none" width="960" src="02-3ba396f18b0e3930.mp4"></video><figcaption>Happy path, 39.21 s (941 frames, 24 fps), 2.5 MB.</figcaption></figure>
+<figure><video controls preload="none" width="960" src="03-e3bd336b5a136538.mp4"></video><figcaption>fail_flail, 28.08 s (674 frames, 24 fps), 1.8 MB.</figcaption></figure>
+<figure><img src="04-dcaf8a2cd19fe7ec.jpg" alt="stage moments, proxy frames" width="960"><figcaption>Stage moments: proxy frames of the two videos above.</figcaption></figure>
+<h2>How to read the proxy videos</h2>
+<ul><li>Each frame is a 2x2: top left the overview camera, top right A's follow camera, bottom left B's follow camera (all three the mid proxy pass), bottom right the overview's depth from the bare pass.</li>
+<li>A is drawn orange, B cyan; in the mid proxy the moving level props (the timbers, the rafters and the falling storey) are orange too. The bar on top shows the run time and the six stages: green = done, white outline = the stage in progress; in fail_flail a red bar marks the death.</li>
+<li>Times on this page are run times; frame n is shown at (n + 1) / 24 s.</li></ul>
+<h2>Checks and disclosure</h2>
+<ul><li>Both clips: accepted after the release checks, the export validator (39 checks passed, 0 failed) and a visual check of the key frames on contact sheets.</li>
+<li>The happy run was first held by the text check because the validator could not match a render made on an earlier level version (a validator defect, since fixed); it was then accepted on the same render.</li>
+<li>Both runs were rendered on the 12-21 level version; the current level files add an unused zone for a later failure variant and are gameplay-identical for these two runs.</li>
+<li>The timbers, boards, shore posts, the hanging timber and the rafters are kit props added for the level; the storey and the stone lantern are the map's own objects moved by the level.</li></ul>
+</body></html>
