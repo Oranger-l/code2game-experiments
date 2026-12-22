@@ -178,9 +178,142 @@
       return m ? h('p', null, h('strong', { text: `${m[1]}：` }), m[2]) : h('p', { text: p });
     });
   }
+  // Only known, reviewed renders have condition sheets. Keys are content digests,
+  // independent of gallery order, local paths, labels and the current UI language.
+  const refRun='c2g-ocbind-reference-20261222-v1';
+  const refKeys={
+    "n6a": "3a02151787401719adccb0c8b37049d9437c02ef412d97fced6d394de127f76f",
+    "n6bg": "5ee3b90bab3d02221b84753aeb2390cf6b1d73d388ea564ef4b7f2d7969c8235",
+    "n7a": "82dc84d59a31534c65dca9b08a9e61d90e54a89351c71fee92826ee1df825d13",
+    "n7bg": "635c5e30efd0d8ece54faadcba722a69301e592bc3f7882fa844928fb8e19d37",
+    "pa": "ea0784515329ae63c0757c8e3f5decd89b4bcf089114b27f5bc32552de724677",
+    "pb": "4791f722d406431e1ef61fad09b2b2b913ffc473d1a23ad01e1dcf83cc3bbac5",
+    "pbg": "23063d41c8fea192034327495ef1d28f72d158c1ec5c719eaf0b718f1b4d6635",
+    "turn": "56cd27c7e5dc3120870d388fdc01a2cb248cbc9f8af103a8737409dc2610ec56",
+    "c3a": "aa076a681731687936ff8ffd7edd36c52a14a51a603f6533b437f0e407073bfd",
+    "c3b": "f5af39b77fa6e649252c3f5e546004a461c8376e1ff12d6a63ea243ab3d0ee49",
+    "c3bg": "ea3f664e093a72600667e7fc1f1249c10c19f9dcce27e359fca92d000aad0fcb",
+    "c4a": "8b3e754fc65c059810d062ed054fd45e238b0941e4645a3991845f0d679d6f5b",
+    "c4bg": "fb880710223d398ab94f7473e9417a4f8297268861d60a23f4f967ec31e95567",
+    "c5a": "bcf9eef77dee726b3b2b38907b566d30cae3dcec94da858d70f424a104a325cf",
+    "c5bg": "ca106d50de949c2cc920b0774f1fa2638a27b16e8297b13096a56b043c212a0a"
+};
+  const refRecipes={
+    "3ff86ab038857bf897dd984809a4a7d1c9e2b255352c94eb588edcfedb227965": "snow",
+    "2bff674d02674c0dc4d104bfd42801e4693a6034625735bb439364a0ea61d0d5": "snow",
+    "5c6354b807f7c35d39f39069ee479903a036aac87f608c2fa8b8f1aa4828fa54": "bridge",
+    "af6e02a11ec64d678a5980fe7d153128e35b146073104a55199c68125eb14ea1": "bridge",
+    "e0dea284a3385fe0d967402107b97b96041bff14ffcc71cda252da51a57ae72c": "palace",
+    "ffadf5e42d27efb4fa86e9b76092aa4c9e4e4ddc8ef9300667ea1db71d5b4c61": "follow",
+    "4512af3f0b970522480aea8b854845c0eb8ab5879709eea8af9d9833df49b6ec": "turn",
+    "3259e237f426aed14d054ebf4bdaa5a852f781ce3b68be3192b3ef896e0614fb": "ftPalace",
+    "f8f958d0e018ffe7f3d97eda47b97c416aee4d6ec481e47181b4b081440abaa6": "turn",
+    "f547dca89753d090d3e88990b8381941d416f3237569b7567d7258f4251efb2e": "ftMirror",
+    "5161b533bbbae2dfe2dde6f30a250be36da7b38a8f61ec27b97237c4a41f4e0d": "ftTemple",
+    "56df53261118c180440d54673f3faeb2ed34265150a7390efdef277e753c4476": "ftTown",
+    "d0a1f95b42575b31e54bdea8921579480f4b4aa62faea7d2fa0bde771c8cf9a4": "mvpGlobal",
+    "e6cdff69cbdfa555045a90faf8dc8c13c71b1923842439e3d28d3069f7534448": "mvpFollow",
+    "caf3ebc0713f66cc0d354a446a1440cf165fe66de38622e3bb5496c784500f9e": "turnMvp",
+    "f618933089c617870a4a13f109f812dcf0370ff0dfab6f5bcc1ab3fd5e848f8c": "turntable"
+};
+  function bindReferences(a,video,aside) {
+    const kind=refRecipes[a.sha256];
+    const album=state.runs.find(r=>r.id===refRun);
+    if (!kind || !album || a.kind!=='video') return;
+    const paths=new Map(assetsOf(album).filter(x=>x.kind==='image').map(x=>[x.sha256,x.path]));
+    const url=id=>paths.get(refKeys[id]);
+    if (!Object.keys(refKeys).every(url)) return;
+
+    const sequence={
+      ftPalace:['原始配对','交换路由','交换参考图','跟拍 B'],
+      ftMirror:['原始配对','交换路由','交换参考图','跟拍 B'],
+      ftTemple:['全景','跟拍 A'], ftTown:['单图 · 行走','四视图 · 转身']
+    }[kind];
+    const angles=['0°','90°','180°','270°'];
+    const rail=h('div',{class:'ref-rail'}), slot=h('div',{class:'ref-slot'});
+    const small=h('span',{text:'点图放大'});
+    const top=h('div',{class:'ref-head'},h('b',{text:'Reference'}),small);
+    aside.replaceChildren(top,slot,rail);
+    aside.hidden=false;
+    const detail=(key,title)=>{
+      const played=!video.paused;
+      video.pause();
+      const dialog=h('dialog',{class:'ref-lightbox','aria-label':title});
+      const close=h('button',{type:'button',text:'关闭 ×',onclick:()=>dialog.close()});
+      dialog.append(h('div',{class:'ref-lighttitle'},h('b',{text:title}),close),h('img',{src:url(key),alt:title}));
+      dialog.addEventListener('keydown',e=>e.stopPropagation());
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+      dialog.addEventListener('close',()=>{dialog.remove();if(played && video.isConnected) video.play().catch(()=>{})},{once:true});
+      document.body.append(dialog); dialog.showModal();
+    };
+    const tile=(key,label,multi=false)=>{
+      const caption=multi ? label+' · '+angles.join('  /  '):label;
+      return h('button',{type:'button',class:'ref-pic'+(multi?' ref-four':''),title:caption+' · 点击放大',
+        'aria-label':'放大 '+caption,onclick:()=>detail(key,caption)},
+        h('span',{class:'ref-name',text:label}),h('img',{src:url(key),alt:caption}),
+        multi?h('div',{class:'ref-yaws'},angles.map(v=>h('span',{text:v}))):null);
+    };
+    // For simultaneous contrasts the user selects a column without seeking.
+    let selected=0;
+    const columns=kind==='palace'?['左 · 原始','中 · 换路由','右 · 换图']:kind==='mvpFollow'?['常规组','右下 · 换路由']:null;
+    if (columns) columns.forEach((label,i)=>rail.append(h('button',{type:'button',text:label,
+      onclick:()=>{selected=i;sync()}})));
+    const len=158/24;
+    if (sequence) sequence.forEach((label,i)=>rail.append(h('button',{type:'button',text:label,
+      title:'跳至 '+(i*len).toFixed(2)+' 秒',onclick:()=>{video.currentTime=i*len+.01;sync()}})));
+    let last=-1;
+    function sync(){
+      // The compact LoRA clips use 79 frames at 12 Hz per comparison.
+      const idx=sequence?Math.min(sequence.length-1,Math.floor((video.currentTime+1e-5)/len)):selected;
+      if (idx===last || !aside.contains(slot)) return;
+      last=idx;
+      Array.from(rail.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+      let cards=[],hint='';
+      const pair=(x,y,bg)=>{cards=[tile(x,'角色 A'),tile(y,'角色 B'),tile(bg,'背景')]};
+      if (kind==='snow') {
+        cards=[tile('n6a','A · Greystone',true),tile('n6bg','背景 · 全景')];
+        hint='Mid 与 Bare 使用相同的四视图。';
+      } else if (kind==='bridge') {
+        cards=[tile('n7a','A · Quantum'),tile('n7bg','背景 · A 机位')];
+        hint='人物只输入正面图。对照背部的背包和衣着。';
+      } else if (kind==='turntable') {
+        cards=[tile('turn','Aegis-IV · 四视图',true)];
+        hint='转台展示参考资产本身。';
+      } else if (['turn','turnMvp'].includes(kind)) {
+        cards=[tile('turn','角色 A · Aegis-IV',true),tile('pa','角色 B'),tile('pbg','背景')];
+        hint=kind==='turnMvp'?'单视图对照只用 0°。留意 A 转身后的披风。':'看 A 的品红披风是否误画到 B 身上。';
+      } else if (columns) {
+        pair(idx?'pb':'pa',idx?'pa':'pb','pbg');
+        hint=kind==='palace'?['左栏目标为 A 红、B 蓝。选栏查看期望配对。','中栏只交换绑定路由，输入图片顺序不变。','右栏交换输入图片，目标为 A 蓝、B 红。'][idx]
+          :idx?'右下角将两张图分配给对方。':'其余使用图片的栏位保持常规配对。';
+      } else if (kind==='ftTemple' || kind==='ftTown') {
+        const town=kind==='ftTown',turn=town && idx===1;
+        cards=[tile(turn?'turn':town?'c5a':'c4a',turn?'角色 A · Aegis-IV':'角色 A',turn),tile(town?'c5bg':'c4bg','背景')];
+        hint=turn?'本段改用四个方向的盔甲图。':'背景参考保持不变。';
+      } else if (kind==='ftMirror' || kind==='ftPalace') {
+        const k=kind==='ftMirror'?'c3':'p', swapped=(idx===1 || idx===2);
+        pair(k+(swapped?'b':'a'), k+(swapped?'a':'b'), k+'bg');
+        hint=['当前显示原始配对。','显示交换后的目标。Zing 列沿用原配对。','两张人物输入图对调，文本不变。','跟随 B，恢复原始配对。'][idx];
+      } else {
+        pair('pa','pb','pbg');
+        hint=kind==='follow'?'跟拍 B。背景参考来自全景机位。':'按原始 A、B 配对。纯文本对照不使用图片。';
+      }
+      slot.replaceChildren(h('div',{class:'ref-grid'+(cards.length===3?' three':'')},cards),h('p',{text:hint}));
+    }
+    sync();
+    if (sequence) {
+      video.addEventListener('seeking',sync);video.addEventListener('timeupdate',sync);
+      if(video.requestVideoFrameCallback) {
+        const tick=()=>{if (video.isConnected && aside.contains(slot)) {sync();video.requestVideoFrameCallback(tick)}};
+        video.requestVideoFrameCallback(tick);
+      }
+    }
+  }
+
   function renderDetail(run) {
     const assets = assetsOf(run);
     const stageMedia = h('div', { class: 'stage-media' });
+    const refs=h('aside',{class:'refs',hidden:true,'aria-label':'参考图与目标角色'});
     const caption = h('figcaption', { class: 'stage-caption' });
     const strip = h('ol', { class: 'strip', 'aria-label': '全部素材' });
     let current = 0;
@@ -194,6 +327,8 @@
       if (a.kind === 'video') node.addEventListener('unplayable', () => node.replaceWith(h('div', { class: 'media-ph' },
         '当前浏览器无法播放此视频（H.264 MP4）。', h('br'), h('a', { href: a.path, target: '_blank', rel: 'noopener noreferrer', text: '打开原始文件 ↗' }))), { once: true });
       stageMedia.replaceChildren(node);
+      refs.replaceChildren(); refs.hidden=true;
+      if (a.kind==='video') bindReferences(a,node,refs);
       const nav = assets.length > 1 ? h('span', { class: 'stage-nav' },
         h('button', { type: 'button', 'aria-label': '上一个素材', title: '上一个（←）', onclick: () => show(current - 1), text: '‹' }),
         h('button', { type: 'button', 'aria-label': '下一个素材', title: '下一个（→）', onclick: () => show(current + 1), text: '›' })) : null;
@@ -221,7 +356,11 @@
     const view = [
       h('a', { class: 'back', href: '#', text: '← 全部实验' }),
       h('header', { class: 'detail-head' }, meta(run, [h('code', { class: 'run-id', text: run.id }), copy]), title, tagList(run.tags)),
-      h('figure', { class: 'stage' }, stageMedia, caption),
+      run.id===refRun ? h('nav',{class:'ref-jumps','aria-label':'关联视频'},
+        h('a',{href:'#c2g-ocbind-rope-20261222-stage0-v2',text:'观看 v2 视频 ↗'}),
+        h('a',{href:'#c2g-ocbind-rope-lora-ft-20261215-v1',text:'查看 LoRA 微调 ↗'}),
+        h('a',{href:'#c2g-ocbind-rope-mvp-20261214-v1',text:'查看原型 ↗'})) : null,
+      h('figure', { class: 'stage' }, h('div',{class:'stage-flex'},stageMedia,refs), caption),
       assets.length > 1 ? strip : null,
       h('div', { class: 'info' },
         h('section', { class: 'desc' }, h('h2', { text: '实验说明' }), descBlock(run.description)),
