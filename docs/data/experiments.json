@@ -1,7 +1,129 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T11:59:11.902743Z",
+  "updated_at": "2026-12-22T12:28:07.679619Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-reference-20261222-v1",
+      "title": "OC-BindRoPE · 人物与背景参考图册",
+      "description": "在 OC-BindRoPE 的视频页，播放器旁会显示对应的 Reference。点击图片可放大。\n四视图依次为 0°、90°、180°、270°。雪山用四视图，桥梁只用正面图。宫殿和灯笼镇的转身测试共用一套盔甲。\n图册仅展示输入的压缩预览，实际绑定以视频当前片段的 A、B 标签为准。",
+      "tags": [
+        "OC-BindRoPE",
+        "Reference",
+        "SolarRenderer"
+      ],
+      "metrics": {
+        "参考图组": 15,
+        "关联视频": 16
+      },
+      "created_at": "2026-12-22T12:28:07.679619Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/01-3a02151787401719.webp",
+          "kind": "image",
+          "label": "雪山 · A · Greystone 四视图",
+          "bytes": 36310,
+          "sha256": "3a02151787401719adccb0c8b37049d9437c02ef412d97fced6d394de127f76f"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/02-5ee3b90bab3d0222.webp",
+          "kind": "image",
+          "label": "雪山 · 全景背景",
+          "bytes": 30324,
+          "sha256": "5ee3b90bab3d02221b84753aeb2390cf6b1d73d388ea564ef4b7f2d7969c8235"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/03-82dc84d59a31534c.webp",
+          "kind": "image",
+          "label": "桥梁 · A · Quantum 正面",
+          "bytes": 4788,
+          "sha256": "82dc84d59a31534c65dca9b08a9e61d90e54a89351c71fee92826ee1df825d13"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/04-635c5e30efd0d8ec.webp",
+          "kind": "image",
+          "label": "桥梁 · A 机位背景",
+          "bytes": 10032,
+          "sha256": "635c5e30efd0d8ece54faadcba722a69301e592bc3f7882fa844928fb8e19d37"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/05-ea0784515329ae63.webp",
+          "kind": "image",
+          "label": "宫殿 · 红金角色",
+          "bytes": 9942,
+          "sha256": "ea0784515329ae63c0757c8e3f5decd89b4bcf089114b27f5bc32552de724677"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/06-4791f722d406431e.webp",
+          "kind": "image",
+          "label": "宫殿 · 蓝色角色",
+          "bytes": 9006,
+          "sha256": "4791f722d406431e1ef61fad09b2b2b913ffc473d1a23ad01e1dcf83cc3bbac5"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/07-23063d41c8fea192.webp",
+          "kind": "image",
+          "label": "宫殿 · 背景",
+          "bytes": 41614,
+          "sha256": "23063d41c8fea192034327495ef1d28f72d158c1ec5c719eaf0b718f1b4d6635"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/08-56cd27c7e5dc3120.webp",
+          "kind": "image",
+          "label": "宫殿、灯笼镇 · 转身用 Aegis-IV 四视图",
+          "bytes": 12528,
+          "sha256": "56cd27c7e5dc3120870d388fdc01a2cb248cbc9f8af103a8737409dc2610ec56"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/09-aa076a6817316879.webp",
+          "kind": "image",
+          "label": "镜像接力 · 红甲角色",
+          "bytes": 13430,
+          "sha256": "aa076a681731687936ff8ffd7edd36c52a14a51a603f6533b437f0e407073bfd"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/10-f5af39b77fa6e649.webp",
+          "kind": "image",
+          "label": "镜像接力 · 蓝衣角色",
+          "bytes": 7570,
+          "sha256": "f5af39b77fa6e649252c3f5e546004a461c8376e1ff12d6a63ea243ab3d0ee49"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/11-ea3f664e093a7260.webp",
+          "kind": "image",
+          "label": "镜像接力 · 背景",
+          "bytes": 24334,
+          "sha256": "ea3f664e093a72600667e7fc1f1249c10c19f9dcce27e359fca92d000aad0fcb"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/12-8b3e754fc65c0598.webp",
+          "kind": "image",
+          "label": "太阳神殿 · A",
+          "bytes": 10932,
+          "sha256": "8b3e754fc65c059810d062ed054fd45e238b0941e4645a3991845f0d679d6f5b"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/13-fb880710223d398a.webp",
+          "kind": "image",
+          "label": "太阳神殿 · 背景",
+          "bytes": 34922,
+          "sha256": "fb880710223d398ab94f7473e9417a4f8297268861d60a23f4f967ec31e95567"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/14-bcf9eef77dee726b.webp",
+          "kind": "image",
+          "label": "灯笼镇 · 行走人物 A",
+          "bytes": 8026,
+          "sha256": "bcf9eef77dee726b3b2b38907b566d30cae3dcec94da858d70f424a104a325cf"
+        },
+        {
+          "path": "runs/c2g-ocbind-reference-20261222-v1/15-ca106d50de949c2c.webp",
+          "kind": "image",
+          "label": "灯笼镇 · 背景",
+          "bytes": 21192,
+          "sha256": "ca106d50de949c2cc920b0774f1fa2638a27b16e8297b13096a56b043c212a0a"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-rope-20261222-stage0-v2",
       "title": "OC-BindRoPE v2 · 雪山与桥梁的背景修正、双人绑定测试",
