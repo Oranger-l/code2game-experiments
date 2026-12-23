@@ -1,7 +1,107 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T13:37:17.641204Z",
+  "updated_at": "2026-12-23T13:37:21.986052Z",
   "experiments": [
+    {
+      "id": "c2g-roam-rgb-20261223",
+      "title": "12 月 23 日漫游实景 · 骑行、驾驶与徒步",
+      "description": "先看 80 秒连播。下方可按顺序单独播放每段，单片画质更高。\n\n00:00  海岸沙道 · 骑马穿过树影\n00:08  雪山脚下 · 沿石板街跑向屋檐\n00:16  工业街区 · 驾车穿过十字路口\n00:24  白桦林 · 顺着林间小径下坡\n00:32  土坯村落 · 走向路边行人\n00:40  西部荒漠 · 翻越沙丘\n00:48  废城高地 · 从街巷跑向夕阳\n00:56  湖岸草坡 · 沿树荫跑向水边\n01:04  白石教堂 · 穿行柱廊（高光偏亮）\n01:12  暮色海岸 · 展翼飞行（暗部偏暗）\n\n从当日新入库的漫游训练样本中按地图和动作选取。每段取自 UE 渲染的跟随视角 A，连续 192 帧，保留原始速度和曝光。连播仅在片段交界处切换镜头。网页视频经压缩，无音轨。最后两段保留较亮和较暗的场景，便于对照人物和环境细节。",
+      "tags": [
+        "code2game",
+        "UE5",
+        "漫游",
+        "RGB",
+        "第三人称",
+        "explore"
+      ],
+      "metrics": {
+        "地图": 9,
+        "片段": 10,
+        "每段": "8 秒",
+        "帧率": "24 fps",
+        "连播": "80 秒"
+      },
+      "created_at": "2026-12-23T13:37:21.986052Z",
+      "assets": [
+        {
+          "path": "runs/c2g-roam-rgb-20261223/01-ae365c602f709c6e.mp4",
+          "kind": "video",
+          "label": "80 秒实景连播 · 10 段漫游",
+          "bytes": 22803145,
+          "sha256": "ae365c602f709c6e71b61a726d59bc7c1c3eac7d509bf5bc4ab1b7735662d394"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/02-8d2ef4eec3f9faec.mp4",
+          "kind": "video",
+          "label": "01  海岸沙道 · 骑马穿过树影",
+          "bytes": 6628069,
+          "sha256": "8d2ef4eec3f9faecffb3cf28cf6df95b529be8ce5b7578244ad32dbafdcbd62e"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/03-72716e16e1613784.mp4",
+          "kind": "video",
+          "label": "02  雪山脚下 · 沿石板街跑向屋檐",
+          "bytes": 7270057,
+          "sha256": "72716e16e1613784a07c0164a6638a601cb058319a7779617c69a406a693b1de"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/04-f90b5d598524c5c7.mp4",
+          "kind": "video",
+          "label": "03  工业街区 · 驾车穿过十字路口",
+          "bytes": 7286198,
+          "sha256": "f90b5d598524c5c7e11d385cc855d1198b6ec6389bb0f4b551c8e10f561a36ee"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/05-d3a5c08e2cc0a3bd.mp4",
+          "kind": "video",
+          "label": "04  白桦林 · 顺着林间小径下坡",
+          "bytes": 7219524,
+          "sha256": "d3a5c08e2cc0a3bd63ed6825580d1398fccf6c50bbf7e27209dc1ea20b9b08bd"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/06-3bca90e90059b2e0.mp4",
+          "kind": "video",
+          "label": "05  土坯村落 · 走向路边行人",
+          "bytes": 7250872,
+          "sha256": "3bca90e90059b2e087f0ed2a931d8c89df332bd8fcae8b21025be8393ba4eed7"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/07-dd56b653efab60cd.mp4",
+          "kind": "video",
+          "label": "06  西部荒漠 · 翻越沙丘",
+          "bytes": 7246333,
+          "sha256": "dd56b653efab60cd01d00cec063cbb991b4f37193eaf08d1eab8ec9873f27ffc"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/08-41f22feecc8b52af.mp4",
+          "kind": "video",
+          "label": "07  废城高地 · 从街巷跑向夕阳",
+          "bytes": 6443618,
+          "sha256": "41f22feecc8b52afeab3b58175654b49a8ec6fea50eed096580ce05e2679331f"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/09-6be114b5bf0b4bff.mp4",
+          "kind": "video",
+          "label": "08  湖岸草坡 · 沿树荫跑向水边",
+          "bytes": 6870356,
+          "sha256": "6be114b5bf0b4bffb10385c33106c8082d1d55bab6e3508e891cbff665bff33c"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/10-8842eb4947af2d16.mp4",
+          "kind": "video",
+          "label": "09  白石教堂 · 穿行柱廊（高光偏亮）",
+          "bytes": 7237936,
+          "sha256": "8842eb4947af2d16005c387142f888dc59443756c0b36c9744fd3222ff9dab74"
+        },
+        {
+          "path": "runs/c2g-roam-rgb-20261223/11-ba25f6fc6ccfdfae.mp4",
+          "kind": "video",
+          "label": "10  暮色海岸 · 展翼飞行（暗部偏暗）",
+          "bytes": 2587027,
+          "sha256": "ba25f6fc6ccfdfae811337780d522774666a5f62bbf29dafacd8c02c07fa0f03"
+        }
+      ]
+    },
     {
       "id": "c2g-map-plates-20261223",
       "title": "Map 输入核查 · UE 同机位无主体底图",
