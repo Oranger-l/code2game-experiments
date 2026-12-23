@@ -1,7 +1,92 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T12:43:00.852072Z",
+  "updated_at": "2026-12-23T12:43:40.425309Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-v4-20261223",
+      "title": "OC-BindRoPE V4 · 双人、车辆和建筑的独立绑定对照",
+      "description": "上排从左到右依次是原生 Zing、上一版 V3 和本轮 V4。下排是实际输入的 Mid Proxy、场景图和对象参考图。每两段为一组，固定镜头、地图和随机种子，只改对象参考。第 1–2 段交换人物，第 3–4 段交换车辆，第 5–6 段替换楼面，第 7–8 段保持楼面参考不变，只换停车位上的车。\n城堡换位后，右侧人物框内红色像素占比在原生 Zing、V3、V4 中分别为 0.60%、21.99%、24.74%，左侧分别为 10.05%、0.26%、0.55%。这是 39 帧的平均颜色占比，只用于观察红衣位置。\n雪路主车基本能换成对应车型，迎面车的黄 SUV 在 Zing 中最接近参考，V4 把它画成了浅黄色轿车。停车镜头中皮卡变为厢式车，楼面大体保持。单独要求替换成玻璃幕墙时，三版都没有还原出参考中的蓝色玻璃外观。\n重新采集 63 套角色外观的 4 个角度，共 252 张。双人镜头实际用到 7 套外观的正面图。从 V3 第 16 步继续训练 32 步。本轮 178 段来自 75 次录制，含双人 121 段、行车 39 段、停车与楼面 18 段。126 段使用灰色遮挡并在背景路由中排除相应的 VAE 图块。车辆底图原本保留车，遮挡后可能仍看得到投影和车身轮廓。灰块会进入图像编码器。这会干扰对外观独立性的判断。楼面由人工标注，双对象车辆样本为固定机位。没有同一镜头换车、换楼后的配对训练真值。\n每段 39 帧、24 fps，种子 42。三版均使用同组参考图和 Proxy，没有输入目标录像的 RGB 起始帧。雪路两辆车和玻璃幕墙参考为生成图。验证录制未参与训练，部分地图与训练共享。这里只测试了 4 个镜头，每个镜头 1 个种子。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "LoRA",
+        "Proxy",
+        "Reference"
+      ],
+      "metrics": {
+        "训练片段": 178,
+        "训练地图": 10,
+        "新采参考图": 252,
+        "续训步数": 32,
+        "种子": 42
+      },
+      "created_at": "2026-12-23T12:43:40.425309Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/01-4c46c3b87829ddfe.mp4",
+          "kind": "video",
+          "label": "城堡 · 左红衣，右白甲",
+          "bytes": 354505,
+          "sha256": "4c46c3b87829ddfe303d85f8d477d7ce0b2a28d3f13ec493f9a92fda0b254b9d"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/02-21c53a8bbf26fa73.mp4",
+          "kind": "video",
+          "label": "城堡 · 左白甲，右红衣",
+          "bytes": 354223,
+          "sha256": "21c53a8bbf26fa73652e19543797361ef776b781095741c4ba4cdfc12db148e9"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/03-4f771add56c7717d.mp4",
+          "kind": "video",
+          "label": "雪路 · 跟拍红跑车，迎面黄 SUV",
+          "bytes": 399126,
+          "sha256": "4f771add56c7717d1a2c9a47e9a3631cef13dabfbeea530802b231965a618743"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/04-e00c9c9750d6738a.mp4",
+          "kind": "video",
+          "label": "雪路 · 跟拍黄 SUV，迎面红跑车",
+          "bytes": 397862,
+          "sha256": "e00c9c9750d6738a46d7d49aafe8128e9b0aaec70260c5fc794897bcc1e20d80"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/05-98cf5ccc9bd7cbd5.mp4",
+          "kind": "video",
+          "label": "街道 · 原楼面",
+          "bytes": 360487,
+          "sha256": "98cf5ccc9bd7cbd573917beb807fbd6d9d4ef57b75ddb14a7d6bd323e69cc4aa"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/06-c0b642b6a73d8e37.mp4",
+          "kind": "video",
+          "label": "街道 · 玻璃幕墙",
+          "bytes": 354944,
+          "sha256": "c0b642b6a73d8e37bd54d1ef9f1b6c606d04023d6560db68aaa11645add8b642"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/07-7336a68e95c20ab3.mp4",
+          "kind": "video",
+          "label": "路边 · 皮卡与楼面",
+          "bytes": 194371,
+          "sha256": "7336a68e95c20ab3202bb8c772b49cd5484a1092087794bccde15216b588057e"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/08-860317b3b26c647b.mp4",
+          "kind": "video",
+          "label": "路边 · 楼面不变，仅换成厢式车",
+          "bytes": 196933,
+          "sha256": "860317b3b26c647b87aeef29f22f98051b9ccad51d6ac9c9cf4942f293ac0431"
+        },
+        {
+          "path": "runs/c2g-ocbind-v4-20261223/09-3d4d03981f2cf25c.jpg",
+          "kind": "image",
+          "label": "8 套角色外观 · 每组上图为旧版，下图为新采集",
+          "bytes": 118844,
+          "sha256": "3d4d03981f2cf25c9dc0313e7d5469c6980971a87383181dedf26331291cc230"
+        }
+      ]
+    },
     {
       "id": "c2g-p3-level-aftershock-gameplay-20261223-v2",
       "title": "P3 complete levels: Aftershock Street as gameplay, v2 (success + both failure branches, multi-view, synchronized proxy channels)",
