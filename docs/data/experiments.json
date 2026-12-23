@@ -1,7 +1,92 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T10:05:47.010192Z",
+  "updated_at": "2026-12-23T10:29:49.829913Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-v3-20261223",
+      "title": "OC-BindRoPE V3 小样本训练 · 角色换图、地图遮挡与光照校准",
+      "description": "第 1、2 段固定城堡镜头，左边是未微调的 V2，中间是 16 步 LoRA，二者都用原卡。右边保留相同 LoRA，只把两张参考图换成校准卡。下方展示右边实际收到的参考图。第 3、4 段下方可查看原卡。\n第 3–6 段从左到右是原生 Zing、未微调的 V2 和本轮 V3。第 7、8 段从左到右是 V2 原地图、V2 遮掉旧立面并排除对应地图图块、V3 使用相同遮挡与微调权重。每段下排依次展示 Mid Proxy、场景图和主体参考。\n在城堡短片中，将红衣从 A 换到 B 后，原生 Zing 仍把红衣留在 A。V2 和 V3 都响应了换图，V3 的 B 衣服红色更明显。39 帧里，按最近的 Proxy 潜帧框测量，B 框中的饱和红色平均占比为 Zing 0.02%、V2 7.73%、V3 24.49%。它只反映颜色覆盖，不能当作完整身份准确率。校准光照使服装更暗，交换后的 B 对应数值为 19.08%。\n原始角色卡按统一光强 3.0 采集。校准组红衣与白甲的灯光系数为 0.407 和 0.472，锁定曝光均为 EV100 2.5。训练仍使用原卡。只有第 1、2 段的右栏使用了校准图并重新提取参考前景。\n双车实验仍有一组来车保持绿方块，另一组两车都成形，车漆没有正确跟图。城市中，遮挡旧楼和加入 LoRA 都未把灰石墙可靠地换成青色玻璃，开头人物还有短暂虚影。\n训练用 5 张地图的 17 个双人短片，按主体分别归一化损失，交换图像顺序时保留身份归属，每 4 步增加一次错配对照。10 个片段还在空景参考上遮盖了起始角色位置，在注意力中排除相应的地图图块。没有将验证用的城堡、会车或城市片段放进训练。\n这里的 V3 是一轮小样本试验。城堡为 39 帧，雪路和街道为 158 帧。均为 24 fps、随机种子 42，未输入带主体的目标 RGB 首帧。雪路和街道复用上一轮同条件的原始基线。汽车和玻璃楼参考由图像模型生成，立面选区来自人工关键帧插值。车辆和建筑属于跨类别尝试，单片段不能代表整体表现。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "LoRA",
+        "Proxy",
+        "Reference"
+      ],
+      "metrics": {
+        "训练片段": 17,
+        "训练地图": 5,
+        "角色种类": 7,
+        "微调步数": 16,
+        "种子": 42
+      },
+      "created_at": "2026-12-23T10:29:49.829913Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/01-d24c64363d8bb19b.mp4",
+          "kind": "video",
+          "label": "光照 · 原分配 · 39 帧",
+          "bytes": 276492,
+          "sha256": "d24c64363d8bb19b7a7f10f6419c5af785610ef498c998729cc88abfd88803fd"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/02-1901b9ed3e822001.mp4",
+          "kind": "video",
+          "label": "光照 · 交换分配 · 39 帧",
+          "bytes": 270650,
+          "sha256": "1901b9ed3e822001dca1d1ed4f86bbd8e1e56505571e7a642474147d5c777f24"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/03-db5a422d30176f35.mp4",
+          "kind": "video",
+          "label": "城堡 · A 红衣，B 白甲 · 39 帧",
+          "bytes": 275096,
+          "sha256": "db5a422d30176f357dc4e17f505761dc92acb0030d3adcd028d19ebec4c22a47"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/04-f6251535cb62f4ff.mp4",
+          "kind": "video",
+          "label": "城堡 · A 白甲，B 红衣 · 39 帧",
+          "bytes": 272824,
+          "sha256": "f6251535cb62f4ff9b1b48ccdcc5822553ad291abbf218ba7e3ba9ffead039cc"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/05-07fffc2dec337684.mp4",
+          "kind": "video",
+          "label": "雪路 · 主车红跑车，来车黄 SUV · 158 帧",
+          "bytes": 1008257,
+          "sha256": "07fffc2dec337684af01f694efb90ed1b4406c92d69e0c81e8ff43eeeef96880"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/06-52cc0d7b79b010ab.mp4",
+          "kind": "video",
+          "label": "雪路 · 主车黄 SUV，来车红跑车 · 158 帧",
+          "bytes": 1010164,
+          "sha256": "52cc0d7b79b010ab48d92d6fa3d359e36d90977016c60e18dc98828a5fa7c81c"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/07-d47252bf6ec303d4.mp4",
+          "kind": "video",
+          "label": "街道 · 原立面 · 158 帧",
+          "bytes": 916784,
+          "sha256": "d47252bf6ec303d4d2cf82fb53f6f4ae37c98c03101284b0b90a82badbd515f3"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/08-9582a2e24cec98a0.mp4",
+          "kind": "video",
+          "label": "街道 · 玻璃幕墙 · 158 帧",
+          "bytes": 917637,
+          "sha256": "9582a2e24cec98a091ef0e2b9df9903c95fe87d2140a295144e027440ed8507f"
+        },
+        {
+          "path": "runs/c2g-ocbind-v3-20261223/09-5b3d55a5f83455c4.jpg",
+          "kind": "image",
+          "label": "角色参考图 · 上排原光照，下排校准光照",
+          "bytes": 76694,
+          "sha256": "5b3d55a5f83455c408745d2ee716250f0cf7964a185c9adda3d6c12788c0bc9a"
+        }
+      ]
+    },
     {
       "id": "c2g-p3-level-aftershock-gameplay-20261223-v1",
       "title": "P3 complete levels: Aftershock Street as gameplay (success + failure, multi-view, synchronized proxy channels)",
