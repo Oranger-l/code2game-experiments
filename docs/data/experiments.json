@@ -1,7 +1,55 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T09:12:59.614742Z",
+  "updated_at": "2026-12-23T10:05:47.010192Z",
   "experiments": [
+    {
+      "id": "c2g-p3-level-aftershock-gameplay-20261223-v1",
+      "title": "P3 complete levels: Aftershock Street as gameplay (success + failure, multi-view, synchronized proxy channels)",
+      "description": "Aftershock Street (r9b_castle_aftershock, castle map) shown as gameplay: the first complete co-op level of production round P3, on one page.\nGoal and gameplay: an earthquake shakes a castle town. The two players start at the foot of the town's only street and must walk up it to the open plaza at the top before the leaning upper storey of the east row comes down into the street. At the first fallen timber A stands on a counterweight board to raise it while B walks under it onto the shore lever, so a shore post rises beneath it; at the second the roles swap inside the stage (B holds the south lever for A, then A holds the north lever for B). At a hanging timber the second aftershock is the puzzle: it yanks the timber up so both can walk under it, but it also sets two broken rafters swinging across the street, so they wait for the rafters to settle before crossing onto the plaza. The storey then tips over into the street and the level completes at 37.7 s.\nFailure branch: in fail_flail, A does not wait for the rafters. She stops beneath a still-swinging rafter and is struck at 21.75 s; B is not hit and the level is not completed. Up to the second aftershock (19.0 s) this run is the same as the success run.\nPage: the goal and the six stages; the full continuous success run (39.2 s) and failure run (28.1 s) as 2x2 multi-view videos (overview, follow A, follow B, depth) with clickable stage times; a synchronized 3x2 channel video of the success run (fine, mid and bare proxy; depth, segmentation, logic) that can play locked to the gameplay player; and a \"P3 complete levels\" index with counts (1 level, 2 accepted runs so far).\nProxy only: there is no RGB in this entry. The 2x2 gameplay videos and the stage-moment still were published with the first Aftershock entry (c2g-p3-aftershock-proxy-20261221-v1) and are embedded from it rather than uploaded again; this entry adds the page and the channel video (1.2 MB).\nChecks: both runs are accepted clips (release checks, export validator 39 passed / 0 failed for each clip, visual check of key frames). A third variant, fail_late, did not pass the checks and is not shown.",
+      "tags": [
+        "code2game",
+        "coop-level",
+        "p3",
+        "complete-level",
+        "gameplay",
+        "proxy",
+        "proxy-only",
+        "castle",
+        "level-page",
+        "channels"
+      ],
+      "metrics": {
+        "complete_levels_shown": 1,
+        "accepted_runs": 2,
+        "stages": 6,
+        "happy_length_s": 39.21,
+        "fail_flail_length_s": 28.08,
+        "t_level_complete_s": 37.708,
+        "fail_flail_t_death_s": 21.75,
+        "sync_channels": 6,
+        "sync_video_frames": 941,
+        "fps": 24,
+        "validator_checks_passed_per_clip": 39,
+        "validator_failures": 0
+      },
+      "created_at": "2026-12-23T10:05:47.010192Z",
+      "assets": [
+        {
+          "path": "runs/c2g-p3-level-aftershock-gameplay-20261223-v1/01-cb8cc3d0cac8191e.html",
+          "kind": "html",
+          "label": "Level page: goal, gameplay (success + failure, 3 views), synchronized channels, P3 levels index",
+          "bytes": 10986,
+          "sha256": "cb8cc3d0cac8191ee150c132d14c3917677c7cd67c51499d34d10e4accf66810"
+        },
+        {
+          "path": "runs/c2g-p3-level-aftershock-gameplay-20261223-v1/02-5e1a0a8bf34b8598.mp4",
+          "kind": "video",
+          "label": "Success run, synchronized channels (39.2 s): fine | mid | bare proxy / depth | segmentation | logic",
+          "bytes": 1200957,
+          "sha256": "5e1a0a8bf34b859891286ea397393f9371020594899be63e2570eb639106f423"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-four-20261223-v1",
       "title": "OC-BindRoPE × 原生 Zing · 单图人物、跨机位地图、双车与单栋建筑",
