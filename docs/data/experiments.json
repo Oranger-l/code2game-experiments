@@ -1,7 +1,162 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T09:08:03.215871Z",
+  "updated_at": "2026-12-23T09:12:59.614742Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-four-20261223-v1",
+      "title": "OC-BindRoPE × 原生 Zing · 单图人物、跨机位地图、双车与单栋建筑",
+      "description": "第一项为双车会车，约 4.75 秒时两车靠近。第 2 项可在同一帧更换条件，或固定一个方法对照前后。每段左上是原生 Zing，右上是 OC-BindRoPE v2，下方是 Mid Proxy 和实际使用的参考图。细线是检查用的选区轮廓，未画进输入。末尾有可放大的关键帧。\n会车最能看出差异。Zing 在两次分配中都留下了两个彩色方块。绑定版在第一组生成了主车，迎面来车仍是绿块。两张参考图对调后，两辆车都成形，但车身仍为灰色。红色主要出现在尾灯，不能算车漆绑定成功。\n人物换装两边都能响应。桥上 Zing 更接近参考图的头部特征。雪山跟拍空景和异机位空景两项中，Zing 的背景相似度均略高。切换参考机位的影响大于切换方法，这组测试没有证明能跨视角精确还原地图。\n城市里两边都没生成指定的青色玻璃幕墙。绑定版改变了右侧建筑的窗洞和外墙细节，开头几帧人物有虚影。每项只测了一个场景、一个种子，未做多次重复。\n同一条件下两种方法读取同一份编码、文字、参考图片和结构视频。两边均使用 Zing 1.0 的 control 和 4-step LoRA，沿用项目发布版推理设置，未加载本项目微调 LoRA。绑定版另外使用 Proxy 的时空区域和参考图的前景区域来分配注意力。每段 158 帧、24 fps、种子 42。没有输入目标视频的带人物 RGB 首帧。桥梁、城市及雪山跟拍对照提供了起始机位的空景。\n桥梁只更换单张正面人物图。雪山固定人物正面图，比较起始跟拍空景与 global 机位所见的雪坡。后者可见范围有限，未提供整张地图。双车对调两张图，背景取自同一路段的另一时段，已裁掉车辆。城市固定场景图，通过 13 个手标关键帧插值指定右侧楼房的可见立面。目标选区近似，可能包含路灯等遮挡物。原空景图里仍能看见旧楼，可能与新立面产生冲突。车辆和玻璃楼参考图由图像模型生成。双车与城市属于开发样本，结果不能代表泛化能力。\n人物与双车取 Proxy 选区内的外观，计算 DINO 对指定图和另一张图的相似度差。正值表示更接近指定图。两次分配等权，非身份准确率。每 4 帧取样，人物每次 40 帧。\n地图以同帧 UE 原片为参照，遮去人物后计算整幅背景 DINO 相似度，每组 40 帧。越高越接近原片。\n双车偏好差仅取各自选区在 672 × 384 下不少于 128 像素的采样帧。主车 40 帧，来车 13 帧。正值只能说明相对偏好，不能证明车型或颜色完全正确。\n立面指标为替换前后对应像素的平均绝对 RGB 差值，范围 0–255，覆盖 158 帧。区外排除选区周边 6 像素。区外越低越稳定，区内差值只说明变化量。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "Proxy",
+        "Reference",
+        "绑定对照"
+      ],
+      "metrics": {
+        "输入条件": 8,
+        "原始输出": 16,
+        "每段帧数": 158,
+        "帧率": 24,
+        "种子": 42,
+        "人物 · Zing 偏好差": 0.0721,
+        "人物 · 绑定版 偏好差": 0.0573,
+        "地图 · Zing 异机位": 0.853,
+        "地图 · 绑定版 异机位": 0.8493,
+        "地图 · Zing 跟拍": 0.9226,
+        "地图 · 绑定版 跟拍": 0.914,
+        "双车 · Zing 主车": -0.0006,
+        "双车 · 绑定版 主车": 0.011,
+        "双车 · Zing 来车": 0.0012,
+        "双车 · 绑定版 来车": 0.0271,
+        "立面 · Zing 区内": 6.8859,
+        "立面 · 绑定版 区内": 26.6849,
+        "立面 · Zing 区外": 2.1763,
+        "立面 · 绑定版 区外": 2.2945
+      },
+      "created_at": "2026-12-23T09:12:59.614742Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/01-74370f27c502fdb9.mp4",
+          "kind": "video",
+          "label": "双车 · 主车红跑车，来车黄 SUV",
+          "bytes": 2033953,
+          "sha256": "74370f27c502fdb9023157a87acb99322b1d972e1f5257eea4672b315c452590"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/02-4d75da230ac4989e.html",
+          "kind": "html",
+          "label": "同帧对照 · 切换四项实验，固定方法看换图前后",
+          "bytes": 2079509,
+          "sha256": "4d75da230ac4989ee895f994b7b43252b822d1525cd8fbee678a83b89bce972c"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/03-87f185387cfa1878.mp4",
+          "kind": "video",
+          "label": "双车 · 主车黄 SUV，来车红跑车",
+          "bytes": 2033831,
+          "sha256": "87f185387cfa1878180e487b64a1f848164d0c130fa5194adf059e233c310d02"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/04-1b34775968da6b36.mp4",
+          "kind": "video",
+          "label": "桥梁 · Quantum 正面",
+          "bytes": 1731492,
+          "sha256": "1b34775968da6b3683afb166e99b992988df0b2c5b9c88b6ae1d67eeb5ef848c"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/05-06e9667de7d5eff8.mp4",
+          "kind": "video",
+          "label": "桥梁 · 改为 Greystone 正面",
+          "bytes": 1754788,
+          "sha256": "06e9667de7d5eff827f297424b3ca9a97798db8ce1e84e1c1711652dc2f30596"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/06-be3481dfdaebbc81.mp4",
+          "kind": "video",
+          "label": "雪山 · 起点跟拍空景",
+          "bytes": 2075566,
+          "sha256": "be3481dfdaebbc81edab1b109f6ede534dbd667dc498557c41a169630e22b095"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/07-c4d64ec4c4050e6d.mp4",
+          "kind": "video",
+          "label": "雪山 · 改为异机位空景",
+          "bytes": 2067118,
+          "sha256": "c4d64ec4c4050e6d2a812c58ada989f04f413d489758281595108118f6513700"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/08-d98fec6cae6121d8.mp4",
+          "kind": "video",
+          "label": "城市 · 原立面",
+          "bytes": 1757349,
+          "sha256": "d98fec6cae6121d8f9e168a1ee9680d940b8907d436c06f1007c2a27946a815c"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/09-0c6f8a540c1bdd50.mp4",
+          "kind": "video",
+          "label": "城市 · 改为青色玻璃幕墙",
+          "bytes": 1778392,
+          "sha256": "0c6f8a540c1bdd5071be16c4aeaeaa0301dd439aeb4d1699c2f88c6c6683388d"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/10-83787c3d885bb845.webp",
+          "kind": "image",
+          "label": "双车 · 主车红跑车，来车黄 SUV · 可放大",
+          "bytes": 159522,
+          "sha256": "83787c3d885bb845f4583cd7cf8b06d9a71f0eb43cbf601e1625c7d9b63cc19e"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/11-e14bd46d559ab4e1.webp",
+          "kind": "image",
+          "label": "双车 · 主车黄 SUV，来车红跑车 · 可放大",
+          "bytes": 163022,
+          "sha256": "e14bd46d559ab4e183f722dd7a5d8643cb10a9b90ad92696c18984b749d6e6a1"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/12-2efcd8217814cee0.webp",
+          "kind": "image",
+          "label": "桥梁 · Quantum 正面 · 可放大",
+          "bytes": 115870,
+          "sha256": "2efcd8217814cee0ea83d9e59ad69d22105b95aa0b784b714796b39e5b277cdf"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/13-74daee3d252b8bed.webp",
+          "kind": "image",
+          "label": "桥梁 · 改为 Greystone 正面 · 可放大",
+          "bytes": 122808,
+          "sha256": "74daee3d252b8bed79ef0463970dedbf792b869c662f363618d351a39838a98c"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/14-fcffc38157463e9d.webp",
+          "kind": "image",
+          "label": "雪山 · 起点跟拍空景 · 可放大",
+          "bytes": 301270,
+          "sha256": "fcffc38157463e9d8acbac57a90890f26db7aa89ab9fda90576a8d1babe23c57"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/15-67b24f80cfb5c555.webp",
+          "kind": "image",
+          "label": "雪山 · 改为异机位空景 · 可放大",
+          "bytes": 294314,
+          "sha256": "67b24f80cfb5c5555ece52dad86af2db94c74b3976909f415bdd5d68fbb8606b"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/16-16b0b415848ac64d.webp",
+          "kind": "image",
+          "label": "城市 · 原立面 · 可放大",
+          "bytes": 198412,
+          "sha256": "16b0b415848ac64db9e671c55a79ab50c3da114fa3b353a8968e9788300749e0"
+        },
+        {
+          "path": "runs/c2g-ocbind-four-20261223-v1/17-fe41dbe87dcf4bbb.webp",
+          "kind": "image",
+          "label": "城市 · 改为青色玻璃幕墙 · 可放大",
+          "bytes": 199524,
+          "sha256": "fe41dbe87dcf4bbb55ca2181bc7795a7a7a05a7dde7ddb5ad9fe599d2cca265b"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-reference-20261222-v1",
       "title": "OC-BindRoPE · 人物与背景参考图册",
