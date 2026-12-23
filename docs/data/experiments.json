@@ -1,7 +1,68 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T12:43:40.425309Z",
+  "updated_at": "2026-12-23T13:26:23.288652Z",
   "experiments": [
+    {
+      "id": "c2g-map-plates-20261223",
+      "title": "Map 输入核查 · UE 同机位无主体底图",
+      "description": "第一张从左到右为 UE 目标画面、V4 的实际地图输入和新的无主体底图。后续每张左上是原始目标，右上是 Proxy，左下是 V4 输入，右下是新底图。\n原始采集的双人底图在 UE 渲染时已经隐藏玩家。121 段中有 114 段相机全程与空景匹配，已恢复原始底图，另 7 段相机运动，未纳入。车辆采集保留原车，V4 曾根据分割结果填灰，投影和车的轮廓可能留在图中。\n这次在独立关卡里移除车辆，保留地图和场景光，使用录制的相机位置、朝向、视场角和参考曝光重新渲染。车辆和人物的实例像素均为零。场景原有的建筑和环境阴影仍然保留。移动镜头使用选定片段的起始机位。这里对照的是数据采集结果，V4 的权重和视频没有用新底图重训或重跑。",
+      "tags": [
+        "OC-BindRoPE",
+        "Map",
+        "Proxy",
+        "Reference"
+      ],
+      "metrics": {
+        "双人空景匹配": 114,
+        "移除人为灰块": 69,
+        "无车机位": 4
+      },
+      "created_at": "2026-12-23T13:26:23.288652Z",
+      "assets": [
+        {
+          "path": "runs/c2g-map-plates-20261223/01-aae1e827673cb70d.jpg",
+          "kind": "image",
+          "label": "同一机位 · 目标画面、V4 底图、无主体底图",
+          "bytes": 579557,
+          "sha256": "aae1e827673cb70d2ec7647739bfcf76506f31abcc5ecdfc061ced45cb19fe08"
+        },
+        {
+          "path": "runs/c2g-map-plates-20261223/02-3ae8da3ae40186c7.jpg",
+          "kind": "image",
+          "label": "双人机关 · 直接使用 UE 空景",
+          "bytes": 256407,
+          "sha256": "3ae8da3ae40186c7ed0f6ebbe8bc3c4778315a68956dbc0be921e0950a92b458"
+        },
+        {
+          "path": "runs/c2g-map-plates-20261223/03-44e6398145325b7c.jpg",
+          "kind": "image",
+          "label": "皮卡 · 原车右侧投影",
+          "bytes": 310315,
+          "sha256": "44e6398145325b7c5c44acf8cdbcbf85ee9e92709d9fc989cd2a85275bfae8cc"
+        },
+        {
+          "path": "runs/c2g-map-plates-20261223/04-15ff99934b07e146.jpg",
+          "kind": "image",
+          "label": "白车 · 斑马线与车身",
+          "bytes": 239148,
+          "sha256": "15ff99934b07e1465f41feb4cc6a49296b4e7746bb3821200893dd97aaabc2d9"
+        },
+        {
+          "path": "runs/c2g-map-plates-20261223/05-f0facc00410452a8.jpg",
+          "kind": "image",
+          "label": "厢式车 · 读取第 1162 帧机位",
+          "bytes": 266865,
+          "sha256": "f0facc00410452a84371d78d7d81d5c4114474af2b989e468bbb35d976f0ebcc"
+        },
+        {
+          "path": "runs/c2g-map-plates-20261223/06-3c8e233eab2e4f2b.jpg",
+          "kind": "image",
+          "label": "验证镜头 · 无车街道",
+          "bytes": 256467,
+          "sha256": "3c8e233eab2e4f2bb9ea23c7336c57f05f05d997d304c1f2ac03407961e49916"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-v4-20261223",
       "title": "OC-BindRoPE V4 · 双人、车辆和建筑的独立绑定对照",
