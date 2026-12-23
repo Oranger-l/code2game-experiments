@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T12:28:07.679619Z",
+  "updated_at": "2026-12-23T09:08:03.215871Z",
   "experiments": [
     {
       "id": "c2g-ocbind-reference-20261222-v1",
@@ -1379,7 +1379,7 @@
     {
       "id": "c2g-roam-rgb-20261218",
       "title": "自由漫游实景 · 7 段 UE 渲染与同帧训练条件",
-      "description": "先看 56 秒实景连播，每 8 秒切换一个场景。全部七段都保留了同帧四格对照。前两段的独立实景视频已合入连播，分别从 0 秒和 8 秒开始。\n00:00 登上废厂油罐间的栈桥　00:08 驾车驶过老城路口　00:16 穿过航站楼座椅区　00:24 跑过秋色草地　00:32 走进未来街区　00:40 在村道转弯　00:48 暮色中跟随林间黑犬\n四格对照中，左上为 RGB，右上为灰模，左下为语义分割，右下为掩码与骨架。用左右方向键切换素材。",
+      "description": "先看 56 秒实景连播，每 8 秒切换一个场景。全部七段都保留了同帧四格对照。前两段的独立实景视频已合入连播，分别从 0 秒和 8 秒开始。\n00:00 登上废厂油罐间的栈桥　00:08 驾车驶过老城路口　00:16 穿过航站楼座椅区　00:24 跑过秋色草地　00:32 走进未来街区　00:40 在村道转弯　00:48 暮色中跟随林间黑犬\n四格对照中，左上为 RGB，右上为灰模，左下为语义分割，右下为掩码与骨架。用左右方向键切换素材。\n独立 RGB 预览已重新编码，分辨率、帧数和连播内容保持不变。",
       "tags": [
         "code2game",
         "自由漫游",
@@ -1418,11 +1418,11 @@
           "sha256": "d0b112c75529786ce97efad6aef82b15b63e566f57a5389ca5e8490f05482cff"
         },
         {
-          "path": "runs/c2g-roam-rgb-20261218/06-dbbc850b583458a0.mp4",
+          "path": "runs/c2g-roam-rgb-20261218/06-b098335fb33c6c9d.mp4",
           "kind": "video",
           "label": "03 航站楼穿行 · RGB 实景 · 8 秒",
-          "bytes": 7394935,
-          "sha256": "dbbc850b583458a09a1d1b561125383c0f5a8d51f000f5d45a78d6c0b82726be"
+          "bytes": 2241439,
+          "sha256": "b098335fb33c6c9d5afc71ae27344691e114a545409ea498fe21638fe65b27eb"
         },
         {
           "path": "runs/c2g-roam-rgb-20261218/07-1ee60712d5023ccf.mp4",
@@ -1432,11 +1432,11 @@
           "sha256": "1ee60712d5023ccf10aa264670f69b9258e33890540fdf735b16e2b5e216b93f"
         },
         {
-          "path": "runs/c2g-roam-rgb-20261218/08-84038e97e9d9b339.mp4",
+          "path": "runs/c2g-roam-rgb-20261218/08-f9616c3fb5c51859.mp4",
           "kind": "video",
           "label": "04 秋色草地奔跑 · RGB 实景 · 8 秒",
-          "bytes": 7031376,
-          "sha256": "84038e97e9d9b339cdd1b0c352b7f3970e9f39231c6f9733c07e47424ae3ac9e"
+          "bytes": 2245555,
+          "sha256": "f9616c3fb5c518597d110a5613d1bf3a90d121bfead4a196079a76928d59b49f"
         },
         {
           "path": "runs/c2g-roam-rgb-20261218/09-82c5fa6bc1a64b17.mp4",
@@ -1446,11 +1446,11 @@
           "sha256": "82c5fa6bc1a64b17bf8b7a81a4078b26e22ee85a4951b822d3c389d5b5daf741"
         },
         {
-          "path": "runs/c2g-roam-rgb-20261218/10-ceddd9e92f13b0e2.mp4",
+          "path": "runs/c2g-roam-rgb-20261218/10-98fbbdb0e0e5ed7c.mp4",
           "kind": "video",
           "label": "05 未来街区漫步 · RGB 实景 · 8 秒",
-          "bytes": 6200191,
-          "sha256": "ceddd9e92f13b0e2a87fe22ccd3f94e03f705d616b431672c0fa7d0a3917155c"
+          "bytes": 2229141,
+          "sha256": "98fbbdb0e0e5ed7c94f72fc09aac62bfaedbeb671b74c3a75c8bd5e6f74f6d32"
         },
         {
           "path": "runs/c2g-roam-rgb-20261218/11-1546b2671d108d93.mp4",
@@ -1460,11 +1460,11 @@
           "sha256": "1546b2671d108d93e1b0f2d5f165c4ded8c4f82c1806f5608045a68bb25a6d79"
         },
         {
-          "path": "runs/c2g-roam-rgb-20261218/12-8c1214c462e48658.mp4",
+          "path": "runs/c2g-roam-rgb-20261218/12-c7ec74091f8a58a3.mp4",
           "kind": "video",
           "label": "06 日式村落转弯 · RGB 实景 · 8 秒",
-          "bytes": 8132666,
-          "sha256": "8c1214c462e48658b61f25c90cbd1c2d1ac9ca0dbd89aa591b40b38d1b63ba3d"
+          "bytes": 2260388,
+          "sha256": "c7ec74091f8a58a3643e0f8f2880dfce439c5e4a189e2e748294bc7c352171fe"
         },
         {
           "path": "runs/c2g-roam-rgb-20261218/13-8e4071873debfa4e.mp4",
@@ -1474,11 +1474,11 @@
           "sha256": "8e4071873debfa4e76e43c486ea750aaa146332f93f029f8695a3938c47bdfae"
         },
         {
-          "path": "runs/c2g-roam-rgb-20261218/14-f0b9df6dae489f4e.mp4",
+          "path": "runs/c2g-roam-rgb-20261218/14-7a1b3470baebb6d9.mp4",
           "kind": "video",
           "label": "07 暮色林间跟随 · RGB 实景 · 8 秒",
-          "bytes": 8048752,
-          "sha256": "f0b9df6dae489f4ed7cc8a09cba27c1981a195fa5175e8ec76754aa531414377"
+          "bytes": 2245897,
+          "sha256": "7a1b3470baebb6d996b7403a9d780e430d216d00a401c7575d65c0bd80d58422"
         },
         {
           "path": "runs/c2g-roam-rgb-20261218/15-4b6dc31ae1d171c4.mp4",
