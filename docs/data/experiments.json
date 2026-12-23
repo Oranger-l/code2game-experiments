@@ -1,7 +1,58 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T10:29:49.829913Z",
+  "updated_at": "2026-12-23T12:22:33.001377Z",
   "experiments": [
+    {
+      "id": "c2g-p3-level-aftershock-gameplay-20261223-v2",
+      "title": "P3 complete levels: Aftershock Street as gameplay, v2 (success + both failure branches, multi-view, synchronized proxy channels)",
+      "description": "Aftershock Street (r9b_castle_aftershock, castle map), the first complete co-op level of production round P3, as gameplay. Version 2 adds the second accepted failure branch, fail_late, so the page now shows the success run and both failure branches.\nGoal and gameplay: an earthquake shakes a castle town. The two players must walk up the town's only street to the open plaza before the leaning upper storey of the east row comes down into the street. At the first fallen timber A stands on a counterweight board to raise it while B walks under onto the shore lever, so a shore post rises beneath it; at the second the roles swap inside the stage (B holds the south lever for A, then A holds the north lever for B). At a hanging timber the second aftershock is the puzzle: it yanks the timber up so both can walk under it, but it also sets two broken rafters swinging, so they wait for the rafters to settle before crossing onto the plaza. The storey then tips over into the street and the level completes at 37.7 s.\nFailure branches: fail_flail: A does not wait for the rafters, stops beneath a still-swinging rafter and is struck at 21.75 s. fail_late: A stops in the street short of the plaza; when the storey comes down its eave crushes her at 36.1 s. B is not hit in either; the level is not completed.\nPage: goal and stages; tabs for the success run (39.2 s), fail_flail (28.1 s) and fail_late (from 26.3 s, 2 s before it diverges, to its end at 42.5 s), each a 2x2 multi-view video (overview, follow A, follow B, depth) with clickable stage times; the synchronized 3x2 channel video of the success run (fine, mid, bare proxy; depth, segmentation, logic); and the \"P3 complete levels\" index with counts (1 level, 3 accepted runs, 6 unique 8 s training windows, provisional).\nProxy only: there is no RGB in this entry. New bytes: this page and the fail_late video (0.6 MB); the other videos and the still are embedded from c2g-p3-aftershock-proxy-20261221-v1 and c2g-p3-level-aftershock-gameplay-20261223-v1.\nChecks: all three runs are accepted clips (release checks, export validator 39 passed / 0 failed for each clip, visual check of key frames). fail_late was first held by a defect in one validator test, fixed on 12-23, and then accepted on the same render.",
+      "tags": [
+        "code2game",
+        "coop-level",
+        "p3",
+        "complete-level",
+        "gameplay",
+        "proxy",
+        "proxy-only",
+        "castle",
+        "level-page",
+        "failure-branches"
+      ],
+      "metrics": {
+        "complete_levels_shown": 1,
+        "accepted_runs": 3,
+        "failure_branches": 2,
+        "stages": 6,
+        "happy_length_s": 39.21,
+        "fail_flail_length_s": 28.08,
+        "fail_late_length_s": 42.46,
+        "fail_flail_t_death_s": 21.75,
+        "fail_late_t_death_s": 36.125,
+        "fail_late_diverges_s": 28.33,
+        "t_level_complete_s": 37.708,
+        "unique_8s_windows_provisional": 6,
+        "validator_checks_passed_per_clip": 39,
+        "validator_failures": 0,
+        "fps": 24
+      },
+      "created_at": "2026-12-23T12:22:33.001377Z",
+      "assets": [
+        {
+          "path": "runs/c2g-p3-level-aftershock-gameplay-20261223-v2/01-506be83cc8bec828.html",
+          "kind": "html",
+          "label": "Level page v2: goal, gameplay (success + fail_flail + fail_late, 3 views), synchronized channels, P3 index",
+          "bytes": 13190,
+          "sha256": "506be83cc8bec82815f13fe0956902609a2f8f2287b0fa5fe015a098c74a0b67"
+        },
+        {
+          "path": "runs/c2g-p3-level-aftershock-gameplay-20261223-v2/02-b0eaac150c9ca0a5.mp4",
+          "kind": "video",
+          "label": "fail_late from 26.3 s to its end (42.5 s): A crushed by the falling storey at 36.1 s, 2x2 proxy",
+          "bytes": 618162,
+          "sha256": "b0eaac150c9ca0a5a8b502c7e8d7adc840271d0504ef23b2650d3d0f59b55d44"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-v3-20261223",
       "title": "OC-BindRoPE V3 小样本训练 · 角色换图、地图遮挡与光照校准",
