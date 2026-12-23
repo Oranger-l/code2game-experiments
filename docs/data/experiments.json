@@ -1,7 +1,85 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T13:37:21.986052Z",
+  "updated_at": "2026-12-23T14:22:24.743855Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-v5-abc-20261223",
+      "title": "OC-BindRoPE V5 · 同机位、跨机位与无地图对照",
+      "description": "先看第 1–4 项的交互页。默认左列是原生 Zing，中列是 V5，右列是 B 组使用的场景图。上下两行只换 Map。下方是 Mid Proxy、对象参考和仅供核对的 UE 原片。点画面可放大，也可以暂停、逐帧查看。第 5–8 项是可直接播放的 B 组视频。\nA 使用同机位 UE 空景，B1、B2 分别用同一场景其他机位的空景，C 完全移除 Map。双人关卡的 B 使用两路跟随相机。城市的 B 取自同一地图的其他街区，距离约 252 米和 317 米，这两张街景在训练时见过，目标镜头已留出。城市只给车辆对象图。每组两种方法使用相同的提示、Proxy、对象图和种子，均未提供目标视频的 RGB 首帧。\nB 组的 16 对结果中，按每段 12 个时刻、排除对象及周边网格计算，背景 RGB 平均绝对误差（0–255，越低越好）原生 Zing 为 32.16，V5 为 40.64。背景亮度 SSIM（越高越好）分别为 0.448 和 0.382。这两项只反映与 UE 原片的背景一致性。可重点看海岸 B1 切到种子 137 时 V5 的视角变化，以及红土地 B2 的近墙视角。两种模型都可能沿用 Map 的构图。无地图时，部分关卡接近灰模。\nV5 从 V3 续训 24 步，三个条件共用一份权重。102 段训练素材来自 54 次录制，5 张地图。按输入条件计，A 36 次，B 120 次，C 36 次。4 个验证镜头，A、C 各 1 个种子，B 每个机位各 2 个种子。每段 39 帧，24 fps。样本有限，不能代表所有场景。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "Proxy",
+        "Map",
+        "Reference"
+      ],
+      "metrics": {
+        "验证镜头": 4,
+        "视频对照": 24,
+        "跨机位对照": 16,
+        "训练片段": 102,
+        "续训步数": 24
+      },
+      "created_at": "2026-12-23T14:22:24.743855Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/01-e7f89ca0098ec947.html",
+          "kind": "html",
+          "label": "海岸停车场 · 双闸追逐 · 交互对照",
+          "bytes": 636932,
+          "sha256": "e7f89ca0098ec947fef939e5845c916756a343539afba02a1635a33d219c4e78"
+        },
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/02-a503bad8ccf41b17.html",
+          "kind": "html",
+          "label": "雾桥 · 交叉挡板 · 交互对照",
+          "bytes": 737178,
+          "sha256": "a503bad8ccf41b17c308b31bc481d798f123a1a769ffd87db8f4674aa3cab3c1"
+        },
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/03-8f40c0aba8f1cafc.html",
+          "kind": "html",
+          "label": "红土地 · 倒计时门 · 交互对照",
+          "bytes": 917756,
+          "sha256": "8f40c0aba8f1cafcfe874751f7b343e41cda13d031f05086cc66f3f961347ae6"
+        },
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/04-e8292f400b315ae3.html",
+          "kind": "html",
+          "label": "城市街道 · 皮卡 · 交互对照",
+          "bytes": 862952,
+          "sha256": "e8292f400b315ae3f7fb03964f1a168fc0def989212c1ddbce4bb39da5913627"
+        },
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/05-bb275f4063a31cb6.mp4",
+          "kind": "video",
+          "label": "海岸停车场 · 双闸追逐 · B 双机位视频（种子 42）",
+          "bytes": 287884,
+          "sha256": "bb275f4063a31cb624861048aefc38cd31baaca066f47d5e2272c44895b0ddb5"
+        },
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/06-03995a89d7dbc27a.mp4",
+          "kind": "video",
+          "label": "雾桥 · 交叉挡板 · B 双机位视频（种子 42）",
+          "bytes": 295029,
+          "sha256": "03995a89d7dbc27aab673ea38316c2420cbf690d1cb0d82b3967609771b0ad5e"
+        },
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/07-6d15596738d12977.mp4",
+          "kind": "video",
+          "label": "红土地 · 倒计时门 · B 双机位视频（种子 42）",
+          "bytes": 354141,
+          "sha256": "6d15596738d129778445634d8f332f2640eeecd26e0cc460381ed91ccd214166"
+        },
+        {
+          "path": "runs/c2g-ocbind-v5-abc-20261223/08-663326a9a1834bf6.mp4",
+          "kind": "video",
+          "label": "城市街道 · 皮卡 · B 双机位视频（种子 42）",
+          "bytes": 326755,
+          "sha256": "663326a9a1834bf6963b36ec98f390ded0768fb7e22942e760ba23cd5e8effb6"
+        }
+      ]
+    },
     {
       "id": "c2g-roam-rgb-20261223",
       "title": "12 月 23 日漫游实景 · 骑行、驾驶与徒步",
