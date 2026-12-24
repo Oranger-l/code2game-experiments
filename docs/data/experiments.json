@@ -1,7 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T19:17:26.134958Z",
+  "updated_at": "2026-12-24T19:17:29.708220Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-id-20261224",
+      "title": "按 ID 绑定参考图 · 未训练对比",
+      "description": "每个人有一个 ID，背景是 ID 0。每个 ID 的区域只能看自己的参考图，位置编码用模型自带的。与原生 Zing 使用相同的 Proxy、参考图、提示词和种子，没有新增训练。\n\n参考图顺序颠倒后，两人场景里 Zing 有 27/66 个人次衣服归属翻转，ID 绑定是 0/66。但未训练时外观更弱：17 个场景里 Zing 画对 57 和 52 个人次，ID 绑定都是 48，共 84。单人正对镜头时差距最大，Zing 9/9，ID 绑定 2/9 和 3/9。\n\n三人和四人场景里，近处的主角 ID 绑定更准，远处的路人两种方法都画不对。限制全部放开时画面与 Zing 基本一致，说明外观变弱来自限制本身，不是程序出错。\n\n画对按 DINO 相似度统计，只表示更像自己的参考图而不是别人的，颜色和细节仍可能不对，请以画面为准。每段 39 帧、24 fps，没有输入 RGB 首帧，UE 原片只用于核对。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "Proxy",
+        "Reference",
+        "Instance ID"
+      ],
+      "metrics": {
+        "场景": 21,
+        "种子": 3,
+        "归属翻转 · Zing": "27/66",
+        "归属翻转 · ID 绑定": "0/66",
+        "人物画对 · Zing": "57/84",
+        "人物画对 · ID 绑定": "48/84",
+        "多人近处主角 · Zing": "4/12",
+        "多人近处主角 · ID 绑定": "11/12"
+      },
+      "created_at": "2026-12-24T19:17:29.708220Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-id-20261224/01-d06b6641925721ed.html",
+          "kind": "html",
+          "label": "总览 · 结果和原因",
+          "bytes": 5749,
+          "sha256": "d06b6641925721ed332433da53e3074252083b28516e80fc0f91b8987335081a"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-20261224/02-73c1c0f744b7b6d3.html",
+          "kind": "html",
+          "label": "正面和转身 · 单人 6 例",
+          "bytes": 6323009,
+          "sha256": "73c1c0f744b7b6d34a3786ce6ea3c105945cadbe6450bdcbf819a9c3549dd168"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-20261224/03-ac0860958beb8ddc.html",
+          "kind": "html",
+          "label": "换位和同色 · 两人 7 例",
+          "bytes": 8155438,
+          "sha256": "ac0860958beb8ddce09ac43e9de572e9e46d5fb9032a729b5360e1686634905b"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-20261224/04-78618c72530553e9.html",
+          "kind": "html",
+          "label": "普通双人 · 4 例",
+          "bytes": 2674453,
+          "sha256": "78618c72530553e96ab7b7a8b3945d9fa4bcb818ccaccb8ce8c03027958be2f6"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-20261224/05-6751d6a3278acb2d.html",
+          "kind": "html",
+          "label": "三人和四人 · 4 例",
+          "bytes": 2733747,
+          "sha256": "6751d6a3278acb2d4bec30ac60e0696770b424eaff4825ab24029c9b2756c977"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-20261224/06-b9cc70b67710be95.html",
+          "kind": "html",
+          "label": "查原因 · 逐项放开限制 6 例",
+          "bytes": 4148793,
+          "sha256": "b9cc70b67710be95d9edabc3c55445d504480646691a8183ba569171799c7cb7"
+        }
+      ]
+    },
     {
       "id": "c2g-p3-nine-rgb-20261224",
       "title": "双人闯关 P3 · 九关 RGB 与同帧 Proxy 对比",

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按 ID 绑定参考图</title><style>:root{--bg:#f6f7f8;--fg:#1c2329;--dim:#5d6872;--line:#d5dade;--on:#0b6b5a;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6eaee;--dim:#98a3ad;--line:#2a323a;--on:#5fd6bd;--card:#161c23}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;padding:18px}
+main{max-width:1500px;margin:auto}h1{font-size:19px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 6px}p{margin:0 0 12px;color:var(--dim);max-width:76ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--on);color:var(--on);font-weight:600}button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.scroll{overflow-x:auto}.stage{min-width:900px}.cols{display:grid;gap:.4%;font-size:13px;padding:4px 0}.cols b{font-weight:600}.cols span{color:var(--dim)}
+video{width:100%;display:block;border-radius:4px;background:#0d1116}.bar{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}input[type=range]{flex:1;min-width:160px;accent-color:var(--on)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:500}
+small{display:block;color:var(--dim);font-size:13px}.best{color:var(--on);font-weight:600}li{margin:4px 0;max-width:76ch}ul{padding-left:20px;margin:0}main{max-width:1080px}</style><main><h1>ID 绑定不受参考图顺序影响，但未训练时外观不如 Zing</h1>
+<p>规则只有三条：每个人有一个 ID，背景是 ID 0；每个 ID 的区域只能看自己的参考图；位置编码用模型自带的，不改动。两种方法的 Proxy、参考图、提示词和种子都相同，没有新增训练。</p>
+<h2>人物画对的次数</h2><div class="scroll"><table><tr><th></th><th>Zing</th><th>Zing，参考图颠倒</th><th>ID 绑定</th><th>ID 绑定，参考图颠倒</th></tr><tr><td>正面<small>单人，正对镜头</small></td><td class=best>9/9</td><td class=best>9/9</td><td>2/9</td><td>3/9</td></tr><tr><td>转身<small>单人，在镜头前转身</small></td><td class=best>6/9</td><td class=best>6/9</td><td>4/9</td><td>5/9</td></tr><tr><td>换位<small>两人在画面上交叉</small></td><td class=best>11/18</td><td>9/18</td><td>10/18</td><td>10/18</td></tr><tr><td>同色<small>两人 Proxy 颜色相近</small></td><td class=best>16/24</td><td>11/24</td><td class=best>16/24</td><td>14/24</td></tr><tr><td>双人<small>两人，颜色不同，不交叉</small></td><td>15/24</td><td class=best>17/24</td><td>16/24</td><td>16/24</td></tr><tr><td>以上合计<small>17 个场景</small></td><td class=best>57/84</td><td>52/84</td><td>48/84</td><td>48/84</td></tr><tr><td>三人和四人 · 近处的主角<small>4 个场景</small></td><td>4/12</td><td>6/12</td><td>11/12</td><td class=best>12/12</td></tr><tr><td>三人和四人 · 远处的路人<small>4 个场景</small></td><td>1/30</td><td>0/30</td><td class=best>3/30</td><td>1/30</td></tr></table></div>
+<h2>看到的结果</h2><ul>
+<li>把参考图的顺序颠倒，两人场景里 Zing 有 27/66 个人次衣服归属翻转，ID 绑定是 0/66。三人和四人场景分别是 3/42 和 3/42。</li>
+<li>单人时 ID 绑定明显更差。桥面例子里，长风衣被画成普通深色上衣。</li>
+<li>三人和四人时，Zing 常给近处的主角穿上别人的衣服，ID 绑定很少这样。但 ID 绑定的颜色也不总对，有的种子把蓝衬衫画成了黑衣服。</li>
+<li>远处的路人两种方法都画不对，多数变成普通便装。</li></ul>
+<h2>为什么外观会变弱</h2><div class="scroll"><table><tr><th></th><th>Zing</th><th>限制全部放开</th><th>ID 绑定</th><th>只限制人物区域</th><th>人物范围外扩 1 格</th><th>参考图分开编码</th></tr><tr><td>人物画对<small>6 个场景，2 个种子</small></td><td>14/20</td><td class=best>16/20</td><td>12/20</td><td>15/20</td><td>12/20</td><td>12/20</td></tr><tr><td>与 UE 原片的外观相似度<small>越高越好，满分 1</small></td><td>0.70</td><td class=best>0.71</td><td>0.63</td><td>0.67</td><td>0.63</td><td>0.62</td></tr><tr><td>与 Zing 画面的平均差<small>0 到 255</small></td><td>0</td><td>2.1</td><td>15.3</td><td>9.4</td><td>17.3</td><td>16.4</td></tr></table></div><ul>
+<li>限制全部放开时，画面与 Zing 平均只差 2.1，而 Zing 换一个种子平均差 20.4。所以外观变弱来自限制本身，不是程序出错。</li>
+<li>把人物范围外扩 1 格，或让每张参考图分开编码，都没有改善。</li>
+<li>让文字和背景也能看参考图后，风衣回来了。这说明未训练的模型会借文字和背景区域传递人物外观，ID 绑定切断了这条路。</li></ul>
+<h2>怎么算的</h2><ul>
+<li>画对：人物区域与各张参考图比 DINO 相似度，最像自己的参考图算对。这只说明没有认错人，颜色和细节仍可能不对。多人时只和同场的其他人比，单人时和全部外观比。UE 原片按同样方法全部判对。</li>
+<li>归属翻转：顺序颠倒前后，一次明显更像自己，另一次明显更像别人。</li>
+<li>查原因的部分只有 6 个场景、2 个种子，差一两次不能说明问题。小人物请以画面为准。</li></ul></main></html>
