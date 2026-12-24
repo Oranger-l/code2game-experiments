@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双人闯关 · 七关回放</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1216;color:#f2f4f7;margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--a:#a0ecce}main{max-width:1560px;margin:auto;padding:14px}button,select{background:#1b222a;color:#d7dfe7;border:1px solid #303944;border-radius:6px;padding:7px 11px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}button:hover{border-color:var(--a)}[aria-current=true]{background:var(--a);color:#101f1c}nav,footer,header,#chapters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:8px}header b{letter-spacing:.08em;color:var(--a)}header span,small{color:#a6b2bf;font-size:12px}section{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;margin:14px 0 0}article{min-width:0}.movie{display:grid;place-items:center;background:#080a0c;border-radius:8px;overflow:hidden}video{display:block;width:100%;max-height:calc(100vh - 172px);min-height:220px}aside{padding:4px 0}h1{margin:1px 0 6px;font-size:23px}p{margin:0 0 12px;color:#c8d2db}strong{color:var(--a);font-variant-numeric:tabular-nums}#chapters{display:grid;grid-template-columns:1fr 1fr}#chapters button{text-align:left;padding:6px}#chapters button span{display:block;font-size:11px;opacity:.74;font-variant-numeric:tabular-nums}footer{margin-top:9px}footer label{margin-left:auto}input{accent-color:var(--a)}#branch{color:#ffb89a;border-color:#98583e}#branch[aria-current=true]{color:#1c110c;background:#ffbc9e}#err{color:#ffba98}#time{font-variant-numeric:tabular-nums}small{display:block;margin-top:12px}
+@media(max-width:960px){section{grid-template-columns:1fr;gap:7px}nav{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}#chapters{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}main{padding:9px}h1{font-size:19px}video{min-height:0;max-height:62vh}button,select{padding:6px 8px}header span{font-size:11px}footer label{margin-left:0}}
+</style>
+<main><header><b>P3　/　双人闯关</b><span>全局 · 跟随 A · 跟随 B · Bare 全局　 /　 24 FPS</span></header>
+<nav id="tabs" aria-label="选择关卡"></nav>
+<section><article><div class="movie"><video muted playsinline controls preload="metadata"></video></div>
+<footer><button id="restart">从头播放</button><button id="branch">失败分支</button><select id="rate" aria-label="播放速度"><option value="0.5">0.5 ×</option><option value="1" selected>1 ×</option><option value="1.5">1.5 ×</option><option value="2">2 ×</option></select><label><input id="auto" type="checkbox" checked> 自动连播</label><button id="next">下一关 →</button></footer><div id="err"></div></article>
+<aside><strong id="time"></strong><h1></h1><p id="goal"></p><div id="chapters"></div>
+<small id="note"></small><small>点击阶段可从事件前约两秒回看。画面上方为原路线计时，绿色表示已触发。仅供观看，未展示训练标签。</small></aside></section></main>
+<script>
+const data=[{"name": "山寺", "title": "雪山古寺 · 越过滚石", "goal": "一人抢先穿过落石区触发钟声，另一人借机上山。两人接力升起石阶，抵达大钟。", "steps": ["冲过石阵", "途中鸣钟", "登上高台", "升起石阶", "抵达大钟", "通关"], "note": "通关后接钟楼失败分支，留意第二人的站位。", "n": 1607, "split": 1061, "t": [12.92, 15.79, 24.88, 27.96, 37.79, 42.71], "src": "02-84856801182a6cea.mp4"}, {"name": "丛林", "title": "丛林遗迹 · 夺回神像", "goal": "一人踩下配重石，另一人看准刀刃的间隙穿过石门。拿到神像后，沿升起的石阶撤出遗迹。", "steps": ["打开栅门", "穿过刀阵", "取出神像", "石阶升起", "逃出门廊", "通关"], "note": "留意全局视角中石阶升起与出口坍塌的先后顺序。", "n": 776, "split": 776, "t": [3.12, 14.62, 17.92, 23.21, 29.88, 30.83], "src": "03-9d770bdffc0fcc01.mp4"}, {"name": "工厂", "title": "工业高塔 · 登顶放塔", "goal": "两人借助吊笼和集装箱登高。先放下翻板跨过缺口，再登上屋顶解除塔锁。", "steps": ["爬上箱顶", "同伴上升", "放下翻板", "B登顶", "A登顶", "塔身摇动", "通关"], "note": "通关后接坠落分支，从吊升和攀爬的衔接处开始。", "n": 1247, "split": 816, "t": [3.71, 8.25, 11.21, 16.92, 21.08, 25.62, 32.5], "src": "04-918c12f2256d27f8.mp4"}, {"name": "风车村", "title": "山村风车 · 重启磨坊", "goal": "用配重升起平台，将同伴送上阁楼。风车恢复转动后，另一人还要安全避开扫过的叶片。", "steps": ["启动配重", "抵达阁楼", "启动风车", "躲开叶片", "通关"], "note": "通关后接被叶片击中的分支。对比同一位置的穿越时机。", "n": 1101, "split": 778, "t": [10.58, 17.62, 18.88, 26.38, 30.92], "src": "05-2fe43d4a52ed2eb0.mp4"}, {"name": "竹林", "title": "竹林峭壁 · 传递火种", "goal": "躲开落石与滚木，将火种送上峭壁。两人配合点燃烽火，架起最后一段梯子。", "steps": ["升起吊台", "穿过落石", "弹送火种", "拉起同伴", "提升火盆", "点燃烽火", "架设梯子", "通关"], "note": "先看全局中火盆的位置，再看两位角色的分工。", "n": 1075, "split": 1075, "t": [10.67, 17.12, 22.08, 31.67, 37.42, 38.33, 40.92, 43.29], "src": "06-57c4b448599a3417.mp4"}, {"name": "湖镇", "title": "湖镇水闸 · 薄冰渡口", "goal": "关闭水闸让冰面浮起，先让一人通过。冰面碎裂后，先过河的人要放下横杆帮助同伴渡过。", "steps": ["关闭水闸", "B过冰面", "横杆转出", "A抵达北岸", "通关"], "note": "观察薄冰碎裂前后两人各自可用的路线。", "n": 870, "split": 870, "t": [4.42, 10.67, 12.5, 19.42, 34.75], "src": "07-b2d11a722a519760.mp4"}, {"name": "城堡", "title": "城堡余震 · 逃离长街", "goal": "两人轮流压住机关，托住街上的断梁。利用余震抬起的横梁穿过最后一段街道，在楼体倒塌前撤到广场。", "steps": ["地震", "托起断梁", "交换分工", "穿过摆梁", "楼体倒塌", "通关"], "note": "通关后接撤离过晚的失败分支。", "n": 1328, "split": 941, "t": [0.5, 8.88, 16.5, 31.46, 35.88, 37.71], "src": "08-414023584ab66f51.mp4"}],get=id=>document.getElementById(id),v=document.querySelector('video');
+let cur=0;
+function clock(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function play(){v.playbackRate=Number(get('rate').value);v.play().catch(()=>{})}
+function jump(s){v.currentTime=s;play()}
+function button(parent,name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;get(parent).append(b);return b}
+function update(){
+ const d=data[cur],t=v.currentTime,lost=t>=d.split/24&&d.n>d.split;
+ get('time').textContent=(lost?'失败分支':'通关路线')+'　'+clock(t)+' / '+clock(d.n/24);
+ get('branch').setAttribute('aria-current',lost);
+ const pos=d.t.findIndex(x=>x>t);
+ Array.from(get('chapters').children).forEach((b,j)=>b.setAttribute('aria-current',!lost&&j===(pos<0?d.t.length-1:pos)));
+}
+function load(i,start=true){
+ cur=i;const d=data[i];get('err').textContent='';
+ Array.from(get('tabs').children).forEach((b,j)=>b.setAttribute('aria-current',j===i));
+ get('tabs').children[i].scrollIntoView({block:'nearest',inline:'nearest'});
+ document.querySelector('h1').textContent=d.title;get('goal').textContent=d.goal;
+ get('branch').hidden=d.n===d.split;get('branch').textContent='失败分支 · '+clock(d.split/24);
+ get('note').textContent=d.note;
+ get('chapters').replaceChildren();
+ d.t.forEach((x,j)=>{const b=button('chapters',d.steps[j],()=>jump(Math.max(0,x-2)));const s=document.createElement('span');s.textContent=clock(x);b.prepend(s)});
+ v.src=d.src;v.defaultPlaybackRate=Number(get('rate').value);update();if(start)play();
+}
+data.forEach((d,i)=>button('tabs','0'+(i+1)+'  '+d.name,()=>load(i)));
+get('rate').onchange=()=>v.playbackRate=Number(get('rate').value);
+get('restart').onclick=()=>jump(0);get('branch').onclick=()=>jump(data[cur].split/24);
+get('next').onclick=()=>load((cur+1)%data.length);
+v.ontimeupdate=update;v.onended=()=>{if(get('auto').checked&&cur+1<data.length)load(cur+1)};
+v.onerror=()=>get('err').textContent='视频加载失败，请刷新页面或打开单独视频。';
+load(0,false)
+</script></html>

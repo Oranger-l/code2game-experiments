@@ -1,7 +1,85 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T05:28:09.264602Z",
+  "updated_at": "2026-12-24T05:28:13.675395Z",
   "experiments": [
+    {
+      "id": "c2g-p3-seven-levels-20261224",
+      "title": "双人闯关 P3 · 七关完整回放与四条失败分支",
+      "description": "从山寺滚石到城堡余震，查看两位玩家如何分工、交接机关与避险。点选关卡或阶段可直接跳转。山寺、工厂、风车村和城堡在通关之后附有失败片段，从分歧前约两秒开始。\n\n左上为 Fine 全局，右上跟随 A，左下跟随 B，右下为 Bare 全局。上方阶段条读取关卡事件。各关保留原速，无音轨。\n\n本页展示关卡玩法与简化场景，完整路线包含训练切片之外的画面。历史版本仍在复核画面对齐与文字标注，展示数量不代表最终训练入库量。",
+      "tags": [
+        "code2game",
+        "UE5",
+        "P3",
+        "双人闯关",
+        "Proxy",
+        "多视角"
+      ],
+      "metrics": {
+        "关卡": 7,
+        "失败片段": 4,
+        "总时长": "5 分 33 秒",
+        "帧率": "24 fps"
+      },
+      "created_at": "2026-12-24T05:28:13.675395Z",
+      "assets": [
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/01-5f7392d614f2c2b0.html",
+          "kind": "html",
+          "label": "交互回放 · 七关连播、阶段跳转和失败分支",
+          "bytes": 8521,
+          "sha256": "5f7392d614f2c2b0f16d52889112b05b7a81217ed045d44189bb1a1cb4d1c327"
+        },
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/02-84856801182a6cea.mp4",
+          "kind": "video",
+          "label": "01  雪山古寺 · 越过滚石 · 通关与失败 · 67.0 秒",
+          "bytes": 2502543,
+          "sha256": "84856801182a6ceaacef1751686e66ec32c4e7c4d6591ca1a079b696b59f29fb"
+        },
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/03-9d770bdffc0fcc01.mp4",
+          "kind": "video",
+          "label": "02  丛林遗迹 · 夺回神像 · 全程通关 · 32.3 秒",
+          "bytes": 1518531,
+          "sha256": "9d770bdffc0fcc01be4b73225e7a8d1d2d27846f4b137f03e8c6dd6d31980e91"
+        },
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/04-918c12f2256d27f8.mp4",
+          "kind": "video",
+          "label": "03  工业高塔 · 登顶放塔 · 通关与失败 · 52.0 秒",
+          "bytes": 1927001,
+          "sha256": "918c12f2256d27f8b44fe42e3ee63462383c56f258e58f749e95ab9dcd3108b0"
+        },
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/05-2fe43d4a52ed2eb0.mp4",
+          "kind": "video",
+          "label": "04  山村风车 · 重启磨坊 · 通关与失败 · 45.9 秒",
+          "bytes": 1677515,
+          "sha256": "2fe43d4a52ed2eb03a1afcfd078065840bfdb4f59ad250d6531144be9e10d01d"
+        },
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/06-57c4b448599a3417.mp4",
+          "kind": "video",
+          "label": "05  竹林峭壁 · 传递火种 · 全程通关 · 44.8 秒",
+          "bytes": 2082033,
+          "sha256": "57c4b448599a34177847ed0e9b798f312aa00d5fd742575bcddfb2456c8c66d3"
+        },
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/07-b2d11a722a519760.mp4",
+          "kind": "video",
+          "label": "06  湖镇水闸 · 薄冰渡口 · 全程通关 · 36.2 秒",
+          "bytes": 1684243,
+          "sha256": "b2d11a722a5197604b41b5889df34771f5ac3a496b3b3f5729efe57a812cba78"
+        },
+        {
+          "path": "runs/c2g-p3-seven-levels-20261224/08-414023584ab66f51.mp4",
+          "kind": "video",
+          "label": "07  城堡余震 · 逃离长街 · 通关与失败 · 55.3 秒",
+          "bytes": 2066468,
+          "sha256": "414023584ab66f5137c4023b86da30f06527a661597d0fcb831d69642c773d55"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-v5-abc-20261223",
       "title": "OC-BindRoPE V5 · 同机位、跨机位与无地图对照",
