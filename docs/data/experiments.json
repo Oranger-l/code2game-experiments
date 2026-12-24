@@ -1,7 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T07:36:18.428358Z",
+  "updated_at": "2026-12-24T07:36:40.903480Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-check-20261223",
+      "title": "Reference 绑定检查 · V5 变差的原因",
+      "description": "同一组输入上比较五种配置：原生 Zing、只加路由、路由只管人和车（场景图走原生注意力），以及后两者加载 V5 权重。28 个案例，每例 3 个种子，共 420 段，没有新增训练。\n\nV5 背景变差主要来自背景绑定分支。场景图来自其他机位时，未训练的路由在 39 段中有 29 段照搬了场景图，V5 是 16 段，让背景走原生注意力后是 11 段，与 Zing 相同。双人互换参考图时，两种分配都绑对的次数从 Zing 的 5/21 升到 16/21。\n\n仍未解决：远景里的小人物绑不稳；单人占画面较大时，路由丢失的服装细节多于 Zing；把 Proxy 的楼面抹平或换成网格，仍画不出参考图里的玻璃幕墙。\n\n绑定次数按 DINO 相似度统计，小人物场景差值很小，请以画面为准。照搬场景图的判据是看过画面后补充的。测试录制未参与训练，部分地图与训练共享。每段 39 帧、24 fps，没有输入 RGB 首帧，UE 原片只用于核对。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "Proxy",
+        "Reference",
+        "Ablation"
+      ],
+      "metrics": {
+        "推理片段": 420,
+        "案例": 28,
+        "种子": 3,
+        "双人绑对 · Zing": "5/21",
+        "双人绑对 · 路由只管对象 + V5": "16/21",
+        "照搬场景图 · 路由未训练": "29/39",
+        "照搬场景图 · V5": "16/39",
+        "照搬场景图 · 路由只管对象 + V5": "11/39"
+      },
+      "created_at": "2026-12-24T07:36:40.903480Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-check-20261223/01-e3875f88c04be85e.html",
+          "kind": "html",
+          "label": "总览 · 五种配置的结果",
+          "bytes": 4964,
+          "sha256": "e3875f88c04be85eaa2091cbc1f230192cc3cd506ffcaecbecfab8e39ab128e2"
+        },
+        {
+          "path": "runs/c2g-ocbind-check-20261223/02-9b8486f5eff4c773.html",
+          "kind": "html",
+          "label": "双人交换参考图 · 8 例",
+          "bytes": 4691215,
+          "sha256": "9b8486f5eff4c7733dc7c9193807614f74995d8da91781031da7e5fcee3b802b"
+        },
+        {
+          "path": "runs/c2g-ocbind-check-20261223/03-b6ce30ad0542fd63.html",
+          "kind": "html",
+          "label": "场景图来自其他机位 · 8 例",
+          "bytes": 3119201,
+          "sha256": "b6ce30ad0542fd639b6e51e0cfa5780a4be25e2036ba895346790bfa7ad4ae32"
+        },
+        {
+          "path": "runs/c2g-ocbind-check-20261223/04-ff8a503af2ec5728.html",
+          "kind": "html",
+          "label": "移动镜头，单个角色 · 4 例",
+          "bytes": 2290981,
+          "sha256": "ff8a503af2ec57283c183313ed447f0f0e17a4f5ad29e4af6251ed1f541ec4a3"
+        },
+        {
+          "path": "runs/c2g-ocbind-check-20261223/05-dc7f3d2b49a01c2a.html",
+          "kind": "html",
+          "label": "车辆 · 4 例",
+          "bytes": 3629321,
+          "sha256": "dc7f3d2b49a01c2a3b19e0094462d6312ab3fa0e0b11f5bdd93d3c753b9b6e72"
+        },
+        {
+          "path": "runs/c2g-ocbind-check-20261223/06-695a106c470c350e.html",
+          "kind": "html",
+          "label": "楼面参考与 Proxy 不一致 · 4 例",
+          "bytes": 3815827,
+          "sha256": "695a106c470c350e6a066dac9a1a7f7c18c9d552b1656afafba9c6e85c09429f"
+        }
+      ]
+    },
     {
       "id": "c2g-p3-seven-levels-20261224",
       "title": "双人闯关 P3 · 七关完整回放与四条失败分支",

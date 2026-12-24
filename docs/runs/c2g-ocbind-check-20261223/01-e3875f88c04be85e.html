@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>绑定检查总览</title><style>
+:root{--bg:#f6f7f8;--fg:#1c2329;--dim:#5d6872;--line:#d5dade;--on:#0b6b5a;--bad:#b3261e;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6eaee;--dim:#98a3ad;--line:#2a323a;--on:#5fd6bd;--bad:#ff8a80;--card:#161c23}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;padding:18px}
+main{max-width:1500px;margin:auto}h1{font-size:19px;margin:0 0 4px}p{margin:0 0 12px;color:var(--dim);max-width:76ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--on);color:var(--on);font-weight:600}button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.scroll{overflow-x:auto}.stage{min-width:900px}.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:.34%;font-size:13px;padding:4px 0}.cols b{font-weight:600}.cols span{color:var(--dim)}
+video{width:100%;display:block;border-radius:4px;background:#0d1116}.bar{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}input[type=range]{flex:1;min-width:160px;accent-color:var(--on)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:500}.bad{color:var(--bad);font-weight:600}
+small{display:block;color:var(--dim);font-size:13px}.best{color:var(--on);font-weight:600}h2{font-size:16px;margin:24px 0 6px}li{margin:4px 0;max-width:76ch}ul{padding-left:20px;margin:0}td{vertical-align:top}main{max-width:1080px}</style><main><h1>V5 变差出在背景绑定，人物绑定仍有收益</h1>
+<p>28 个案例，3 个种子，5 种配置，共 420 段推理，没有新增训练。五列使用相同的 Proxy、参考图、提示词和种子。</p>
+<div class="scroll"><table><tr><th></th><th>原生 Zing</th><th>路由，未训练</th><th>路由只管对象，未训练</th><th>路由 + V5</th><th>路由只管对象 + V5</th></tr><tr><td>照搬场景图的视角或内容<small>场景图来自其他机位，39 段，越少越好</small></td><td class=best>11</td><td>29</td><td>13</td><td>16</td><td class=best>11</td></tr><tr><td>双人互换，两种分配都绑对<small>7 个角色 × 3 个种子，21 次，越多越好</small></td><td>5</td><td>7</td><td>9</td><td>15</td><td class=best>16</td></tr><tr><td>单人换图，两种参考都绑对<small>桥面跟拍，3 次，越多越好</small></td><td class=best>3</td><td>0</td><td>0</td><td class=best>3</td><td class=best>3</td></tr><tr><td>背景误差，场景图同机位<small>11 个案例，越低越好</small></td><td>7.8</td><td>8.1</td><td class=best>7.6</td><td>8.8</td><td>8.2</td></tr><tr><td>背景误差，场景图异机位<small>13 个案例，越低越好</small></td><td>34.3</td><td>52.3</td><td>35.1</td><td>38.9</td><td class=best>33.4</td></tr><tr><td>楼面变成玻璃幕墙<small>9 段给了玻璃参考，越多越好</small></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<h2>看到的结果</h2><ul>
+<li>未训练的路由最容易把画面变成场景图的视角。训练只补回一部分。把场景图交还给原生注意力后，次数回到 Zing 的水平。</li>
+<li>Zing 自己也会照搬场景图。城市两例的场景图取自其他街区，五列都画成了那个街区。</li>
+<li>城堡人物较大。后三列在三个种子里都换对了衣服，Zing 有一个种子没换，未训练的路由有一个种子画成了别的衣服。</li>
+<li>海岸、雾桥和红土地的人物很小，每帧只占约 3 到 8 个 token。雾桥里没有一列把风衣稳定画到对应的人身上，有些人仍是 Proxy 的色块。</li>
+<li>单人占画面较大时，未训练的路由会丢掉盔甲、盾牌等细节，Zing 保留得更好，V5 恢复了一部分。</li>
+<li>把 Proxy 里楼面的窗线抹平，或换成幕墙网格，楼面仍是石墙。只改 Proxy 粒度解决不了这个问题。</li></ul>
+<h2>怎么算的</h2><ul>
+<li>绑对：人物区域与两张参考图比 DINO 相似度，原分配和互换后都更像自己的参考图才算一次。海岸的 A 在 UE 原片上也分不清，已剔除。小人物场景的差值很小，请以画面为准。</li>
+<li>照搬场景图：背景更像场景图而不是 UE 原片。这条判据是看过画面后补充的，原先按 Proxy 边缘判断会漏掉城堡和红土地的部分失败。</li>
+<li>测试录制没有参与训练，但部分地图与训练共享。每段 39 帧，没有输入 RGB 首帧。</li></ul></main></html>
