@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T05:28:13.675395Z",
+  "updated_at": "2026-12-24T07:36:18.428358Z",
   "experiments": [
     {
       "id": "c2g-p3-seven-levels-20261224",
@@ -2695,81 +2695,6 @@
           "label": "冰雪公路驾驶（迎面来车） · 截帧",
           "bytes": 91414,
           "sha256": "16f407279acb2d93e07af23ba0abbc9d0371f10570f0fe659b52c4c5bc4701aa"
-        }
-      ]
-    },
-    {
-      "id": "c2g-explore-proxy-20261215-v5",
-      "title": "自由漫游 Proxy v4：雪林下山谷、海滩走跑、夜晚墓园（90-105 s 长片段）",
-      "description": "一批单人漫游片段，给 renderer 训练用。角色是 Echo：Game Animation Sample 的 motion matching 驱动隐藏的 UEFN 人体，在运行时用 IK retargeter 重定向到 Echo 身上（走、慢跑、急停、转身都来自动作匹配，不再是循环动画拼接）。上马、上车、长翅膀、骑狮鹫是插件功能：骑乘时 Echo 的身体改由隐藏的“姿态源”驱动（马术包的骑手动画与马的步态逐帧同相位）。上马 / 上狮鹫前她先走到马术包上马动作第一帧的站位和朝向，再播放该包的上马、下马动作；上车用 City Sample 的真人动捕上车动作（走到车门、开门、坐进去，结束姿势对准这辆车的驾驶座），之后是驾驶坐姿。飞行是穿过若干点的平滑样条，带前倾、爬升俯仰和转弯侧倾；翅膀是只显示翅膀材质分段的生物网格，从无到有地长出并在飞行中扇动；车门绕铰链开合，车轮按行驶距离滚动、前轮随转弯转向，车身贴合看得见的路面（按车轮下的路面高度和坡度摆放）。跟随相机在骑乘、驾驶、飞行时转到行进方向的后方，步行时人物朝着相机的方向走，遇到墙或植被时相机抬高越过而不是穿进去。\n\n本条目包含：\n- 雪林：下到冰封山谷：雪林（Snow Forest）：沿雪坡小路穿过松林走下山谷，途中两段小跑，最后在冰封的谷底停下（约 225 m，105 s）。\n- 海滩沿水线走与跑：热带海滨：沿海滩水线先走后跑，走跑交替两轮，全程约 300 m（91 s）。\n- 夜晚的幻想墓园：夜晚的墓园：从大门进入，走过下沉的墓地和石阶，再沿墓室之间的小街前行，途中两次停下张望（约 160 m，90 s）。\n\n本批三段都是 90-105 s 的连续长片段（新的长度标准），自动质检（朝向、取景、横移、滑步、漂浮、骨骼与相机跳变、遮挡、黑帧等）和三种粒度与真实画面的逐帧对齐（0.0 cm）全部通过。\n\n每段按 Proxy v4 导出：真实画面一趟（本页不公开）、粗（盒子世界）、中（1 m 网格简化 + 方块人）、细（0.25 m 网格 + 自身网格）三种粒度各一趟，外加深度、分割、法线和光流；全部 24 fps 固定步长、每个视角 1344×768；视角是 Echo 跟随、跟随整体的航拍机位，有坐骑或车辆时另有它的跟随视角（骑乘时 Echo 的跟随视角改为跟随坐骑）。各粒度那一趟与真实画面那一趟逐帧比对根节点、骨骼与相机（见指标）。本页视频是浏览器预览（2×2 拼接，每格 672×384，H.264 CRF 26）。\n\n已知问题：严格的逐帧校验要求每帧至少有两个不同的物体编号、画面不能近乎纯色；个别帧不满足（跟随或航拍机位短暂穿进一个替身，如盒子世界里实心的树冠，或整个画面只看到一个物体、一片均匀的雪地），校验因此标记为“flagged”（数据照常导出，可按帧过滤）。\n\n真实画面未公开：场景素材包的许可尚未核实。",
-      "tags": [
-        "code2game",
-        "ue5",
-        "proxy-v4",
-        "exploration",
-        "motion-matching",
-        "retargeting",
-        "beach",
-        "night",
-        "snow"
-      ],
-      "metrics": {
-        "snow_forest: frames (24 fps)": 2516,
-        "snow_forest: rgb stage validation": "passed",
-        "snow_forest: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
-        "snow_forest: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
-        "beach_shore: frames (24 fps)": 2173,
-        "beach_shore: rgb stage validation": "passed",
-        "beach_shore: styled stage validation": "passed",
-        "beach_shore: styled passes aligned with rgb": "all passed, max offset 0.0 cm",
-        "cemetery_night: frames (24 fps)": 2157,
-        "cemetery_night: rgb stage validation": "passed",
-        "cemetery_night: styled stage validation": "flagged in coarse/medium/fine (some frames show a single object or an almost uniform surface)",
-        "cemetery_night: styled passes aligned with rgb": "all passed, max offset 0.0 cm"
-      },
-      "created_at": "2026-12-16T04:56:42.065804Z",
-      "assets": [
-        {
-          "path": "runs/c2g-explore-proxy-20261215-v5/01-d3b102f68bdd62bb.mp4",
-          "kind": "video",
-          "label": "雪林：下到冰封山谷 · 粗 | 中 / 细 | 深度（跟随视角）",
-          "bytes": 11935966,
-          "sha256": "d3b102f68bdd62bb50203feb978a05c36a9fbc9c21a24a72e65a9f63e2c9b698"
-        },
-        {
-          "path": "runs/c2g-explore-proxy-20261215-v5/02-4a9bd698f3400fae.jpg",
-          "kind": "image",
-          "label": "雪林：下到冰封山谷 · 截帧",
-          "bytes": 56330,
-          "sha256": "4a9bd698f3400fae30999f80acc31587daa6c2bf75d6b46d37744b57a521fbe0"
-        },
-        {
-          "path": "runs/c2g-explore-proxy-20261215-v5/03-adecb882298fa544.mp4",
-          "kind": "video",
-          "label": "海滩沿水线走与跑 · 粗 | 中 / 细 | 深度（跟随视角）",
-          "bytes": 12606465,
-          "sha256": "adecb882298fa544f31a899ee6a45e63bed66d4b7391644d90e4197d5a7f3e0f"
-        },
-        {
-          "path": "runs/c2g-explore-proxy-20261215-v5/04-f16ab29a152b44f0.jpg",
-          "kind": "image",
-          "label": "海滩沿水线走与跑 · 截帧",
-          "bytes": 58993,
-          "sha256": "f16ab29a152b44f0c3757ff1a7f1e8b37d6b793d35751b74b8d96324126fac01"
-        },
-        {
-          "path": "runs/c2g-explore-proxy-20261215-v5/05-10f2f18cc987a882.mp4",
-          "kind": "video",
-          "label": "夜晚的幻想墓园 · 粗 | 中 / 细 | 深度（跟随视角）",
-          "bytes": 14051191,
-          "sha256": "10f2f18cc987a88213e880367faeba074a713b065b644df3b2f32bd6b39e8292"
-        },
-        {
-          "path": "runs/c2g-explore-proxy-20261215-v5/06-70062b9b2bdfbb0b.jpg",
-          "kind": "image",
-          "label": "夜晚的幻想墓园 · 截帧",
-          "bytes": 72907,
-          "sha256": "70062b9b2bdfbb0bf576b39159c721dc774997294b326af425c212071d68403e"
         }
       ]
     },
