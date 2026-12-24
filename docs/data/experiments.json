@@ -1,7 +1,169 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T11:19:28.849282Z",
+  "updated_at": "2026-12-24T11:19:34.418451Z",
   "experiments": [
+    {
+      "id": "c2g-p3-nine-rgb-20261224",
+      "title": "双人闯关 P3 · 九关 RGB 与同帧 Proxy 对比",
+      "description": "默认播放 UE 渲染的 RGB。选关后可在单画面和四格间切换，暂停后用 ±1 帧核对动作。左上 RGB，右上 Fine，左下 Mid，右下 Bare。四格取自同一相机和帧号，其中早期七关的 Proxy 轻微裁切以补偿视野差异。\n\n灯笼守望、地铁末班车和山村风车的整关 RGB 保留 1344 × 768 分辨率，四格每格 840 × 480。另附山村风车跟随 A 的 8 秒原尺寸 RGB 片段（高码率转码）。其余六关 RGB 为 1232 × 704，四格每格 560 × 320。整关视频均经网页转码。\n\n通关过程按阶段切换全局和两位玩家视角。灯笼、地铁、山寺、工厂、风车村和城堡另附失败分支。原速，无音轨。此处供查看玩法与画面，包含训练切片之外的片段。",
+      "tags": [
+        "code2game",
+        "UE5",
+        "P3",
+        "双人闯关",
+        "RGB",
+        "Proxy"
+      ],
+      "metrics": {
+        "关卡": 9,
+        "失败分支": 6,
+        "全程": "7 分 22.5 秒",
+        "帧率": "24 fps"
+      },
+      "created_at": "2026-12-24T11:19:34.418451Z",
+      "assets": [
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/01-bfc0f50e34b5ff04.html",
+          "kind": "html",
+          "label": "九关播放器 · RGB、同帧四格和逐帧查看",
+          "bytes": 13445,
+          "sha256": "bfc0f50e34b5ff04de595d1b1a6d0e9d730a3380cb92f7e0c15cc376680ec71c"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/02-a7f09f3048158faf.mp4",
+          "kind": "video",
+          "label": "01  灯笼守望 · 村街避光 · 高清 RGB · 60.8 秒",
+          "bytes": 21487408,
+          "sha256": "a7f09f3048158fafe20a58146a41c379f9bf573e14dcc0b68310d6edd7433f32"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/03-f4678fd71761345a.mp4",
+          "kind": "video",
+          "label": "01  灯笼守望 · 村街避光 · RGB / Fine / Mid / Bare 同帧四格 · 60.8 秒",
+          "bytes": 12926239,
+          "sha256": "f4678fd71761345ab03a17b658a40b27ec92c3a9588923eb65a7d783f55f5816"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/04-abc981fc967b4e4c.mp4",
+          "kind": "video",
+          "label": "02  地铁末班车 · 越过轨道 · 高清 RGB · 48.2 秒",
+          "bytes": 20055839,
+          "sha256": "abc981fc967b4e4c93fe6987b59449f307462971998e1f8bff39fcfef4847b88"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/05-b624c096a97bbbf1.mp4",
+          "kind": "video",
+          "label": "02  地铁末班车 · 越过轨道 · RGB / Fine / Mid / Bare 同帧四格 · 48.2 秒",
+          "bytes": 11430319,
+          "sha256": "b624c096a97bbbf18bf5ac877ee26b1323537df6419d157086a59c6877960014"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/06-719e948b94822509.mp4",
+          "kind": "video",
+          "label": "03  雪山古寺 · 越过滚石 · 高清 RGB · 67.0 秒",
+          "bytes": 15040846,
+          "sha256": "719e948b94822509b6201b86e5d97091ebcb9171ce25e8d8cf1d2ad42f5ddbd9"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/07-fa0791c738ed3b2f.mp4",
+          "kind": "video",
+          "label": "03  雪山古寺 · 越过滚石 · RGB / Fine / Mid / Bare 同帧四格 · 67.0 秒",
+          "bytes": 5915337,
+          "sha256": "fa0791c738ed3b2fa53a996de43ac325c0df0ea2ec1be5d334f64107f52b8320"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/08-5d2660d338e2e4e6.mp4",
+          "kind": "video",
+          "label": "04  丛林遗迹 · 夺回神像 · 高清 RGB · 32.3 秒",
+          "bytes": 9237065,
+          "sha256": "5d2660d338e2e4e6cdc7176ffed617a59b85709c0761566cf7ef883ed0c41319"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/09-9ac558b5ae11277f.mp4",
+          "kind": "video",
+          "label": "04  丛林遗迹 · 夺回神像 · RGB / Fine / Mid / Bare 同帧四格 · 32.3 秒",
+          "bytes": 3802971,
+          "sha256": "9ac558b5ae11277f13b5f8e7863c65da0ed47d363dde376735be803ad798472f"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/10-5e1711c011af727c.mp4",
+          "kind": "video",
+          "label": "05  工业高塔 · 登顶放塔 · 高清 RGB · 52.0 秒",
+          "bytes": 12996358,
+          "sha256": "5e1711c011af727caa66749a1a5508c5972cb246e8723fc7c1ea484f706040ec"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/11-23c01fd54a28e627.mp4",
+          "kind": "video",
+          "label": "05  工业高塔 · 登顶放塔 · RGB / Fine / Mid / Bare 同帧四格 · 52.0 秒",
+          "bytes": 5196851,
+          "sha256": "23c01fd54a28e62724765f73b178c165545849b8fb831b7982b7e209eee2a670"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/12-b98acec5310f7072.mp4",
+          "kind": "video",
+          "label": "06  山村风车 · 重启磨坊 · 高清 RGB · 45.9 秒",
+          "bytes": 24415955,
+          "sha256": "b98acec5310f7072253ee36396f23622ea85caf021206c785e3ccc837e24a51c"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/13-ea0d780b236400f9.mp4",
+          "kind": "video",
+          "label": "06  山村风车 · 重启磨坊 · RGB / Fine / Mid / Bare 同帧四格 · 45.9 秒",
+          "bytes": 21974990,
+          "sha256": "ea0d780b236400f996f6af97ccb67a15f6f294818026357aaab9f40b6d3a61c8"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/14-59bcc1c71a39ed6b.mp4",
+          "kind": "video",
+          "label": "07  竹林峭壁 · 传递火种 · 高清 RGB · 44.8 秒",
+          "bytes": 12794894,
+          "sha256": "59bcc1c71a39ed6bd48af942bc11c3acec5604df658df8135acbc5386d91d6b0"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/15-59b0cf09255eba59.mp4",
+          "kind": "video",
+          "label": "07  竹林峭壁 · 传递火种 · RGB / Fine / Mid / Bare 同帧四格 · 44.8 秒",
+          "bytes": 5200739,
+          "sha256": "59b0cf09255eba59ec3fd2457fac3d1997e48248770263268aca69568df6f3d1"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/16-7353a36636ec317f.mp4",
+          "kind": "video",
+          "label": "08  湖镇水闸 · 薄冰渡口 · 高清 RGB · 36.2 秒",
+          "bytes": 9956895,
+          "sha256": "7353a36636ec317fa9f9ff43d748d69df55d75c1d80c37b187ea41f08e04d8e5"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/17-47f024e90c9cfc72.mp4",
+          "kind": "video",
+          "label": "08  湖镇水闸 · 薄冰渡口 · RGB / Fine / Mid / Bare 同帧四格 · 36.2 秒",
+          "bytes": 4049347,
+          "sha256": "47f024e90c9cfc7252de617c0ab468537da93418a42aff12491c157af771fb20"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/18-93a047f06d7e7183.mp4",
+          "kind": "video",
+          "label": "09  城堡余震 · 逃离长街 · 高清 RGB · 55.3 秒",
+          "bytes": 15268290,
+          "sha256": "93a047f06d7e71831cb5157743d9280fbeef49d7e599105193ffc6686038e10b"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/19-2b51a45cb654ae3a.mp4",
+          "kind": "video",
+          "label": "09  城堡余震 · 逃离长街 · RGB / Fine / Mid / Bare 同帧四格 · 55.3 秒",
+          "bytes": 5826267,
+          "sha256": "2b51a45cb654ae3a199af55c604cead22fdf348b0f3778c1d45e7a3f228af42a"
+        },
+        {
+          "path": "runs/c2g-p3-nine-rgb-20261224/20-9a3ea77806d00b50.mp4",
+          "kind": "video",
+          "label": "山村风车 · 跟随 A 穿过叶片 · RGB · 高码率转码",
+          "bytes": 18555338,
+          "sha256": "9a3ea77806d00b503aa7e8034e32dd75ecfc816fa55cd9a941d79d458feecb6e"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-check-20261223",
       "title": "Reference 绑定检查 · V5 变差的原因",
