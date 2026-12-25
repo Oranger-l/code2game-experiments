@@ -1,7 +1,69 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:31:59.398527Z",
+  "updated_at": "2026-12-25T11:32:04.620802Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-id-trained-20261225",
+      "title": "按 ID 绑定参考图 · 训练 400 步后与 Zing 对比",
+      "description": "每个人有一个 ID，背景是 ID 0，每个 ID 的区域只能看自己的参考图，位置编码用模型自带的。用 383 段玩家视角片段训练 400 步，并用同样的片段和步数训练普通 Zing 作为公平对照。\n\n17 个场景、84 个人次里，ID 绑定画对 82，对照 69，原生 Zing 57。参考图顺序颠倒后，对照有 22/66 个人次穿成对方的衣服，ID 绑定是 0/66。单人场景两种方法训练后都全部画对，说明单人变好来自训练本身，多人画对主要靠 ID 绑定。\n\n三人和四人场景没有参与训练，ID 绑定仍画对近处主角 12/12、远处路人 26/30，对照是 6/12 和 9/30。两件没练过的衣服，两种方法接近，ID 绑定 22/24，对照 23/24。\n\n仍有问题：城堡的场景图来自其他机位，训练后两种方法都没有画出草地和建筑，变成了沙地和灰墙；远处穿风衣的路人不稳定。\n\n画对按 DINO 相似度统计，只说明没有认错人，颜色和细节请以画面为准。每段 39 帧、24 fps，没有输入 RGB 首帧，UE 原片只用于核对。部分测试地图与训练共享。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "Proxy",
+        "Reference",
+        "Instance ID",
+        "LoRA"
+      ],
+      "metrics": {
+        "场景": 21,
+        "种子": 3,
+        "训练步数": 400,
+        "训练片段": 383,
+        "人物画对 · Zing": "57/84",
+        "人物画对 · Zing 同样训练": "69/84",
+        "人物画对 · ID 绑定": "82/84",
+        "衣服对调 · Zing 同样训练": "22/66",
+        "衣服对调 · ID 绑定": "0/66"
+      },
+      "created_at": "2026-12-25T11:32:04.620802Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-id-trained-20261225/01-5a3d205ac89e2475.html",
+          "kind": "html",
+          "label": "总览 · 结果和做法",
+          "bytes": 5654,
+          "sha256": "5a3d205ac89e24753306b51be3f61f7d00308365b912b35b36e86841fe034278"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-trained-20261225/02-4200ade88049de0f.html",
+          "kind": "html",
+          "label": "普通双人 · 4 例",
+          "bytes": 2545837,
+          "sha256": "4200ade88049de0fc8e13401d17d8cef4f90f505f4c870898acfe0e367253b87"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-trained-20261225/03-220f67e75a04e373.html",
+          "kind": "html",
+          "label": "换位和同色 · 两人 7 例",
+          "bytes": 7620025,
+          "sha256": "220f67e75a04e373930cffb864437332fac89f9d88ebe3bc113148d418810182"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-trained-20261225/04-f5b9a64c811a4dd1.html",
+          "kind": "html",
+          "label": "三人和四人 · 4 例",
+          "bytes": 2769660,
+          "sha256": "f5b9a64c811a4dd1e2766b52baff858ac1eeb665b330c9d0cb41fff90f71bd73"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-trained-20261225/05-2b43ecfc528798dd.html",
+          "kind": "html",
+          "label": "正面和转身 · 单人 6 例",
+          "bytes": 6260445,
+          "sha256": "2b43ecfc528798dd45f05a329ed2080b0bd664d101148b1221fda674524bbaac"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-id-20261224",
       "title": "按 ID 绑定参考图 · 未训练对比",

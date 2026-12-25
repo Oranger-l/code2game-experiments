@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按 ID 绑定参考图</title><style>:root{--bg:#f6f7f8;--fg:#1c2329;--dim:#5d6872;--line:#d5dade;--on:#0b6b5a;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6eaee;--dim:#98a3ad;--line:#2a323a;--on:#5fd6bd;--card:#161c23}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;padding:18px}
+main{max-width:1500px;margin:auto}h1{font-size:19px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 6px}p{margin:0 0 12px;color:var(--dim);max-width:76ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--on);color:var(--on);font-weight:600}button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.scroll{overflow-x:auto}.stage{min-width:900px}.cols{display:grid;gap:.4%;font-size:13px;padding:4px 0}.cols b{font-weight:600}.cols span{color:var(--dim)}
+video{width:100%;display:block;border-radius:4px;background:#0d1116}.bar{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}input[type=range]{flex:1;min-width:160px;accent-color:var(--on)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:500}
+small{display:block;color:var(--dim);font-size:13px}.best{color:var(--on);font-weight:600}li{margin:4px 0;max-width:76ch}ul{padding-left:20px;margin:0}main{max-width:1080px}</style><main><h1>训练后，ID 绑定在多人场景里不再认错人，单人外观与 Zing 相当</h1>
+<p>规则没有变：每个人有一个 ID，背景是 ID 0；每个 ID 的区域只能看自己的参考图；位置编码用模型自带的。四列的 Proxy、参考图、提示词和种子都相同。</p>
+<p>“Zing，同样训练”是公平对照：片段、步数和学习率与 ID 绑定完全一样，只是不加 ID 限制。</p>
+<h2>人物画对的次数</h2><div class="scroll"><table><tr><th></th><th>Zing</th><th>Zing，同样训练</th><th>ID 绑定，未训练</th><th>ID 绑定，训练后</th></tr><tr><td>正面<small>单人，正对镜头</small></td><td class=best>9/9</td><td class=best>9/9</td><td>2/9</td><td class=best>9/9</td></tr><tr><td>转身<small>单人，在镜头前转身</small></td><td>6/9</td><td class=best>9/9</td><td>4/9</td><td class=best>9/9</td></tr><tr><td>换位<small>两人在画面上交叉</small></td><td>11/18</td><td>16/18</td><td>10/18</td><td class=best>18/18</td></tr><tr><td>同色<small>两人 Proxy 颜色相近</small></td><td>16/24</td><td>17/24</td><td>16/24</td><td class=best>22/24</td></tr><tr><td>双人<small>两人，颜色不同，不交叉</small></td><td>15/24</td><td>18/24</td><td>16/24</td><td class=best>24/24</td></tr><tr><td>以上合计<small>17 个场景</small></td><td>57/84</td><td>69/84</td><td>48/84</td><td class=best>82/84</td></tr><tr><td>以上合计，参考图颠倒<small>输入相同，只颠倒参考图顺序</small></td><td>52/84</td><td>60/84</td><td>48/84</td><td class=best>81/84</td></tr><tr><td>其中没练过的衣服<small>长风衣和黑外套</small></td><td>20/24</td><td class=best>23/24</td><td>10/24</td><td>22/24</td></tr><tr><td>三人和四人 · 近处的主角<small>4 个场景</small></td><td>4/12</td><td>6/12</td><td>11/12</td><td class=best>12/12</td></tr><tr><td>三人和四人 · 远处的路人<small>4 个场景</small></td><td>1/30</td><td>9/30</td><td>3/30</td><td class=best>26/30</td></tr><tr><td>颠倒参考图后衣服对调<small>两人场景，越少越好</small></td><td>27/66</td><td>22/66</td><td class=best>0/66</td><td class=best>0/66</td></tr><tr><td>背景与 UE 原片的相似度<small>17 个场景，满分 1</small></td><td>0.59</td><td class=best>0.67</td><td>0.56</td><td class=best>0.67</td></tr></table></div>
+<h2>看到的结果</h2><ul>
+<li>单人变好来自训练本身。Zing 用同样的片段训练后，单人也全部画对。</li>
+<li>多人画对主要靠 ID 绑定。Zing 训练后有进步，但参考图换个顺序，仍有三分之一的人穿成对方的衣服，ID 绑定一次都没有。</li>
+<li>三人和四人场景没有参与训练，ID 绑定仍把近处的主角全部画对，远处的路人大多画对。</li>
+<li>长风衣和黑外套没有参与训练。这一项两种方法接近，ID 绑定没有优势，主要错在峡谷里远处穿风衣的路人。</li>
+<li>背景平均来看两种方法一样，都比训练前更接近 UE 原片。</li>
+<li>城堡是例外。它的场景图来自其他机位，训练前是照搬场景图，训练后两种方法都画成了沙地和灰墙，草地和建筑没有出来。</li></ul>
+<h2>怎么做的</h2><ul>
+<li>训练：383 段玩家视角片段，每段 39 帧，训练 400 步，每步 8 段。测试录制、同轨迹重录和同一关卡都已排除，但部分地图与训练共享。</li>
+<li>画对：人物区域与各张参考图比 DINO 相似度，最像自己的参考图算对。这只说明没有认错人，颜色和细节仍可能不对。</li>
+<li>对调：参考图顺序颠倒前后，一次明显更像自己，另一次明显更像别人。</li>
+<li>没有输入 RGB 首帧，UE 原片只用于核对。小人物请以画面为准。</li></ul></main></html>
