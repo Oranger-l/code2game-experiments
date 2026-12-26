@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE5 关卡 · 完整 RGB 回放</title>
+<style>
+:root{color-scheme:dark;--bg:#101315;--panel:#191e21;--line:#2c3438;--soft:#a9b7bc;--mint:#93efcf;--deep:#223e37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f1f5f5;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1700px;margin:auto;padding:clamp(9px,1.35vw,20px)}
+header,.row,.tools,.title,#tabs,.caption,.heading{display:flex;align-items:center}
+header,.row,.heading{justify-content:space-between;gap:10px}
+header{color:var(--soft);font-size:12px;margin:0 0 12px}
+header strong{color:#f4fbfa;display:flex;align-items:center;gap:8px;font-size:13px}
+header strong:before{content:"";display:block;width:12px;height:12px;border-radius:3px;background:var(--mint);box-shadow:inset -5px 0 #43977b}
+.mono,time{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{background:none;text-align:left}
+button:hover{background:#232a2e}
+button:focus-visible,select:focus-visible,video:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#tabs{gap:6px;min-width:0;flex-wrap:wrap}
+#tabs button{padding:8px 13px;display:flex;align-items:center;gap:9px;border-radius:7px;background:var(--panel);font-weight:600}
+#tabs button:hover{background:#30383b}
+#tabs button[aria-pressed=true]{color:#0e2420;background:var(--mint)}
+#tabs .mono{opacity:.72}
+.tools{flex-shrink:0;gap:7px}
+select,#full{height:35px;background:var(--panel);border-radius:6px;border:1px solid var(--line);font-size:13px}
+select{padding:0 7px}
+#full{display:grid;place-items:center;width:36px}
+#full:hover,select:hover{background:#293033}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,24vw,335px);gap:clamp(12px,1.4vw,20px);margin-top:14px}
+.screen{min-width:0}
+#stage{position:relative;overflow:hidden;background:#050607;border-radius:9px;aspect-ratio:7/4;max-height:max(235px,calc(100vh - 196px));width:100%}
+video{display:block;width:100%;height:100%;object-fit:contain}
+#stage:fullscreen,#stage.expand{position:fixed;inset:0;width:100%;height:100%;z-index:10;max-height:none;border-radius:0;aspect-ratio:auto}
+#close{display:none;position:absolute;right:14px;top:12px;padding:7px 12px;border-radius:6px;background:#101315dc}
+#stage.expand #close,#stage:fullscreen #close{display:block}
+#error{position:absolute;inset:30% 0 auto;text-align:center}
+#error button{background:var(--mint);color:#112823;padding:5px 10px;border-radius:5px}
+.caption{gap:10px;flex-wrap:wrap;margin-top:12px}
+#clock{color:var(--mint);font-weight:600;min-width:4.2em}
+#current{font-size:16px}
+#hint{margin:3px 0 0;color:#ced8db}
+aside{min-width:0}
+.heading{margin:2px 0 6px}
+h1{font-size:17px;margin:0;line-height:1.42}
+#mode{color:var(--mint);background:var(--deep);font-size:12px;padding:2px 8px;border-radius:5px;white-space:nowrap}
+#goal{margin:0 0 12px;color:#d5dfe1;line-height:1.65}
+.section{color:var(--soft);font-size:12px;border-top:1px solid var(--line);padding:12px 0 6px}
+#steps{display:grid;gap:4px}
+#steps button{width:100%;display:grid;align-items:center;grid-template-columns:15px auto 1fr;gap:8px;padding:8px 10px;font-size:14px;border-radius:6px;color:#dae1e3}
+#steps button:before{content:"";height:7px;width:7px;justify-self:center;border:1px solid #7a888d;border-radius:50%}
+#steps button time{margin-right:3px;color:var(--soft)}
+#steps button[aria-current=step]{background:var(--deep);color:var(--mint);font-weight:600}
+#steps button[aria-current=step] time{color:inherit}
+#steps button[aria-current=step]:before{border-color:transparent;background:var(--mint);box-shadow:0 0 0 3px #93efcf24}
+@media(max-width:940px){
+.row{flex-wrap:wrap}#tabs button{font-size:13px;gap:5px;padding:7px 9px}.grid{grid-template-columns:minmax(0,1fr) 220px;gap:10px}#steps button{gap:5px;padding:7px;font-size:13px}
+}
+@media(max-width:740px){
+main{padding:10px}.grid{display:block;margin-top:9px}
+.row{gap:8px}header{margin-bottom:9px}header strong{font-size:12px}header .mono{font-size:11px}
+#tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#tabs button{font-size:13px;padding:7px 3px;justify-content:center;height:100%;line-height:1.4;text-align:center}
+#tabs button .mono{display:none}.tools{margin-left:auto}#full,select{height:31px}
+#stage{max-height:none}.caption{margin-top:9px}#current{font-size:15px}
+#hint,#goal{font-size:13px}aside{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+h1{font-size:15px}#goal{margin-bottom:5px}.section{padding:4px 0 5px;border:none}
+#steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#steps button{background:var(--panel);grid-template-columns:auto 1fr;font-size:13px;padding:8px}
+#steps button:before{display:none}#steps button time{font-size:11px}
+}
+@media(max-width:360px){header .mono{display:none}#steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>UE5 · 完整 RGB · 设计预览</strong><span class="mono">24 FPS &nbsp; / &nbsp; 无声回放</span></header>
+<div class="row">
+<nav id="tabs" aria-label="选择关卡"></nav>
+<div class="tools">
+<select id="rate" aria-label="播放速度"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="full" aria-label="全屏播放" title="全屏播放"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+</div></div>
+<div class="grid">
+<section class="screen">
+<div id="stage">
+<video controls playsinline muted preload="auto" aria-label="完整关卡回放"></video>
+<button id="close">退出全屏</button>
+<div id="error" role="alert" hidden>视频加载失败　<button id="retry">重试</button></div>
+</div>
+<div class="caption"><span class="mono" id="clock"></span><strong id="current"></strong></div>
+<p id="hint"></p>
+</section>
+<aside>
+<div class="heading"><h1 id="title"></h1><span id="mode"></span></div>
+<p id="goal"></p>
+<div class="section">关卡流程　·　点击步骤跳转</div>
+<nav id="steps" aria-label="关卡步骤"></nav>
+</aside></div>
+</main>
+<script>
+const data=[{"title": "神殿 · 倒柱搭桥", "mode": "双人", "goal": "两人轮流踩下踏板，送同伴上升。放倒石柱后，两人在近岸会合。", "frames": 826, "src": "02-9ac57e5828f5dfb1.mp4", "steps": [[0, "先上石台", "从俯视画面找出石柱和第一座升降台。"], [3, "同伴踩下踏板", "第一座石台升起，送第一人到达高处。"], [9, "交换分工", "第二人站稳后，第一人踩下另一块踏板。"], [17, "放倒巨柱", "第二人触发机关，石柱缓缓倒向断口。"], [23, "近岸会合", "两人在石柱旁会合。这次回放到此岸为止，没有过桥动作。"]]}, {"title": "山城 · 沿墙避石", "mode": "单人", "goal": "先放出滚石，再躲开身后的追石。利用滚石撞开的通道登上外廊。", "frames": 798, "src": "03-bbef2d4034fa2016.mp4", "steps": [[0, "启动机关", "角色靠近坡顶的机关，放出第一块滚石。"], [4, "观察第一块石头", "俯视镜头中，滚石沿斜坡加速，最后停在坡沿。"], [10, "避开追石", "第二块石头紧随而来，留意角色与墙边的距离。"], [17, "撞开支撑", "第一块石头再次滚动，撞上外廊的支撑。"], [20, "登上外廊", "通道落下后，角色顺势走上长廊。"], [24, "升起信标", "留意长廊旁的信标随牵引升起。"]]}, {"title": "宫殿 · 一绳双门", "mode": "双人", "goal": "高处的人先开门放同伴通过，再由下方的人反过来开路。最后切断绳索，放下木桥。", "frames": 1004, "src": "04-1ee57a5284bd5feb.mp4", "steps": [[0, "上下分路", "俯瞰城墙，找到上层与下层两条并行路线。"], [6, "上层转动绞盘", "上层角色操作绞盘，下层的门随之打开。"], [11, "踩住门闩", "下层角色通过第一道门，踩下踏板固定门扇。"], [16, "下层为同伴开门", "下层角色操作机关，上层角色穿过第二道门。"], [27, "断绳放桥", "上层角色切断绳索，挡板倒下，接通上下两路。"], [33, "登上终点台阶", "下层角色登上木桥，等最后一道门打开后抵达终点。"]]}];
+const $=id=>document.getElementById(id);
+const video=document.querySelector('video'), tabs=$('tabs'), steps=$('steps'), stage=$('stage');
+let index=-1, step=-1, pending=null;
+function time(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function update(){
+  const item=data[index], t=video.currentTime;
+  $('clock').textContent=time(t)+' / '+time(item.frames/24);
+  let n=0;
+  while(n+1<item.steps.length && t+0.00001>=item.steps[n+1][0])n++;
+  if(step===n)return;
+  step=n;
+  Array.from(steps.children).forEach((el,i)=>el.setAttribute('aria-current',i===n?'step':'false'));
+  $('current').textContent=item.steps[n][1];
+  $('hint').textContent=item.steps[n][2];
+}
+function jump(t){
+  if(video.readyState<1){pending=t;return}
+  pending=null;video.currentTime=t;update();
+}
+function load(i){
+  video.pause();index=i;step=-1;pending=null;
+  const item=data[i];
+  $('error').hidden=true;
+  for(const k of ['title','goal','mode'])$(k).textContent=item[k];
+  Array.from(tabs.children).forEach((el,k)=>el.setAttribute('aria-pressed',k===i));
+  steps.replaceChildren();
+  item.steps.forEach(([t,label,hint])=>{
+    const el=document.createElement('button'),stamp=document.createElement('time');
+    stamp.textContent=time(t);el.title=hint;el.append(stamp,document.createTextNode(label));
+    el.onclick=()=>jump(t);
+    steps.append(el);
+  });
+  video.defaultPlaybackRate=Number($('rate').value);
+  video.src=item.src;video.load();video.playbackRate=video.defaultPlaybackRate;
+  update();
+}
+data.forEach((item,i)=>{
+  const el=document.createElement('button'),num=document.createElement('span');
+  num.className='mono';num.textContent=String(i+1).padStart(2,'0');
+  el.append(num,document.createTextNode(item.title));
+  el.onclick=()=>{if(index!==i)load(i)};
+  tabs.append(el);
+});
+$('rate').onchange=()=>{video.playbackRate=video.defaultPlaybackRate=Number($('rate').value)};
+video.onratechange=()=>{
+  if(Array.from($('rate').options).some(v=>Number(v.value)===video.playbackRate))$('rate').value=String(video.playbackRate);
+};
+video.onloadedmetadata=()=>{if(pending!==null)jump(pending);update()};
+video.ontimeupdate=video.onseeked=video.onseeking=video.onended=update;
+video.onerror=()=>{$('error').hidden=!video.error};
+$('retry').onclick=()=>load(index);
+$('full').onclick=async()=>{
+  try{await stage.requestFullscreen()}
+  catch{if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();return}catch{}}stage.classList.add('expand')}
+};
+$('close').onclick=()=>{
+  if(document.fullscreenElement)document.exitFullscreen();
+  stage.classList.remove('expand');
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stage.classList.remove('expand')});
+function byHash(){
+  const n=Number(location.hash.slice(1));
+  load(Number.isInteger(n)&&n>=1&&n<=data.length?n-1:0);
+}
+window.addEventListener('hashchange',byHash);
+byHash();
+</script>
+</body>
+</html>
