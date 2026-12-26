@@ -1,7 +1,70 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T20:49:46.027010Z",
+  "updated_at": "2026-12-26T20:49:50.047610Z",
   "experiments": [
+    {
+      "id": "c2g-ocbind-id-caption-20261226",
+      "title": "按 ID 绑定参考图 · 写清场景描述后的前后对比",
+      "description": "上一版的 prompt 只有一句“两个人在场景里移动”，没有描述场景。这一版按模型自带的规范，为每段写清地面、建筑、材质、光线、天气和镜头，再从头训练 400 步。场景图、Proxy、人物参考图和种子都与上一版相同。\n\n背景明显变好：14 个场景图来自其他机位的场景里，布局和明暗与 UE 原片的相似度从 0.61 升到 0.74，颜色误差从 17.5 降到 12.7。城堡的草地、屋顶和石墙，路口的黄色斑马线，金色草坡和赛道都画出来了。\n\n人物绑定没有退步：画对 82/84，参考图换顺序后衣服对调仍是 0/66。普通 Zing 用同样的 prompt 和片段训练后，背景同样变好，但人物只画对 70/84，换顺序后有 31/66 会对调。\n\n描述里不写任何衣服，人物外观只来自各自 ID 的参考图。测试描述是看着 UE 原片写的，使用新 prompt 的三列完全相同。训练时还剔除了 20 段有问题的片段，所以训练后的变化不全是 prompt 的作用。铁丝网外这个场景的背景仍然不稳。\n\n画对按 DINO 相似度统计，只说明没有认错人，细节请以画面为准。每段 39 帧、24 fps，没有输入 RGB 首帧，UE 原片只用于核对。",
+      "tags": [
+        "OC-BindRoPE",
+        "Zing",
+        "Proxy",
+        "Reference",
+        "Instance ID",
+        "Caption",
+        "LoRA"
+      ],
+      "metrics": {
+        "场景": 21,
+        "种子": 3,
+        "训练步数": 400,
+        "训练片段": 366,
+        "背景布局相似度 · 上一版": 0.61,
+        "背景布局相似度 · 这一版": 0.74,
+        "人物画对 · 上一版": "82/84",
+        "人物画对 · 这一版": "82/84",
+        "人物画对 · Zing 同样训练": "70/84"
+      },
+      "created_at": "2026-12-26T20:49:50.047610Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ocbind-id-caption-20261226/01-684cf3aec16578a0.html",
+          "kind": "html",
+          "label": "总览 · 前后对比",
+          "bytes": 6105,
+          "sha256": "684cf3aec16578a092e4568456fde3db0cd104a83e35e1ecd6356b2783f38298"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-caption-20261226/02-a5604a6904ffadc9.html",
+          "kind": "html",
+          "label": "普通双人 · 城堡等 4 例",
+          "bytes": 2270889,
+          "sha256": "a5604a6904ffadc91dce98daf9b190de7594342787e4ab47ffc103d59d02ae27"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-caption-20261226/03-df9fb57416b9e1b7.html",
+          "kind": "html",
+          "label": "换位和同色 · 两人 7 例",
+          "bytes": 6912346,
+          "sha256": "df9fb57416b9e1b751d1f4a91f78a113f0e6b9e5224c21b9010365ae0ff80cbc"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-caption-20261226/04-d0045d617cbca55b.html",
+          "kind": "html",
+          "label": "正面和转身 · 单人 6 例",
+          "bytes": 6280345,
+          "sha256": "d0045d617cbca55bf4acc341d6e59b9ba936d3d31a638004bdfdbda66c8f09cb"
+        },
+        {
+          "path": "runs/c2g-ocbind-id-caption-20261226/05-202538919788b352.html",
+          "kind": "html",
+          "label": "三人和四人 · 4 例",
+          "bytes": 2808720,
+          "sha256": "202538919788b352df97347d75a716b34d999a7623d894a2fc2207b277e0d9dd"
+        }
+      ]
+    },
     {
       "id": "c2g-ue-skills-rgb-20261226",
       "title": "UE 新 Skill 实景 · 漫游与闯关的 RGB 新旧对照",

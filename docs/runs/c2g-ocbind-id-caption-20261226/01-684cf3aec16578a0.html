@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按 ID 绑定参考图</title><style>:root{--bg:#f6f7f8;--fg:#1c2329;--dim:#5d6872;--line:#d5dade;--on:#0b6b5a;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6eaee;--dim:#98a3ad;--line:#2a323a;--on:#5fd6bd;--card:#161c23}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;padding:18px}
+main{max-width:1500px;margin:auto}h1{font-size:19px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 6px}p{margin:0 0 12px;color:var(--dim);max-width:76ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--on);color:var(--on);font-weight:600}button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.scroll{overflow-x:auto}.stage{min-width:900px}.cols{display:grid;gap:.4%;font-size:13px;padding:4px 0}.cols b{font-weight:600}.cols span{color:var(--dim)}
+video{width:100%;display:block;border-radius:4px;background:#0d1116}.bar{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}input[type=range]{flex:1;min-width:160px;accent-color:var(--on)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:500}
+small{display:block;color:var(--dim);font-size:13px}.best{color:var(--on);font-weight:600}li{margin:4px 0;max-width:76ch}ul{padding-left:20px;margin:0}main{max-width:1080px}</style><main><h1>写清楚场景之后，背景对上了，人物绑定没有退步</h1>
+<p>场景图、Proxy、人物参考图和种子都与上一版相同，每个场景仍只有一张场景图。改的是 prompt：上一版只有一句“两个人在场景里移动”，这一版按模型自带的规范逐段写清地面、建筑、材质、光线、天气和镜头，正文约 350 到 400 词。</p>
+<p>描述里不写任何衣服，人物外观仍只来自各自 ID 的参考图。测试描述是看着 UE 原片写的，使用新 prompt 的三列完全相同。</p>
+<h2>结果</h2><div class="scroll"><table><tr><th></th><th>上一版：ID 绑定，旧 prompt</th><th>Zing，新 prompt</th><th>Zing 同样训练，新 prompt</th><th>这一版：ID 绑定，新 prompt</th></tr><tr><td>正面<small>单人，正对镜头</small></td><td class=best>9/9</td><td>6/9</td><td class=best>9/9</td><td class=best>9/9</td></tr><tr><td>转身<small>单人，在镜头前转身</small></td><td class=best>9/9</td><td class=best>9/9</td><td class=best>9/9</td><td class=best>9/9</td></tr><tr><td>换位<small>两人在画面上交叉</small></td><td class=best>18/18</td><td>11/18</td><td class=best>18/18</td><td class=best>18/18</td></tr><tr><td>同色<small>两人 Proxy 颜色相近</small></td><td class=best>22/24</td><td>13/24</td><td>19/24</td><td class=best>22/24</td></tr><tr><td>双人<small>两人，颜色不同，不交叉</small></td><td class=best>24/24</td><td>12/24</td><td>15/24</td><td class=best>24/24</td></tr><tr><td>以上合计<small>17 个场景</small></td><td class=best>82/84</td><td>51/84</td><td>70/84</td><td class=best>82/84</td></tr><tr><td>以上合计，参考图颠倒<small>输入相同，只颠倒参考图顺序</small></td><td class=best>81/84</td><td>42/84</td><td>42/84</td><td class=best>81/84</td></tr><tr><td>其中没练过的衣服<small>长风衣和黑外套</small></td><td>22/24</td><td>16/24</td><td class=best>23/24</td><td>22/24</td></tr><tr><td>三人和四人 · 近处的主角<small>4 个场景</small></td><td class=best>12/12</td><td class=best>12/12</td><td>8/12</td><td class=best>12/12</td></tr><tr><td>三人和四人 · 远处的路人<small>4 个场景</small></td><td class=best>26/30</td><td>3/30</td><td>6/30</td><td>25/30</td></tr><tr><td>颠倒参考图后衣服对调<small>两人场景，越少越好</small></td><td class=best>0/66</td><td>24/66</td><td>31/66</td><td class=best>0/66</td></tr><tr><td>背景布局和明暗<small>14 个场景图来自其他机位的场景，与 UE 原片的相似度，满分 1</small></td><td>0.61</td><td>0.76</td><td class=best>0.77</td><td>0.74</td></tr><tr><td>背景内容<small>同上，比较画的是什么，满分 1</small></td><td>0.60</td><td>0.62</td><td class=best>0.63</td><td class=best>0.63</td></tr><tr><td>背景颜色误差<small>同上，越低越好</small></td><td>17.5</td><td class=best>11.1</td><td>12.2</td><td>12.7</td></tr></table></div>
+<h2>看到的结果</h2><ul>
+<li>城堡变化最大。上一版是沙地和灰墙，这一版画出了草地、屋顶、树和石墙。</li>
+<li>城市路口的黄色斑马线、金色草坡、赛道和红色黄昏也都对上了。</li>
+<li>人物画对的次数与上一版相同，参考图换顺序仍然一次都不会对调。远处的路人基本持平。</li>
+<li>普通 Zing 用同样的 prompt 和片段训练后，背景同样变好，但人物仍会穿成别人的衣服。</li>
+<li>铁丝网外这个场景的背景仍然不稳，ID 绑定不如对照。</li></ul>
+<h2>怎么做的</h2><ul>
+<li>训练：366 段玩家视角片段，从头训练 400 步，设置与上一版相同。剔除了上一版混进去的 15 段空白测试房间和 5 段画面有问题的片段，所以训练后的变化不全是 prompt 的作用。</li>
+<li>只换 prompt、不重新训练时，上一版模型的背景布局相似度就从 0.61 升到 0.74。重新训练主要把人物画对的次数补了回来。</li>
+<li>画对：人物区域与各张参考图比 DINO 相似度，最像自己的参考图算对。这只说明没有认错人，颜色和细节仍可能不对。</li>
+<li>没有输入 RGB 首帧，UE 原片只用于核对。小人物请以画面为准。</li></ul></main></html>
