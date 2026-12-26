@@ -1,7 +1,114 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T12:39:42.102204Z",
+  "updated_at": "2026-12-26T12:39:45.535114Z",
   "experiments": [
+    {
+      "id": "c2g-ue-skills-rgb-20261226",
+      "title": "UE 新 Skill 实景 · 漫游与闯关的 RGB 新旧对照",
+      "description": "从下拉菜单选择场景。01–02 对照草原和峡谷漫游，03–05 对照神殿、山城和宫殿闯关，06 单独播放哥特遗迹的新路线。点播放可同步观看，也可滑动分屏、只看一侧或半速回放。\n\nA 为早期 UE 渲染，B 为采用新一批 3D 设计 Skill 后的 UE 渲染。每组使用同一张基础地图，路线、角色、光照或任务可能不同。时间按片段起点同步，无法逐帧配准，也无法单独衡量 Skill 带来的变化。新版关卡为已渲染的设计预览，尚未确认最终训练验收。山城对照中，早期为双人，新版为单人。\n\n全部为独立 RGB 视频，保留源分辨率 1344 × 768、24 fps，无声。漫游沿用原视频流。关卡按动作截取，精确截取需要重编码时采用 H.264 CRF 13 并限制峰值码率。",
+      "tags": [
+        "UE5",
+        "RGB",
+        "漫游",
+        "闯关",
+        "3D 设计",
+        "Skill",
+        "新旧对照"
+      ],
+      "metrics": {
+        "新样例": 6,
+        "同地图对照": 5,
+        "RGB 视频": 11,
+        "帧率": "24 fps"
+      },
+      "created_at": "2026-12-26T12:39:45.535114Z",
+      "assets": [
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/01-76229b9b073a7c61.html",
+          "kind": "html",
+          "label": "新旧 RGB 播放器 · 五组对照与一段新地图漫游",
+          "bytes": 18365,
+          "sha256": "76229b9b073a7c613aee72fb2eb3f6d70aa6c072a9cd498bb5137251cf2dc7a4"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/02-3cbe2e25b1c1f471.mp4",
+          "kind": "video",
+          "label": "01  漫游 · 丘陵草原 · 越过山脊  /  早期 · 8 秒",
+          "bytes": 12385220,
+          "sha256": "3cbe2e25b1c1f47168699768686cee330bcdc88bfb724716f70bbe27f5982775"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/03-4d8ae28ad733092a.mp4",
+          "kind": "video",
+          "label": "01  漫游 · 丘陵草原 · 越过山脊  /  新 Skill · 8 秒",
+          "bytes": 6924733,
+          "sha256": "4d8ae28ad733092a1f6472f6c6c1382560cfd5399eb320513df3e7c98f445c38"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/04-c39261757ac8f494.mp4",
+          "kind": "video",
+          "label": "02  漫游 · 红岩峡谷 · 穿过台地  /  早期 · 8 秒",
+          "bytes": 6375834,
+          "sha256": "c39261757ac8f494f12455a2968b04137aa781d8cbc6c9d621c8a176c04451cb"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/05-a906f1be384ad6dc.mp4",
+          "kind": "video",
+          "label": "02  漫游 · 红岩峡谷 · 穿过台地  /  新 Skill · 8 秒",
+          "bytes": 6779665,
+          "sha256": "a906f1be384ad6dcf8519f6bd6b64221865fa680381476aa711a25946bc2dcb1"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/06-39e1d449ca75a97f.mp4",
+          "kind": "video",
+          "label": "03  关卡 · 神殿遗址 · 倒柱搭桥  /  早期 · 8 秒",
+          "bytes": 8336232,
+          "sha256": "39e1d449ca75a97f2e13b6b390c213bfea8eedf75dc94392fb4bd16ecbbaf443"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/07-8f40fac4aab8ea2e.mp4",
+          "kind": "video",
+          "label": "03  关卡 · 神殿遗址 · 倒柱搭桥  /  新 Skill · 8 秒",
+          "bytes": 11563703,
+          "sha256": "8f40fac4aab8ea2e97513fdf6b977a3a19c791f78c16618ff8b4ea7b9089e1b2"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/08-adb868f528dd4660.mp4",
+          "kind": "video",
+          "label": "04  关卡 · 山城 · 横木与滚石  /  早期 · 6 秒",
+          "bytes": 11558945,
+          "sha256": "adb868f528dd4660821ccbef7bd429ffea79193d24e42b199541d1f081845ff8"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/09-8907f14e15ebf9cd.mp4",
+          "kind": "video",
+          "label": "04  关卡 · 山城 · 横木与滚石  /  新 Skill · 6 秒",
+          "bytes": 10948544,
+          "sha256": "8907f14e15ebf9cd46c3de351e8ff600e5d1c7f3bc125f065f141fd3eaf1fae8"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/10-a1b2e5f3aac04c71.mp4",
+          "kind": "video",
+          "label": "05  关卡 · 宫殿 · 从院门到高墙  /  早期 · 6 秒",
+          "bytes": 10282825,
+          "sha256": "a1b2e5f3aac04c7116e487e5c2d53b85b3fa956704404f0ae3abe82b362c3217"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/11-999e3775be33d6e7.mp4",
+          "kind": "video",
+          "label": "05  关卡 · 宫殿 · 从院门到高墙  /  新 Skill · 6 秒",
+          "bytes": 10699584,
+          "sha256": "999e3775be33d6e70c75b703b79eaeda6fd7ec432209ba333e023394cd03d2e2"
+        },
+        {
+          "path": "runs/c2g-ue-skills-rgb-20261226/12-431fffb8c4869b1a.mp4",
+          "kind": "video",
+          "label": "06  漫游 · 哥特遗迹 · 暮色回廊  /  新 Skill · 8 秒",
+          "bytes": 7120114,
+          "sha256": "431fffb8c4869b1a96a5356888074fd12f4a5cd549f91e6a96a3785461b26076"
+        }
+      ]
+    },
     {
       "id": "c2g-ocbind-id-trained-20261225",
       "title": "按 ID 绑定参考图 · 训练 400 步后与 Zing 对比",
