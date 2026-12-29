@@ -1,7 +1,86 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T13:27:39.110351Z",
+  "updated_at": "2026-12-29T13:27:42.238868Z",
   "experiments": [
+    {
+      "id": "c2g-proxy-parts-ue-20261229",
+      "title": "新三档 Proxy 接入自己的 UE 管线 · 三条漫游样本的新旧同帧对比",
+      "description": "把上一条里离线做好的三档部件接进 UE 采集管线，重渲三条已有的漫游样本：工业城（步行、开车、进屋）、哥特废墟、亚洲小镇。RGB、相机、动作和帧序号都用原来的录制，只重渲 Proxy。\n\n每段视频两排：上排是 RGB 和现行的细、中、粗三档，下排是新的三档。现行一排是当时的 r35 版本；正式版后来修过细档的缺柱问题，中档和粗档的规则没有变。\n\n看点：工业城进屋后，现行中、粗档整间屋子的墙消失，新三档都完整；哥特的石墙和圆形建筑、台阶同样恢复；粗档的路人能看出朝向，车能看出车头和车厢。九个渲染与 RGB 逐帧核对，相机、骨骼和动作误差均为 0。\n\n已知问题：粗档的路灯杆变成上宽下窄的斜板，警示柱在中、粗档胀成宽板，长草的人行道在粗档变成凸起的绿台；车厢会挡住车里的人；树的碎块感偏重；哥特粗档有伸出墙外的石板。原因是现在只检查漏光和堵路，还没有限制轮廓胀大。\n\n做法参考了 WorldRender（arXiv 2612.11702）的三档定义，简化方式是自己的自动规则，不是完全复现。人和车的形状是自己设计的。这是试验渲染，不进训练集。\n\n更正上一条的说明：现行粗档的主角在抽查到的漫游渲染里都是椭球，没有用到方盒或方块人。",
+      "tags": [
+        "Proxy",
+        "UE5",
+        "漫游",
+        "WorldRender",
+        "LOD"
+      ],
+      "metrics": {
+        "漫游样本": 3,
+        "每条渲染档位": 3,
+        "总帧数（每档）": 8517,
+        "相机最大误差": "0.0 cm / 0.0°",
+        "骨骼最大误差": "0.0 cm",
+        "动作和事件不一致的帧": 0
+      },
+      "created_at": "2026-12-29T13:27:42.238868Z",
+      "assets": [
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/01-7d7d82b5d2d24a49.mp4",
+          "kind": "video",
+          "label": "工业城 · 进屋：现行中、粗档墙消失，新三档完整",
+          "bytes": 1892065,
+          "sha256": "7d7d82b5d2d24a49c9990ee3a56e66af32fbdd061ee05c255f89035ef8314f04"
+        },
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/02-2cf36d34eaa074ff.mp4",
+          "kind": "video",
+          "label": "哥特废墟 · 沿石墙进长廊",
+          "bytes": 5526863,
+          "sha256": "2cf36d34eaa074ffd23ad942acd85df530a4461713580b754241c6fc02e5c635"
+        },
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/03-e1ebbce6c4e6bbb9.mp4",
+          "kind": "video",
+          "label": "哥特废墟 · 绕过圆形建筑",
+          "bytes": 8259064,
+          "sha256": "e1ebbce6c4e6bbb95f6e55fa7bc5e606e2e6ab8e0868e05c665b08706d28b7f7"
+        },
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/04-e6971ded5d9bce0b.mp4",
+          "kind": "video",
+          "label": "亚洲小镇 · 与路人交错，粗档能看出朝向",
+          "bytes": 4254891,
+          "sha256": "e6971ded5d9bce0bc4d220c711a9bef605189f95e649ec22831e98e2a4fa4e2b"
+        },
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/05-a32d3b29afbd21d3.mp4",
+          "kind": "video",
+          "label": "工业城 · 走向汽车（可见路灯杆胀大的问题）",
+          "bytes": 3696233,
+          "sha256": "a32d3b29afbd21d32e3d859fa351a63a8c518576785287d50d2d8429bbf3f3e6"
+        },
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/06-41ea495e6ac2aae6.jpg",
+          "kind": "image",
+          "label": "工业城 · 三个时刻的同帧对比",
+          "bytes": 580905,
+          "sha256": "41ea495e6ac2aae6014eaa5856ade588150ae41ca0aeb357646429c52ab7778b"
+        },
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/07-aa43800047de3644.jpg",
+          "kind": "image",
+          "label": "哥特废墟 · 三个时刻的同帧对比",
+          "bytes": 903919,
+          "sha256": "aa43800047de3644d5fc778698f7ceb20208505f22771cd0bcb808b2680210f0"
+        },
+        {
+          "path": "runs/c2g-proxy-parts-ue-20261229/08-666e8ae772f29a7b.jpg",
+          "kind": "image",
+          "label": "亚洲小镇 · 三个时刻的同帧对比",
+          "bytes": 642628,
+          "sha256": "666e8ae772f29a7b69b5a023ce39a1f70b59e2f430a1035c0de3ec0f0404e23c"
+        }
+      ]
+    },
     {
       "id": "c2g-proxy-three-levels-20261229",
       "title": "三档 Proxy 复现 · 参考 WorldRender 按部件重建，与现行规则同帧对比",
